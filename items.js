@@ -1,0 +1,173 @@
+/* =====================================================================
+   items.js：問卷題目與情境文字設定檔
+   ---------------------------------------------------------------------
+   想改題目、改翻譯，只要改這個檔案，不用動 app.js。
+   每一題的欄位：
+     code  題目代碼（會變成 Google 試算表的欄位名稱，請不要重複）
+     type  題型：
+           likert  七點同意度（1 = 非常不同意，7 = 非常同意）
+           likely  七點可能性（1 = 非常不可能，7 = 非常可能）
+           sd      七點語意差異（左右兩端各有文字，見 left / right）
+           slider  0～100 滑桿
+           choice  單選（選項見 opts）
+           yesno   是／否
+     zh / en  中文、英文題目
+     r     true 代表反向題（只是標記，分析時再反轉，網站不會自動反轉）
+     check 注意力檢核題的正確答案
+   ===================================================================== */
+
+// 七點量表的兩端文字
+const SCALE = {
+  likert: { zh: ['非常不同意', '非常同意'], en: ['Strongly disagree', 'Strongly agree'] },
+  likely: { zh: ['非常不可能', '非常可能'], en: ['Very unlikely', 'Very likely'] }
+};
+
+// 情感信任（T0、T1、T2 同樣三題，代碼後面會自動加上 _T0、_T1、_T2）
+const ET = [
+  { code: 'ET1', type: 'likert', zh: '依賴 Mia 幫我決定買什麼，我覺得安心。', en: 'I feel secure about relying on Mia for my purchase decisions.' },
+  { code: 'ET2', type: 'likert', zh: '依賴 Mia 幫我決定買什麼，我覺得自在。', en: 'I feel comfortable about relying on Mia for my purchase decisions.' },
+  { code: 'ET3', type: 'likert', zh: '依賴 Mia 幫我決定買什麼，我覺得心裡踏實。', en: 'I feel content about relying on Mia for my purchase decisions.' }
+];
+const et = t => ET.map(q => ({ ...q, code: q.code + '_' + t }));
+
+/* ------------------------- 問卷頁面 ------------------------- */
+const PAGES = {
+
+  // 情境前：自行網購的自信、科技創新性、AI 使用經驗
+  pre: {
+    title: { zh: '關於你自己', en: 'About you' },
+    items: [
+      { code: 'SC1', type: 'likert', zh: '平常我自己網購鞋子時，選尺寸很有把握。', en: 'When I buy shoes online myself, I am confident about choosing the right size.' },
+      // 科技創新性：Agarwal & Prasad (1998)，七點量表；題目文字待下載原文核對
+      { code: 'PI1', type: 'likert', zh: '如果聽說有新的資訊科技，我會想辦法試試看。', en: 'If I heard about a new information technology, I would look for ways to experiment with it.' },
+      { code: 'PI2', type: 'likert', zh: '在朋友之間，我通常是最早嘗試新資訊科技的人。', en: 'Among my peers, I am usually the first to try out new information technologies.' },
+      { code: 'PI3', type: 'likert', r: true, zh: '一般來說，我對嘗試新的資訊科技會猶豫。', en: 'In general, I am hesitant to try out new information technologies.' },
+      { code: 'PI4', type: 'likert', zh: '我喜歡嘗試新的資訊科技。', en: 'I like to experiment with new information technologies.' },
+      { code: 'AIX', type: 'choice', zh: '你使用 AI 助理（例如 ChatGPT、Siri、購物網站的 AI 客服）的頻率是？', en: 'How often do you use AI assistants (e.g., ChatGPT, Siri, AI customer service on shopping sites)?',
+        opts: { zh: ['從來沒用過', '每月不到一次', '每月幾次', '每週幾次', '幾乎每天'], en: ['Never', 'Less than once a month', 'A few times a month', 'A few times a week', 'Almost every day'] } },
+      { code: 'AISHOP', type: 'yesno', zh: '你曾經讓 AI 幫你挑選或購買商品嗎？', en: 'Have you ever let an AI choose or buy products for you?' }
+    ]
+  },
+
+  // T0：失誤前
+  t0: {
+    title: { zh: '請依照剛才的情境回答', en: 'Please answer based on the scenario you just read' },
+    items: [
+      // 成功互動歷史（操弄檢核）：Hess et al. (2003)；SH3 自編
+      { code: 'SH1', type: 'likert', zh: 'Mia 過去幫我代購的結果都很好。', en: 'The purchases Mia has made for me in the past have been exceptional.' },
+      { code: 'SH2', type: 'likert', r: true, zh: 'Mia 過去幫我代購的品質很差。', en: "The quality of Mia's past purchases for me has been poor." },
+      { code: 'SH3', type: 'likert', zh: '在這次之前，我已經讓 Mia 幫我買過很多次東西。', en: 'Before this purchase, I had let Mia buy things for me many times.' },
+      // 購買表現期待：Hien et al. (2024)；PE4 Jones-Jang & Park (2023)
+      { code: 'PE1', type: 'likert', zh: '我預期 Mia 這次代購不會出問題。', en: 'I expect no problems when Mia makes this purchase for me.' },
+      { code: 'PE2', type: 'likert', zh: '我預期 Mia 這次代購能完全符合我的需求。', en: 'I expect this purchase by Mia to fully meet my needs.' },
+      { code: 'PE3', type: 'likert', zh: '我預期 Mia 這次代購的品質會很好。', en: "I expect the quality of Mia's purchasing service to be good this time." },
+      { code: 'PE4', type: 'slider', zh: '你覺得 Mia 這次買對尺寸的機率是多少？', en: 'How likely do you think it is that Mia will buy the correct size this time?' },
+      ...et('T0')
+    ]
+  },
+
+  // 填充題：與研究無關，降低照前一次作答的傾向
+  filler: {
+    title: { zh: '休息一下，回答幾個簡單的問題', en: 'A short break: a few quick questions' },
+    items: [
+      { code: 'F1', type: 'choice', zh: '你最喜歡哪個季節？', en: 'Which season do you like most?', opts: { zh: ['春天', '夏天', '秋天', '冬天'], en: ['Spring', 'Summer', 'Autumn', 'Winter'] } },
+      { code: 'F2', type: 'choice', zh: '你平常一週大約運動幾天？', en: 'On how many days a week do you usually exercise?', opts: { zh: ['0 天', '1～2 天', '3～4 天', '5 天以上'], en: ['0 days', '1–2 days', '3–4 days', '5 or more days'] } },
+      { code: 'F3', type: 'choice', zh: '你比較喜歡喝咖啡還是茶？', en: 'Do you prefer coffee or tea?', opts: { zh: ['咖啡', '茶', '都喜歡', '都不喜歡'], en: ['Coffee', 'Tea', 'Both', 'Neither'] } }
+    ]
+  },
+
+  // T1：失誤後、補救前
+  t1: {
+    title: { zh: '收到錯誤尺寸之後，你的感受是？', en: 'After receiving the wrong size, how do you feel?' },
+    items: [
+      // 意外程度：Hien et al. (2024)；SU4 Schützwohl (1998)
+      { code: 'SU1', type: 'likert', zh: 'Mia 這次代購的結果比我預期的差。', en: 'My experience with Mia this time was worse than I expected.' },
+      { code: 'SU2', type: 'likert', zh: 'Mia 這次提供的代購服務比我預期的差。', en: 'The purchasing service provided by Mia was worse than I expected.' },
+      { code: 'SU3', type: 'likert', zh: '整體來說，我對 Mia 的大部分預期都落空了。', en: 'Overall, most of my expectations of using Mia were disconfirmed.' },
+      { code: 'SU4', type: 'sd', zh: 'Mia 買錯尺寸這件事，讓你有多意外？', en: "How surprising was Mia's mistake for you?", left: { zh: '一點也不意外', en: 'Not at all' }, right: { zh: '非常意外', en: 'Very strongly' } },
+      // 挫折感：Brendel et al. (2023)；FR4 Lee (2023)
+      { code: 'FR1', type: 'likert', zh: '這次 Mia 的代購讓我覺得很挫折。', en: "Mia's purchase this time frustrated me." },
+      { code: 'FR2', type: 'likert', zh: 'Mia 買錯之後，我覺得非常挫折。', en: "I am very frustrated after Mia's mistake." },
+      { code: 'ATT1', type: 'likert', check: 6, zh: '為了確認你有仔細閱讀，這一題請選「6」。', en: 'To show that you are reading carefully, please select "6" for this item.' },
+      { code: 'FR3', type: 'likert', zh: '處理這次的代購之後，我會說我很挫折。', en: 'I would say that I am frustrated after dealing with Mia.' },
+      { code: 'FR4', type: 'likert', zh: 'Mia 買錯尺寸這件事讓我覺得很煩躁。', en: 'I feel annoyed that Mia bought the wrong size.' },
+      // 穩定性歸因：ST1–ST4 Iglesias et al. (2015)；ST5–ST6 Belanche et al. (2020)
+      { code: 'ST1', type: 'likert', zh: 'Mia 買錯尺寸的原因，很可能在不久的將來再次出現。', en: 'It is very likely that the cause of Mia buying the wrong size will come up again in the near future.' },
+      { code: 'ST2', type: 'likert', zh: '這個問題的原因很可能是持久的（無法消除）。', en: 'It is very likely that the cause of the problem is permanent (it cannot be eliminated).' },
+      { code: 'ST3', type: 'likert', zh: '這個問題的原因很可能只是暫時解決（之後還會再發生）。', en: 'It is very likely that the cause of the problem has only been solved temporarily (it will happen again).' },
+      { code: 'ST4', type: 'likert', zh: '這個問題的原因很可能會經常發生。', en: 'It is very likely that the cause of the problem will occur frequently.' },
+      { code: 'ST5', type: 'likert', zh: '類似的情況以後很可能會再發生在 Mia 身上。', en: 'It is likely that a similar situation could occur again with Mia.' },
+      { code: 'ST6', type: 'likert', zh: '以後用 Mia 代購，很可能還會遇到這種表現。', en: 'It is likely to experience this type of performance from Mia in the future.' },
+      ...et('T1')
+    ]
+  },
+
+  // T2：補救後
+  t2: {
+    title: { zh: '看完 Mia 的處理之後，你的感受是？', en: "After reading Mia's response, how do you feel?" },
+    items: [
+      ...et('T2'),
+      // 分配公平：Holloway et al. (2009)
+      { code: 'DJ1', type: 'likert', zh: '我認為 Mia 對這個問題找到了合適的解決方式。', en: 'I believe that Mia found the right solution for the problem.' },
+      { code: 'DJ2', type: 'likert', zh: '就這次的情況來說，Mia 給我的補償足以彌補我的麻煩。', en: 'Given the circumstances, I felt that Mia offered adequate compensation for my troubles.' },
+      { code: 'DJ3', type: 'likert', zh: '處理這個問題時，Mia 給了我應得的。', en: 'In responding to the problem, Mia gave me what I deserved.' },
+      { code: 'RC3', type: 'likert', zh: '這次的補救讓我得到額外的補償。', en: 'This recovery gave me additional compensation.' }
+    ]
+  },
+
+  // T3：下次購買決策（老師建議全部用七點量表）
+  t3: {
+    title: { zh: '想像下週你要再買一雙鞋', en: 'Imagine you need to buy another pair of shoes next week' },
+    items: [
+      { code: 'AA1', type: 'likert', zh: '下次買鞋，我願意讓 Mia 直接幫我決定並下單。', en: 'Next time I buy shoes, I am willing to let Mia decide what to buy and place the order for me.' },
+      { code: 'AA2', type: 'likert', zh: '下次買鞋，我願意讓 Mia 代替我決定要買哪一雙。', en: 'Next time I buy shoes, I am willing to let Mia decide which pair to buy on my behalf.' },
+      { code: 'SP1', type: 'likert', zh: '下次買鞋，我會自己挑、自己下單，不透過 Mia。', en: 'Next time I buy shoes, I will choose and order them myself without using Mia.' },
+      { code: 'SP2', type: 'likert', zh: '下次買鞋，我比較想自己處理。', en: 'Next time I buy shoes, I would rather handle the purchase myself.' },
+      // 四種購買方式各自評分（七點可能性）；依 Wang & Lee (2026) 三種自動化程度，第 4 種自編
+      { code: 'CH1A', type: 'likely', zh: '下次買鞋，你有多可能「讓 Mia 直接下單」？', en: 'How likely are you to let Mia place the order directly?' },
+      { code: 'CH1B', type: 'likely', zh: '下次買鞋，你有多可能「讓 Mia 挑好，我確認後下單」？', en: 'How likely are you to let Mia select the shoes and confirm before ordering?' },
+      { code: 'CH1C', type: 'likely', zh: '下次買鞋，你有多可能「Mia 只推薦，我自己決定並下單」？', en: 'How likely are you to let Mia recommend, then decide and order yourself?' },
+      { code: 'CH1D', type: 'likely', zh: '下次買鞋，你有多可能「不透過 Mia，自己挑、自己買」？', en: 'How likely are you to choose and buy the shoes yourself without Mia?' },
+      // 補充：最後只能選一種（不想要可以整題刪掉）
+      { code: 'CH2', type: 'choice', zh: '如果只能選一種，你會怎麼做？', en: 'If you could choose only one, what would you do?',
+        opts: { zh: ['讓 Mia 直接下單', '讓 Mia 挑好，我確認後下單', 'Mia 只推薦，我自己決定並下單', '不透過 Mia，自己挑、自己買'],
+                en: ['Let Mia place the order directly', 'Let Mia select the shoes and confirm before ordering', 'Let Mia recommend, then decide and order myself', 'Choose and buy the shoes myself without Mia'] } }
+    ]
+  },
+
+  // 結尾檢核
+  checks: {
+    title: { zh: '最後幾個關於情境的問題', en: 'A few last questions about the scenario' },
+    items: [
+      { code: 'RC1', type: 'yesno', zh: 'Mia 除了換貨，還有退給你現金嗎？', en: 'Besides the exchange, did Mia refund part of the price to you?' },
+      { code: 'RC2', type: 'yesno', zh: 'Mia 有告訴你它已經新增下單前的尺寸核對嗎？', en: 'Did Mia tell you that it has added a size check before placing orders?' },
+      { code: 'MC1', type: 'choice', zh: '在這次之前，你大約請 Mia 代購過幾次？', en: 'Before this purchase, about how many times had you asked Mia to buy something for you?',
+        opts: { zh: ['0 次（這次是第一次）', '1～5 次', '6～11 次', '12 次以上'], en: ['0 (this was the first time)', '1–5 times', '6–11 times', '12 or more times'] } },
+      { code: 'PF1', type: 'likert', zh: '在情境中，我很熟悉 ShopNest 這個平台的購物流程。', en: 'In the scenario, I was familiar with the shopping process on ShopNest.' },
+      { code: 'RESP1', type: 'likert', zh: '這次買錯尺寸，主要是 Mia 的責任。', en: "Buying the wrong size this time was mainly Mia's responsibility." },
+      { code: 'RE1', type: 'likert', zh: '我能想像自己身處這個情境。', en: 'I could imagine myself in this scenario.' },
+      { code: 'RE2', type: 'likert', zh: '這個情境在現實生活中可能發生。', en: 'This scenario could happen in real life.' },
+      // 失誤嚴重度：Hess et al. (2003, p. 143)，語意差異量表；SEV2 為反向題
+      { code: 'SEV1', type: 'sd', zh: '你覺得 Mia 這次買錯尺寸是：', en: "How would you describe Mia's mistake?", left: { zh: '輕微的問題', en: 'Mild problem' }, right: { zh: '嚴重的問題', en: 'Severe problem' } },
+      { code: 'SEV2', type: 'sd', r: true, zh: '你覺得 Mia 這次買錯尺寸是：', en: "How would you describe Mia's mistake?", left: { zh: '重大的問題', en: 'Major problem' }, right: { zh: '小問題', en: 'Minor problem' } },
+      { code: 'SEV3', type: 'sd', zh: '你覺得 Mia 這次買錯尺寸是：', en: "How would you describe Mia's mistake?", left: { zh: '無關緊要的問題', en: 'Insignificant problem' }, right: { zh: '重要的問題', en: 'Significant problem' } }
+    ]
+  },
+
+  // 基本資料
+  demo: {
+    title: { zh: '基本資料', en: 'About you' },
+    items: [
+      { code: 'GENDER', type: 'choice', zh: '性別', en: 'Gender', opts: { zh: ['男', '女', '其他', '不願透露'], en: ['Male', 'Female', 'Other', 'Prefer not to say'] } },
+      { code: 'AGE', type: 'choice', zh: '年齡', en: 'Age', opts: { zh: ['18～24 歲', '25～34 歲', '35～44 歲', '45～54 歲', '55 歲以上'], en: ['18–24', '25–34', '35–44', '45–54', '55 or older'] } },
+      { code: 'JOB', type: 'choice', zh: '目前身分', en: 'Current status', opts: { zh: ['學生', '上班族', '自營或自由工作者', '其他'], en: ['Student', 'Employed', 'Self-employed or freelance', 'Other'] } },
+      { code: 'SHOPF', type: 'choice', zh: '你平均每個月網購幾次？', en: 'How many times a month do you shop online on average?', opts: { zh: ['不到 1 次', '1～2 次', '3～5 次', '6 次以上'], en: ['Less than once', '1–2 times', '3–5 times', '6 or more times'] } }
+    ]
+  }
+};
+
+// 篩選題：任何一題不符合就結束作答
+const SCREEN = [
+  { code: 'SCR_AGE', type: 'yesno', zh: '你已年滿 18 歲嗎？', en: 'Are you 18 years of age or older?' },
+  { code: 'SCR_SHOP', type: 'yesno', zh: '過去 6 個月內，你曾經在網路上購買衣服或鞋子嗎？', en: 'In the past 6 months, have you bought clothes or shoes online?' }
+];

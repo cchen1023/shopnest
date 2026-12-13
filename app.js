@@ -1,0 +1,416 @@
+/* =====================================================================
+   app.js：問卷流程、情境互動、隨機分組與資料儲存
+   ---------------------------------------------------------------------
+   一般只需要改最上面「0. 設定」的兩個值：
+     SCRIPT_URL  Google Apps Script 部署後的網址（空白 = 預覽模式，不存資料）
+     CONTACT     研究者聯絡信箱（顯示在研究說明頁）
+   ===================================================================== */
+{
+/* ========== 0. 設定 ========== */
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxlIJOOkVt2prUkRcdyq3H4D7IbRkoYFnEKWswu4MlQWWWCh5RDinYcj4L95xFvdextlg/exec';   // ← 部署 Apps Script 之後，把網址貼在這裡
+const CONTACT = 'chienyuwang@g.ncu.edu.tw';      // ← 研究者聯絡信箱，例如 'xxx@g.ncu.edu.tw'
+
+// 六個組別：歷史（new 初客／reg 熟客）× 補救（basic／cash／fix）
+const GROUPS = ['new-basic', 'new-cash', 'new-fix', 'reg-basic', 'reg-cash', 'reg-fix'];
+// 頁面順序
+const FLOW = ['lang', 'consent', 'screen', 'pre', 's1', 't0', 'filler', 's2', 't1', 's3', 't2', 't3', 'checks', 'demo', 'end'];
+// 沒有填 SCRIPT_URL，或網址最後是 #preview，就是預覽模式
+const PREVIEW = !SCRIPT_URL || location.hash.startsWith('#preview');
+
+/* ========== 1. 介面文字 ========== */
+const UI = {
+  zh: {
+    next: '下一頁', yes: '是', no: '否', agree: '同意並開始', decline: '不同意',
+    required: '還有題目沒有回答，已用紅框標示。', slide: '請拖曳滑桿作答',
+    consentTitle: '研究說明',
+    consent: [
+      '你好！這是國立中央大學 IMBA 碩士論文的研究問卷，主題是消費者使用 AI 購物助理的經驗。',
+      '問卷大約需要 15 分鐘。過程中你會看到一個購物網站的情境，並親自操作幾個步驟，之後回答一些問題。答案沒有對錯，請依照你真實的感受作答。',
+      '本問卷採匿名方式，不會蒐集可以辨識你身分的資料；資料只用於學術研究。你可以隨時關閉網頁停止作答，不會有任何不利影響。'
+    ],
+    contact: '研究者聯絡信箱：',
+    screenTitle: '開始之前',
+    screenedTitle: '謝謝你的參與', screened: '本研究需要年滿 18 歲、且過去 6 個月內曾在網路上購買衣服或鞋子的受試者。你不符合條件，問卷到此結束，謝謝！',
+    declined: '你選擇不參加本研究，問卷到此結束，謝謝！',
+    nextPage: '下一頁', sending: '資料儲存中，請稍候……',
+    endTitle: '問卷完成，謝謝你的參與！', endText: '你的回答已經儲存。剛才的購物情境是為研究設計的虛構情境，ShopNest 與 Mia 並不存在。',
+    lottery: '如果想參加抽獎，請留下電子郵件（非必填）。信箱會和作答資料分開儲存，無法對應到你的答案。', lotterySend: '登記抽獎', lotteryOk: '已登記，謝謝！',
+    saveFail: '資料傳送可能沒有成功。請不要關閉網頁，按下方按鈕再試一次。', retry: '再試一次'
+  },
+  en: {
+    next: 'Next', yes: 'Yes', no: 'No', agree: 'I agree, start', decline: 'I do not agree',
+    required: 'Some questions are not answered yet (marked in red).', slide: 'Please drag the slider',
+    consentTitle: 'About this study',
+    consent: [
+      'Hello! This survey is part of a master’s thesis at the IMBA program, National Central University, Taiwan. It is about consumers’ experiences with AI shopping assistants.',
+      'The survey takes about 15 minutes. You will see a scenario on a shopping website, try a few steps yourself, and answer some questions. There are no right or wrong answers; please answer based on how you really feel.',
+      'The survey is anonymous and does not collect information that could identify you. The data will be used for academic research only. You may close the page and stop at any time without any consequences.'
+    ],
+    contact: 'Researcher’s email: ',
+    screenTitle: 'Before we start',
+    screenedTitle: 'Thank you', screened: 'This study requires participants who are 18 or older and have bought clothes or shoes online in the past 6 months. You do not meet the criteria, so the survey ends here. Thank you!',
+    declined: 'You chose not to take part in this study. The survey ends here. Thank you!',
+    nextPage: 'Next', sending: 'Saving your answers…',
+    endTitle: 'All done. Thank you for taking part!', endText: 'Your answers have been saved. The shopping scenario was designed for this study; ShopNest and Mia do not exist.',
+    lottery: 'If you would like to enter the prize draw, leave your email (optional). It is stored separately from your answers and cannot be linked to them.', lotterySend: 'Enter the draw', lotteryOk: 'Entered. Thank you!',
+    saveFail: 'Your answers may not have been sent. Please keep this page open and try again.', retry: 'Try again'
+  }
+};
+
+/* ========== 2. 受試者狀態 ========== */
+const S = {
+  id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), // 隨機編號
+  lang: null, group: null, hist: null, rec: null,
+  a: {},          // 作答
+  t: {},          // 每頁停留秒數
+  ev: {},         // 互動紀錄（點了哪筆訂單、有沒有按回報）
+  start: Date.now(), step: 0, enter: Date.now()
+};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const U = () => UI[S.lang || 'zh'];
+const tx = o => o[S.lang || 'zh'];
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const app = $('app');
+let GEN = 0; // 換頁時加一，用來中止上一頁還在跑的對話動畫
+
+function setGroup(g) { S.group = g; [S.hist, S.rec] = g.split('-'); }
+
+/* ========== 3. 換頁與進度 ========== */
+function go(i) {
+  const id = FLOW[S.step];
+  S.t['time_' + id] = Math.round((S.t['time_' + id] || 0) + (Date.now() - S.enter) / 1000);
+  S.step = i; S.enter = Date.now(); GEN++;
+  render(); window.scrollTo(0, 0);
+}
+const next = () => go(S.step + 1);
+
+function render() {
+  $('barFill').style.width = (S.step / (FLOW.length - 1) * 100) + '%';
+  document.documentElement.lang = S.lang === 'en' ? 'en' : 'zh-Hant';
+  const id = FLOW[S.step];
+  if (PREVIEW) previewBar();
+  if (id === 'lang') return pageLang();
+  if (id === 'consent') return pageConsent();
+  if (id === 'screen') return pageScreen();
+  if (id === 's1') return scene1();
+  if (id === 's2') return scene2();
+  if (id === 's3') return scene3();
+  if (id === 'end') return pageEnd('done');
+  pageQuestions(PAGES[id]);
+}
+
+/* ========== 4. 題目元件 ========== */
+function qHTML(q) {
+  const name = q.code, L = S.lang;
+  let body = '';
+  if (q.type === 'likert' || q.type === 'likely' || q.type === 'sd') {
+    const ends = q.type === 'sd' ? [q.left[L], q.right[L]] : SCALE[q.type][L];
+    body = `<div class="scale">${[1, 2, 3, 4, 5, 6, 7].map(v =>
+      `<label><input type="radio" name="${name}" value="${v}"><span>${v}</span></label>`).join('')}</div>
+      <div class="ends"><span>1 = ${esc(ends[0])}</span><span>7 = ${esc(ends[1])}</span></div>`;
+  } else if (q.type === 'slider') {
+    body = `<div class="sl"><input type="range" min="0" max="100" step="1" value="50" name="${name}" aria-label="${esc(q[L])}">
+      <output id="o_${name}">—</output></div><div class="ends"><span>0%</span><span>${esc(U().slide)}</span><span>100%</span></div>`;
+  } else {
+    const opts = q.type === 'yesno' ? [U().yes, U().no] : q.opts[L];
+    const vals = q.type === 'yesno' ? ['1', '0'] : opts.map((_, i) => String(i + 1));
+    body = `<div class="opts">${opts.map((o, i) =>
+      `<label><input type="radio" name="${name}" value="${vals[i]}">${esc(o)}</label>`).join('')}</div>`;
+  }
+  return `<div class="q" id="q_${name}"><p>${esc(q[L])}</p>${body}</div>`;
+}
+// 收集某一頁的答案；回傳沒作答的題目代碼
+function collect(items) {
+  const miss = [];
+  items.forEach(q => {
+    if (q.type === 'slider') {
+      const el = document.querySelector(`input[name="${q.code}"]`);
+      if (el.dataset.touched) S.a[q.code] = Number(el.value); else miss.push(q.code);
+    } else {
+      const el = document.querySelector(`input[name="${q.code}"]:checked`);
+      if (el) S.a[q.code] = Number(el.value); else miss.push(q.code);
+    }
+  });
+  return miss;
+}
+function bindSliders() {
+  document.querySelectorAll('input[type=range]').forEach(el => el.addEventListener('input', () => {
+    el.dataset.touched = '1'; $('o_' + el.name).textContent = el.value + '%';
+  }));
+}
+// 一般問卷頁
+function pageQuestions(pg, onDone) {
+  app.innerHTML = `<div class="sv fade"><h1>${esc(tx(pg.title))}</h1>
+    ${pg.items.map(qHTML).join('')}
+    <div class="nav"><span class="msg" id="msg"></span><button class="btn" id="nx">${esc(U().next)}</button></div></div>`;
+  bindSliders();
+  $('nx').addEventListener('click', () => {
+    document.querySelectorAll('.q.err').forEach(e => e.classList.remove('err'));
+    const miss = collect(pg.items);
+    if (miss.length && !PREVIEW) {
+      miss.forEach(c => $('q_' + c).classList.add('err'));
+      $('msg').textContent = U().required;
+      $('q_' + miss[0]).scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    (onDone || next)();
+  });
+}
+
+/* ========== 5. 開頭：語言、研究說明、篩選 ========== */
+function pageLang() {
+  app.innerHTML = `<div class="sv fade"><h1>請選擇語言<br>Please choose a language</h1>
+    <div class="langs"><button class="btn" id="lzh">中文</button><button class="btn" id="len">English</button></div></div>`;
+  $('lzh').onclick = () => { S.lang = 'zh'; next(); };
+  $('len').onclick = () => { S.lang = 'en'; next(); };
+}
+function pageConsent() {
+  const u = U();
+  app.innerHTML = `<div class="sv fade"><h1>${esc(u.consentTitle)}</h1><div class="box">
+    ${u.consent.map(p => `<p>${esc(p)}</p>`).join('')}
+    ${CONTACT ? `<p>${esc(u.contact)}${esc(CONTACT)}</p>` : ''}</div>
+    <div class="nav"><button class="btn alt" id="no">${esc(u.decline)}</button><button class="btn" id="ok">${esc(u.agree)}</button></div></div>`;
+  $('no').onclick = () => pageEnd('declined');
+  $('ok').onclick = async () => {
+    $('ok').disabled = true;
+    if (!S.group) await assign();
+    next();
+  };
+}
+function pageScreen() {
+  pageQuestions({ title: { zh: UI.zh.screenTitle, en: UI.en.screenTitle }, items: SCREEN }, () => {
+    if (SCREEN.some(q => S.a[q.code] === 0)) return pageEnd('screened');
+    next();
+  });
+}
+
+/* ========== 6. 隨機分組 ==========
+   正式施測：向 Apps Script 要「目前人數最少」的組別；連不上就隨機。
+   預覽模式：用預覽列選的組別，沒選就隨機。 */
+async function assign() {
+  if (!PREVIEW) {
+    try {
+      const r = await fetch(SCRIPT_URL + '?action=assign&id=' + S.id);
+      const j = await r.json();
+      if (GROUPS.includes(j.group)) { setGroup(j.group); S.ev.assign = 'server'; return; }
+    } catch (e) { /* 連線失敗就改用隨機 */ }
+  }
+  setGroup(GROUPS[Math.floor(Math.random() * GROUPS.length)]);
+  S.ev.assign = 'random';
+}
+
+/* ========== 7. 情境頁共用外框 ========== */
+function shopFrame(brief, chatFirst) {
+  const L = STORY[S.lang];
+  app.innerHTML = `<div id="brief"><div>${brief}</div></div>
+    <header><div class="in"><div class="logo">Shop<span>Nest</span></div><div class="search">${esc(L.search)}</div>
+      <div class="navl">${L.nav.map(n => `<span>${esc(n)}</span>`).join('')}</div></div></header>
+    <div class="cats"><div class="in">${L.cats.map(n => `<span>${esc(n)}</span>`).join('')}</div></div>
+    <div class="shop${chatFirst ? ' chatfirst' : ''}"><section id="page"></section>
+      <aside><div class="chead"><div class="av">M</div><div><b>Mia</b><small>${esc(L.miaSub)}</small></div></div>
+      <div id="msgs"></div><div id="acts"></div></aside></div>`;
+}
+// 對話框加訊息（Mia 的訊息先顯示「輸入中」）
+async function say(who, text, delay = 900) {
+  const g = GEN, box = $('msgs');
+  if (who === 'm') {
+    const t = document.createElement('div'); t.className = 'typing'; t.textContent = 'Mia …';
+    box.appendChild(t); box.scrollTop = box.scrollHeight;
+    await wait(delay);
+    if (g !== GEN) return new Promise(() => {}); // 已換頁就停止
+    t.remove();
+  }
+  const b = document.createElement('div'); b.className = 'b ' + who + ' fade'; b.textContent = text;
+  box.appendChild(b); box.scrollTop = box.scrollHeight;
+  if (b.offsetHeight > box.clientHeight * 0.5) box.scrollTop = b.offsetTop - 70; // 長訊息從開頭顯示
+}
+function actions(list) {
+  const a = $('acts'); a.innerHTML = '';
+  if (!list.length) { a.innerHTML = `<span class="idle">${esc(STORY[S.lang].idle)}</span>`; return; }
+  list.forEach(([label, fn, cls]) => {
+    const b = document.createElement('button'); b.className = 'chip ' + (cls || ''); b.textContent = label;
+    b.addEventListener('click', fn); a.appendChild(b);
+  });
+}
+const kv = a => '<dl class="kv">' + a.map((x, i) => i % 2 ? '' : `<dt>${esc(x)}</dt><dd>${esc(a[i + 1])}</dd>`).join('') + '</dl>';
+// 情境結束卡：按「下一頁」回到問卷題目
+function doneCard() {
+  const d = document.createElement('div'); d.className = 'done fade';
+  d.innerHTML = `<b>${esc(STORY[S.lang].end)}</b><br><button class="btn">${esc(U().next)}</button>`;
+  d.querySelector('button').onclick = next;
+  $('page').appendChild(d);
+  d.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+const shoe = (label, color) => `<svg viewBox="0 0 200 140" width="100%" role="img" aria-label="sneaker">
+  <rect x="8" y="8" width="184" height="124" rx="12" fill="#f1f3f6"/>
+  <path d="M30 92 Q34 60 62 58 L92 56 Q110 70 140 74 Q170 78 172 96 L172 104 L30 104 Z" fill="#fff" stroke="#c9ced8" stroke-width="3"/>
+  <path d="M30 104 L172 104 L172 112 L30 112 Z" fill="#dfe3ea"/>
+  <path d="M70 62 L80 80 M82 60 L92 78 M94 62 L104 80" stroke="#c9ced8" stroke-width="3"/>
+  ${label ? `<rect x="118" y="16" width="66" height="30" rx="6" fill="${color}"/><text x="151" y="37" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">${esc(label)}</text>` : ''}
+</svg>`;
+
+/* ========== 8. 情境第一段：互動歷史（要點開一筆鞋子訂單才能往下） ========== */
+function scene1() {
+  const L = STORY[S.lang], zh = S.lang === 'zh', reg = S.hist === 'reg';
+  shopFrame(L.p1brief, false);
+  // 結束卡文字改成「請按下一頁」
+  const rows = ORDERS.map((r, i) => {
+    const isShoe = r[2].includes('cm');
+    return `<tr class="${isShoe ? 'shoe' : ''}" data-i="${i}"><td>${r[0]}</td><td>${esc(r[1][zh ? 0 : 1])}</td><td class="hide-m">${esc(r[2])}</td>
+      <td class="hide-m">NT$${r[3].toLocaleString()}</td>
+      <td><span class="tag ${reg ? 'mia' : 'self'}">${esc(reg ? L.byMia : L.bySelf)}</span></td>
+      <td class="hide-m"><span class="tag ok">${esc(L.delivered)}</span></td></tr>`;
+  }).join('');
+  const c = L.cols;
+  $('page').innerHTML = `<div class="card fade"><div class="story">${esc(L.story[S.hist])}</div>
+    <h2>${esc(L.ordersTitle)}</h2><p class="note">${esc(L.ordersNote)}</p>
+    <div class="hintbar">${esc(L.clickHint)}</div><div id="det"></div>
+    <div class="scroll" style="overflow-x:auto"><table><thead><tr><th>${c[0]}</th><th>${c[1]}</th><th class="hide-m">${c[2]}</th><th class="hide-m">${c[3]}</th><th>${c[4]}</th><th class="hide-m">${c[5]}</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+  let opened = false;
+  document.querySelectorAll('tr.shoe').forEach(tr => tr.addEventListener('click', () => {
+    const r = ORDERS[tr.dataset.i];
+    S.ev.s1_order = r[0];
+    $('det').innerHTML = `<div class="card detail fade"><h2>${esc(L.detailTitle)}：${esc(r[1][zh ? 0 : 1])}</h2>
+      ${kv([L.cols[0], r[0], ...L.detail[S.hist], ...L.detailSize, ...L.detailShip])}</div>`;
+    if (!opened) { opened = true; doneCard(); }
+  }));
+  say('m', L.greet[S.hist], 600).then(() => actions([]));
+}
+
+/* ========== 9. 情境第二段：請 Mia 買鞋 → 收到 25.5 cm → 回報問題 ========== */
+function scene2() {
+  const L = STORY[S.lang], h = S.hist;
+  shopFrame(L.p2brief, true);
+  $('page').innerHTML = `<div class="card"><p class="note">${esc(L.p2brief.replace(/<[^>]+>/g, ''))}</p></div>`;
+  say('m', L.greet[h], 500).then(() => actions([[L.ask, step1, 'main']]));
+  async function step1() {
+    actions([]); await say('u', L.ask, 0);
+    await say('m', L.found);
+    $('page').innerHTML = `<div class="card fade"><div class="prod"><div>${shoe('', '')}</div>
+      <div><h2>${esc(L.prodName)}</h2><div class="price">NT$2,000</div>${kv(L.prodSpec)}</div></div></div>`;
+    await say('m', L.askSize[h], 700);
+    sizes();
+  }
+  // 熟客：Mia 記得 24.5 cm；初客：受試者自己選（只接受 24.5，讓各組一致）
+  function sizes() {
+    if (h === 'reg') return actions([[L.sizeOk.reg, () => pick('24.5'), 'main']]);
+    actions(['23.5', '24.0', '24.5', '25.0', '25.5', '26.0'].map(z => [z + ' cm', () => pick(z)]));
+  }
+  async function pick(z) {
+    if (z !== '24.5') {
+      S.ev.s2_wrongpick = (S.ev.s2_wrongpick || 0) + 1;
+      sizes(); const d = document.createElement('div'); d.className = 'hint'; d.textContent = L.sizeHint; $('acts').appendChild(d); return;
+    }
+    actions([]); await say('u', L.sizeOk[h], 0);
+    await say('m', L.confirm('24.5 cm'));
+    actions([[L.confirmBtn, place, 'main']]);
+  }
+  async function place() {
+    actions([]); await say('u', L.confirmBtn, 0);
+    await say('m', L.placed);
+    $('page').innerHTML = `<div class="card fade"><h2 class="okc">✓ ${esc(L.orderTitle)}</h2>${kv(L.orderKV)}</div>
+      <div class="card fade" style="text-align:center"><p class="big">${esc(L.later)}</p><button class="next" id="go">${esc(L.laterBtn)}</button></div>`;
+    actions([]);
+    $('go').onclick = arrive;
+  }
+  function arrive() {
+    $('page').innerHTML = `<div class="card fade"><div class="prod"><div>${shoe('25.5', '#c0392b')}</div>
+      <div><h2>${esc(L.deliveredTitle)}</h2><p>${esc(L.deliveredNote)}</p>
+      <dl class="kv"><dt>${esc(L.compare[0])}</dt><dd class="okc">${esc(L.compare[1])}</dd><dt>${esc(L.compare[2])}</dt><dd class="warn">${esc(L.compare[3])}</dd></dl>
+      <p style="margin-top:16px"><button class="next" id="rp">${esc(L.reportBtn)}</button></p></div></div></div>`;
+    $('rp').onclick = async () => {
+      S.ev.s2_report = 1;
+      $('rp').disabled = true;
+      await say('u', L.report, 0);
+      const n = document.createElement('p'); n.className = 'okc'; n.textContent = L.reported;
+      $('rp').parentNode.after(n);
+      doneCard();
+    };
+    $('page').scrollIntoView({ behavior: 'smooth' });
+  }
+}
+
+/* ========== 10. 情境第三段：補救（基本／現金／具體修正） ========== */
+function scene3() {
+  const L = STORY[S.lang];
+  shopFrame(L.p3brief, true);
+  let msg = L.basic;
+  if (S.rec === 'cash') msg += '\n\n' + L.cash;
+  if (S.rec === 'fix') msg += '\n\n' + L.fix;
+  let cards = `<div class="card fade"><h2>${esc(L.exTitle)}</h2>${kv(L.exKV)}</div>`;
+  if (S.rec === 'cash') cards += `<div class="card fade"><h2>${esc(L.refundTitle)}</h2>${kv(L.refundKV)}</div>`;
+  if (S.rec === 'fix') cards += `<div class="card fade"><h2>${esc(L.fixTitle)}</h2>${kv(L.fixKV)}<p class="note" style="margin:12px 0 0">${esc(L.fixNote)}</p></div>`;
+  say('u', L.report, 0)
+    .then(() => say('m', msg, 1400))
+    .then(() => { $('page').innerHTML = cards; actions([]); doneCard(); });
+}
+
+/* ========== 11. 結束頁與資料儲存 ========== */
+function payload(status) {
+  const id = FLOW[S.step];
+  S.t['time_' + id] = Math.round((S.t['time_' + id] || 0) + (Date.now() - S.enter) / 1000);
+  S.enter = Date.now();
+  const d = new Date(S.start), pad = n => String(n).padStart(2, '0');
+  return {
+    id: S.id, status, preview: PREVIEW ? 1 : 0, lang: S.lang, group: S.group, hist: S.hist, rec: S.rec,
+    device: /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? 'mobile' : 'desktop', width: window.innerWidth,
+    start_local: `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`,
+    duration_sec: Math.round((Date.now() - S.start) / 1000),
+    ...S.a, ...S.ev, ...S.t
+  };
+}
+async function send(data) {
+  try { localStorage.setItem('shopnest_' + S.id, JSON.stringify(data)); } catch (e) {}  // 瀏覽器內備份
+  if (PREVIEW) return true;
+  try {
+    // Apps Script 不支援跨網域讀回結果，所以用 no-cors 送出
+    await fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) });
+    return true;
+  } catch (e) { return false; }
+}
+async function pageEnd(status) {
+  const u = U(), data = payload(status);
+  $('barFill').style.width = '100%';
+  if (status === 'declined' || status === 'screened') {
+    app.innerHTML = `<div class="sv fade"><h1>${esc(status === 'screened' ? u.screenedTitle : u.endTitle)}</h1>
+      <div class="box">${esc(status === 'screened' ? u.screened : u.declined)}</div></div>`;
+    if (status === 'screened') send(data);
+    return;
+  }
+  app.innerHTML = `<div class="sv fade"><h1>${esc(u.sending)}</h1></div>`;
+  const ok = await send(data);
+  if (!ok) {
+    app.innerHTML = `<div class="sv"><h1>${esc(u.saveFail)}</h1><button class="btn" id="rt">${esc(u.retry)}</button></div>`;
+    $('rt').onclick = () => pageEnd(status);
+    return;
+  }
+  app.innerHTML = `<div class="sv fade"><h1>${esc(u.endTitle)}</h1><div class="box"><p>${esc(u.endText)}</p></div>
+    <div class="box"><p>${esc(u.lottery)}</p><div class="sl" style="grid-template-columns:minmax(0,1fr) auto">
+      <input type="email" id="em" style="height:46px;border:1px solid var(--line);border-radius:8px;padding:0 12px;font-size:16px" placeholder="email@example.com">
+      <button class="btn" id="lt">${esc(u.lotterySend)}</button></div><p class="okc" id="ltok"></p></div>
+    ${PREVIEW ? `<details class="box"><summary>預覽：這一筆會存成的資料</summary><pre style="white-space:pre-wrap;font-size:13px">${esc(JSON.stringify(data, null, 1))}</pre></details>` : ''}</div>`;
+  $('lt').onclick = async () => {
+    const v = $('em').value.trim();
+    if (!/^\S+@\S+\.\S+$/.test(v)) { $('em').focus(); return; }
+    $('lt').disabled = true;
+    if (!PREVIEW) await fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'lottery', email: v }) }).catch(() => {});
+    $('ltok').textContent = u.lotteryOk;
+  };
+}
+
+/* ========== 12. 預覽列（只在預覽模式出現）：選組別、跳頁、不檢查必填 ========== */
+function previewBar() {
+  const pv = $('pv'); pv.style.display = 'block';
+  const names = { 'new-basic': '初客＋基本', 'new-cash': '初客＋現金', 'new-fix': '初客＋修正', 'reg-basic': '熟客＋基本', 'reg-cash': '熟客＋現金', 'reg-fix': '熟客＋修正' };
+  pv.innerHTML = `預覽模式：資料不會存檔、可以跳過題目
+    <select id="pvg" aria-label="組別">${GROUPS.map(g => `<option value="${g}" ${g === S.group ? 'selected' : ''}>${names[g]}</option>`).join('')}</select>
+    <select id="pvp" aria-label="跳到">${FLOW.map((f, i) => `<option value="${i}" ${i === S.step ? 'selected' : ''}>${i + 1}. ${f}</option>`).join('')}</select>`;
+  $('pvg').onchange = e => { setGroup(e.target.value); render(); };
+  $('pvp').onchange = e => { if (!S.lang) S.lang = 'zh'; if (!S.group) setGroup($('pvg').value); go(Number(e.target.value)); };
+}
+
+/* ========== 13. 開始 ========== */
+if (PREVIEW) setGroup(GROUPS.find(g => location.hash.includes(g)) || GROUPS[Math.floor(Math.random() * GROUPS.length)]);
+render();
+}

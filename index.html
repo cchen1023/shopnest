@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShopNest 購物情境研究</title>
+<meta name="claude:search" content="An online research survey built around a mock shopping website called ShopNest with an AI shopping assistant named Mia. Participants read their order history, ask Mia to buy sneakers, receive the wrong size, read Mia's response, and answer seven-point rating questions between the scenario parts. Works on phones and computers in Chinese or English, like a Qualtrics-style experiment with an embedded e-commerce mock-up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 全站共用：固定淺色，像真實購物網站 */
+:root{color-scheme:light;--bg:#f4f5f7;--card:#fff;--ink:#1d2330;--sub:#5b6475;--line:#e3e6ec;--brand:#1f3a5f;--accent:#e8613c;--mia:#13867a;--mia-soft:#e3f3f1;--warn:#c0392b;--ok:#23803d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+/* 預覽模式提示列（正式施測不會出現） */
+#pv{display:none;background:#ffd84d;padding:8px 16px;font-size:14px;text-align:center}
+#pv select,#pv button{font-size:14px;margin-left:6px;padding:4px 8px;min-height:34px}
+/* 進度條 */
+#bar{height:6px;background:#e3e6ec}#bar i{display:block;height:100%;width:0;background:var(--mia);transition:width .3s}
+</style>
+<div id="pv"></div>
+<div id="bar"><i id="barFill"></i></div>
+
+<style>
+/* ===== 問卷頁 ===== */
+.sv{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+.sv h1{font-size:28px;line-height:1.25;margin:0 0 10px}
+.sv .lead{color:var(--sub);margin:0 0 22px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:14px}
+.q.err{border-color:var(--warn);box-shadow:0 0 0 2px #f4c7c1}
+.q p{margin:0 0 12px;font-weight:500}
+.scale{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.scale label{display:grid;place-items:center;height:46px;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-weight:500;background:#fafbfc}
+.scale input,.opts input{position:absolute;opacity:0;pointer-events:none}
+.scale input:checked+span{color:#fff}
+.scale label:has(input:checked){background:var(--mia);border-color:var(--mia);color:#fff}
+.ends{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--sub);margin-top:6px}
+.opts{display:grid;gap:8px}
+.opts label{display:flex;align-items:center;gap:10px;min-height:46px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;cursor:pointer;background:#fafbfc}
+.opts label:has(input:checked){background:var(--mia-soft);border-color:var(--mia)}
+.opts label::before{content:"";width:18px;height:18px;border-radius:50%;border:2px solid #9aa1ad;flex:none}
+.opts label:has(input:checked)::before{border:6px solid var(--mia)}
+.sl{display:grid;grid-template-columns:minmax(0,1fr) 70px;gap:14px;align-items:center}
+.sl input{width:100%;height:44px;accent-color:var(--mia)}
+.sl output{font-weight:700;font-size:20px;text-align:right}
+.nav{display:flex;justify-content:flex-end;margin-top:22px;gap:10px;align-items:center}
+.btn{background:var(--brand);color:#fff;border:0;border-radius:10px;padding:13px 30px;font-size:17px;min-height:48px}
+.btn.alt{background:#fff;color:var(--brand);border:2px solid var(--brand)}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.msg{color:var(--warn);font-weight:500}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px}
+.langs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+.langs button{min-height:64px;font-size:20px}
+@media(max-width:600px){.sv h1{font-size:23px}.scale{gap:4px}.scale label{height:42px}}
+</style>
+
+<style>
+/* ===== 情境頁（ShopNest 購物網站） ===== */
+#brief{background:#fff8e6;border-bottom:1px solid #f0dfb0;padding:14px 18px}
+#brief div{max-width:1240px;margin:0 auto}
+#brief b{color:#8a5a00}
+header{background:var(--brand);color:#fff}
+header .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:24px;padding:14px 18px}
+.logo{font-weight:700;font-size:24px}.logo span{color:var(--accent)}
+.search{flex:1;background:#fff;border-radius:6px;padding:8px 14px;color:#8a93a3;font-size:15px}
+.navl{display:flex;gap:18px;font-size:15px;opacity:.9}
+.cats{background:#fff;border-bottom:1px solid var(--line)}
+.cats .in{max-width:1240px;margin:0 auto;padding:8px 18px;display:flex;gap:22px;font-size:14px;color:var(--sub);flex-wrap:wrap}
+.shop{max-width:1240px;margin:0 auto;padding:22px 18px 40px;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:22px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin-bottom:18px}
+.card h2{margin:0 0 6px;font-size:21px}
+.card .note{color:var(--sub);font-size:15px;margin:0 0 12px}
+.story{background:#f7f9fc;border-left:4px solid var(--brand);padding:14px 16px;border-radius:6px;margin-bottom:16px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--sub);font-weight:500;font-size:14px}
+tr.shoe{cursor:pointer;background:#fffaf2}
+tr.shoe:hover{background:#fff1dc}
+tr.shoe td:nth-child(2){font-weight:700;color:var(--brand);text-decoration:underline}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;white-space:nowrap}
+.tag.mia{background:var(--mia-soft);color:var(--mia)}.tag.self{background:#eef0f4;color:#4a5263}.tag.ok{background:#e9f6ec;color:var(--ok)}
+.hintbar{background:#fff1dc;border:1px solid #f3c98c;border-radius:8px;padding:10px 14px;margin-bottom:12px;font-weight:500}
+.detail{border:2px solid var(--mia);background:var(--mia-soft)}
+.prod{display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px;align-items:center}
+.price{font-size:26px;font-weight:700;color:var(--accent)}
+.kv{display:grid;grid-template-columns:7em minmax(0,1fr);gap:4px 12px;font-size:15px;margin:0}
+.kv dt{color:var(--sub)}.kv dd{margin:0}
+.big{font-size:20px;font-weight:700}.warn{color:var(--warn);font-weight:700}.okc{color:var(--ok);font-weight:700}
+.fade{animation:fd .5s ease}@keyframes fd{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.next{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:12px 26px;font-size:16px;min-height:46px}
+.done{background:var(--brand);color:#fff;border-radius:10px;padding:20px;text-align:center}
+.done .btn{background:#fff;color:var(--brand);margin-top:10px}
+/* Mia 對話框 */
+aside{background:var(--card);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;height:620px;position:sticky;top:12px;overflow:hidden}
+.chead{display:flex;gap:12px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.av{width:40px;height:40px;border-radius:50%;background:var(--mia);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.chead small{display:block;color:var(--sub);font-size:13px}
+#msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:#fafbfc}
+.b{max-width:88%;padding:10px 14px;border-radius:14px;font-size:15px;line-height:1.55;white-space:pre-line}
+.b.m{background:#fff;border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
+.b.u{background:var(--brand);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.typing{color:var(--sub);font-size:14px}
+#acts{padding:12px 16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;min-height:68px;align-items:center}
+.chip{border:1px solid var(--mia);background:#fff;color:var(--mia);border-radius:999px;padding:8px 16px;min-height:44px;font-size:15px}
+.chip.main{background:var(--mia);color:#fff}
+.hint{font-size:14px;color:var(--warn);width:100%}
+.idle{color:#9aa1ad;font-size:14px}
+/* 手機版：上下排列；對話框放在內容上方（第二、三段要先看到 Mia） */
+@media(max-width:900px){
+  .shop{grid-template-columns:minmax(0,1fr)}
+  aside{position:static;height:440px}
+  .shop.chatfirst aside{order:-1}
+  .search,.navl{display:none}
+  header .in{padding:10px 16px}
+  .prod{grid-template-columns:minmax(0,1fr)}
+  .prod svg{max-width:220px}
+  .hide-m{display:none}
+}
+</style>
+
+<main id="app"></main>
+
+<script src="items.js"></script>
+<script src="scenario.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
