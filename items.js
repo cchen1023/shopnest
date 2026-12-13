@@ -37,7 +37,8 @@ const PAGES = {
   pre: {
     title: { zh: '關於你自己', en: 'About you' },
     items: [
-      { code: 'SC1', type: 'likert', zh: '平常我自己網購鞋子時，選尺寸很有把握。', en: 'When I buy shoes online myself, I am confident about choosing the right size.' },
+      // 控制變數：受試者是否清楚自己的鞋子尺寸（排除「可能是自己記錯尺寸」的歸因）
+      { code: 'SC1', type: 'likert', zh: '我清楚記得自己鞋子的尺寸。', en: 'I clearly remember my own shoe size.' },
       // 科技創新性：Agarwal & Prasad (1998)，七點量表；題目文字待下載原文核對
       { code: 'PI1', type: 'likert', zh: '如果聽說有新的資訊科技，我會想辦法試試看。', en: 'If I heard about a new information technology, I would look for ways to experiment with it.' },
       { code: 'PI2', type: 'likert', zh: '在朋友之間，我通常是最早嘗試新資訊科技的人。', en: 'Among my peers, I am usually the first to try out new information technologies.' },
