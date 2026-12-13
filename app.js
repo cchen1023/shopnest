@@ -257,7 +257,7 @@ function scene1() {
   // 結束卡文字改成「請按下一頁」
   const rows = ORDERS.map((r, i) => {
     const isShoe = r[2].includes('cm');
-    return `<tr class="${isShoe ? 'shoe' : ''}" data-i="${i}"><td>${r[0]}</td><td>${esc(r[1][zh ? 0 : 1])}</td><td class="hide-m">${esc(r[2])}</td>
+    return `<tr class="${isShoe ? 'shoe' : ''}" data-i="${i}"><td>${r[0]}</td><td>${esc(r[1][zh ? 0 : 1])}${isShoe ? ` <span class="viewbtn">${esc(L.viewBtn)}</span>` : ''}</td><td class="hide-m">${esc(r[2])}</td>
       <td class="hide-m">NT$${r[3].toLocaleString()}</td>
       <td><span class="tag ${reg ? 'mia' : 'self'}">${esc(reg ? L.byMia : L.bySelf)}</span></td>
       <td class="hide-m"><span class="tag ok">${esc(L.delivered)}</span></td></tr>`;
@@ -266,7 +266,8 @@ function scene1() {
   $('page').innerHTML = `<div class="card fade"><div class="story">${esc(L.story[S.hist])}</div>
     <h2>${esc(L.ordersTitle)}</h2><p class="note">${esc(L.ordersNote)}</p>
     <div class="hintbar">${esc(L.clickHint)}</div><div id="det"></div>
-    <div class="scroll" style="overflow-x:auto"><table><thead><tr><th>${c[0]}</th><th>${c[1]}</th><th class="hide-m">${c[2]}</th><th class="hide-m">${c[3]}</th><th>${c[4]}</th><th class="hide-m">${c[5]}</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+    <div class="scroll" style="overflow-x:auto"><table><thead><tr><th>${c[0]}</th><th>${c[1]}</th><th class="hide-m">${c[2]}</th><th class="hide-m">${c[3]}</th><th>${c[4]}</th><th class="hide-m">${c[5]}</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p class="tablenote">${esc(L.tableNote)}</p></div>`;   // 表格下方灰字：提醒點開鞋子訂單才會出現下一頁
   let opened = false;
   document.querySelectorAll('tr.shoe').forEach(tr => tr.addEventListener('click', () => {
     const r = ORDERS[tr.dataset.i];

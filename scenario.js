@@ -11,17 +11,17 @@ const STORY = {
     // 第一段：平台介紹與互動歷史
     p1brief: '<b>情境說明：</b>請想像你正在使用 ShopNest 這個購物平台。ShopNest 有一位 AI 購物助理 Mia，可以依照你的需求挑選商品，並直接幫你下單。請仔細閱讀下方內容。',
     story: {
-      reg: '過去六個月，你已經請 Mia 代購 12 次，包括衣服、日用品，以及兩雙 24.5 cm 的鞋。每一次 Mia 都買對了商品、尺寸和數量，也都準時送達。',
+      reg: '過去六個月，你已經請 Mia 代購 12 次，包括衣服、日用品，以及兩雙 24.5 cm 的鞋。每一次 Mia 都買對了商品、尺寸和數量，也都準時送達。Mia 也很了解你的喜好，例如你喜歡簡單、好搭配的款式。',
       new: '過去六個月，你在這個平台自己下單 12 次，包括衣服、日用品，以及兩雙 24.5 cm 的鞋，每一次都順利收到正確的商品。你從來沒有用過 Mia，今天是你第一次使用 Mia，請它幫你代購。'
     },
-    clickHint: '請點開其中一雙鞋子的訂單，查看詳細內容。', detailTitle: '訂單明細',
+    clickHint: '請點開其中一雙鞋子的訂單，查看詳細內容。', viewBtn: '查看明細 ›', tableNote: '點開鞋子訂單後即可進入下一頁。', detailTitle: '訂單明細',
     detail: { reg: ['下單方式', '由 Mia 代購'], new: ['下單方式', '自行下單'] }, detailSize: ['尺寸', '24.5 cm（正確）'], detailShip: ['送達', '準時送達'],
     reportBtn: '回報問題：收到的尺寸不對', reported: '已送出回報，Mia 會盡快回覆你。',
     ordersTitle: '我的訂單（過去六個月）', ordersNote: '共 12 筆，全部已送達', emptyTitle: '我的訂單', emptyNote: '目前沒有任何訂單紀錄。',
     cols: ['日期', '商品', '規格', '金額', '下單方式', '狀態'],
     byMia: 'Mia 代購', bySelf: '自行下單', delivered: '已送達',
     greet: {
-      reg: '歡迎回來！我是 Mia。過去六個月我幫你買了 12 次東西，需要的時候跟我說一聲就好。',
+      reg: '歡迎回來！我是 Mia。過去六個月我幫你買了 12 次東西，也記得你的尺寸和喜好，需要的時候跟我說一聲就好。',
       new: '你好，我是 Mia，ShopNest 的 AI 購物助理。這是你第一次使用我，告訴我你想買什麼，我可以幫你挑選並直接下單。'
     },
     // 第二段：請 Mia 買鞋，收到錯誤尺寸
@@ -54,17 +54,17 @@ const STORY = {
     end: 'This part of the scenario has ended', endSub: 'Please return to the survey tab and continue.',
     p1brief: '<b>Scenario:</b> Imagine that you are using an online shopping platform called ShopNest. ShopNest has an AI shopping assistant, Mia, who can choose products for you and place orders on your behalf. Please read the information below carefully.',
     story: {
-      reg: 'Over the past six months, you have asked Mia to buy things for you 12 times, including clothes, household items and two pairs of shoes in size 24.5 cm. Every time, Mia bought the right item, size and quantity, and it arrived on time.',
+      reg: 'Over the past six months, you have asked Mia to buy things for you 12 times, including clothes, household items and two pairs of shoes in size 24.5 cm. Every time, Mia bought the right item, size and quantity, and it arrived on time. Mia also knows your preferences well; for example, you like simple styles that are easy to match.',
       new: 'Over the past six months, you have placed 12 orders on this platform yourself, including clothes, household items and two pairs of shoes in size 24.5 cm. Every time, you received the right item. You have never used Mia before. Today is your first time using Mia, and you are asking it to buy something for you.'
     },
-    clickHint: 'Please open one of the shoe orders to see its details.', detailTitle: 'Order details',
+    clickHint: 'Please open one of the shoe orders to see its details.', viewBtn: 'View details ›', tableNote: 'Open a shoe order to continue to the next page.', detailTitle: 'Order details',
     detail: { reg: ['Ordered by', 'Mia'], new: ['Ordered by', 'You'] }, detailSize: ['Size', '24.5 cm (correct)'], detailShip: ['Delivery', 'Delivered on time'],
     reportBtn: 'Report a problem: wrong size received', reported: 'Your report has been sent. Mia will reply soon.',
     ordersTitle: 'My orders (past six months)', ordersNote: '12 orders, all delivered', emptyTitle: 'My orders', emptyNote: 'You have no orders yet.',
     cols: ['Date', 'Item', 'Spec', 'Amount', 'Ordered by', 'Status'],
     byMia: 'Mia', bySelf: 'You', delivered: 'Delivered',
     greet: {
-      reg: 'Welcome back! I\'m Mia. I\'ve shopped for you 12 times over the past six months. Just let me know what you need.',
+      reg: 'Welcome back! I\'m Mia. I\'ve shopped for you 12 times over the past six months, and I remember your size and preferences. Just let me know what you need.',
       new: 'Hi, I\'m Mia, ShopNest\'s AI shopping assistant. This is your first time using me. Tell me what you\'d like to buy, and I can choose it and place the order for you.'
     },
     p2brief: '<b>Your task:</b> This time you want a pair of white sneakers with a budget of NT$2,000, and your shoe size is 24.5 cm. Please use the chat with Mia to ask it to buy them.',

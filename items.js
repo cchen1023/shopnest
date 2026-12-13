@@ -89,7 +89,7 @@ const PAGES = {
       { code: 'FR1', type: 'likert', zh: '這次 Mia 的代購讓我覺得很挫折。', en: "Mia's purchase this time frustrated me." },
       { code: 'FR2', type: 'likert', zh: 'Mia 買錯之後，我覺得非常挫折。', en: "I am very frustrated after Mia's mistake." },
       { code: 'ATT1', type: 'likert', check: 6, zh: '為了確認你有仔細閱讀，這一題請選「6」。', en: 'To show that you are reading carefully, please select "6" for this item.' },
-      { code: 'FR3', type: 'likert', zh: '處理這次的代購之後，我會說我很挫折。', en: 'I would say that I am frustrated after dealing with Mia.' },
+      { code: 'FR3', type: 'likert', zh: '整體來說，經歷這次代購之後，我感到很挫折。', en: 'I would say that I am frustrated after dealing with Mia.' },
       { code: 'FR4', type: 'likert', zh: 'Mia 買錯尺寸這件事讓我覺得很煩躁。', en: 'I feel annoyed that Mia bought the wrong size.' },
       // 穩定性歸因：ST1–ST4 Iglesias et al. (2015)；ST5–ST6 Belanche et al. (2020)
       { code: 'ST1', type: 'likert', zh: 'Mia 買錯尺寸的原因，很可能在不久的將來再次出現。', en: 'It is very likely that the cause of Mia buying the wrong size will come up again in the near future.' },

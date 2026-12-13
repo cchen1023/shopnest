@@ -86,6 +86,10 @@ th{color:var(--sub);font-weight:500;font-size:14px}
 tr.shoe{cursor:pointer;background:#fffaf2}
 tr.shoe:hover{background:#fff1dc}
 tr.shoe td:nth-child(2){font-weight:700;color:var(--brand);text-decoration:underline}
+/* 鞋子訂單旁的「查看明細」按鈕，讓受試者知道這兩列可以點 */
+.viewbtn{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;background:var(--brand);color:#fff;font-size:.8em;font-weight:600;text-decoration:none;white-space:nowrap}
+tr.shoe td:nth-child(2) .viewbtn{text-decoration:none;color:#fff}
+.tablenote{color:#888;font-size:.9em;margin-top:10px}
 .tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;white-space:nowrap}
 .tag.mia{background:var(--mia-soft);color:var(--mia)}.tag.self{background:#eef0f4;color:#4a5263}.tag.ok{background:#e9f6ec;color:var(--ok)}
 .hintbar{background:#fff1dc;border:1px solid #f3c98c;border-radius:8px;padding:10px 14px;margin-bottom:12px;font-weight:500}
