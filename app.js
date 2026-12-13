@@ -26,8 +26,11 @@ const UI = {
     consent: [
       '你好！這是國立中央大學 IMBA 碩士論文的研究問卷，主題是消費者使用 AI 購物助理的經驗。',
       '問卷大約需要 15 分鐘。過程中你會看到一個購物網站的情境，並親自操作幾個步驟，之後回答一些問題。答案沒有對錯，請依照你真實的感受作答。',
-      '本問卷採匿名方式，不會蒐集可以辨識你身分的資料；資料只用於學術研究。你可以隨時關閉網頁停止作答，不會有任何不利影響。'
+      '本問卷採匿名方式，不會蒐集可以辨識你身分的資料。所有資料僅用於本碩士論文及相關學術發表，並以整體統計結果呈現，不會單獨呈現任何個人的回答。',
+      '參與完全自願，你可以隨時關閉網頁停止作答，不會有任何不利影響。'
     ],
+    // 研究者與指導教授（顯示在研究說明頁最下方）
+    team: ['研究者：國立中央大學 IMBA 碩士生 王芊渝', '指導教授：許文錦 教授'],
     contact: '研究者聯絡信箱：',
     screenTitle: '開始之前',
     screenedTitle: '謝謝你的參與', screened: '本研究需要年滿 18 歲、且過去 6 個月內曾在網路上購買衣服或鞋子的受試者。你不符合條件，問卷到此結束，謝謝！',
@@ -44,8 +47,10 @@ const UI = {
     consent: [
       'Hello! This survey is part of a master’s thesis at the IMBA program, National Central University, Taiwan. It is about consumers’ experiences with AI shopping assistants.',
       'The survey takes about 15 minutes. You will see a scenario on a shopping website, try a few steps yourself, and answer some questions. There are no right or wrong answers; please answer based on how you really feel.',
-      'The survey is anonymous and does not collect information that could identify you. The data will be used for academic research only. You may close the page and stop at any time without any consequences.'
+      'The survey is anonymous and does not collect information that could identify you. All data will be used only for this master’s thesis and related academic publications, and will be reported only as group-level statistics.',
+      'Taking part is completely voluntary. You may close the page and stop at any time without any consequences.'
     ],
+    team: ['Researcher: Chien-Yu Wang, IMBA master’s student, National Central University', 'Advisor: Prof. Allen Hsu'],
     contact: 'Researcher’s email: ',
     screenTitle: 'Before we start',
     screenedTitle: 'Thank you', screened: 'This study requires participants who are 18 or older and have bought clothes or shoes online in the past 6 months. You do not meet the criteria, so the survey ends here. Thank you!',
@@ -169,7 +174,7 @@ function pageConsent() {
   const u = U();
   app.innerHTML = `<div class="sv fade"><h1>${esc(u.consentTitle)}</h1><div class="box">
     ${u.consent.map(p => `<p>${esc(p)}</p>`).join('')}
-    ${CONTACT ? `<p>${esc(u.contact)}${esc(CONTACT)}</p>` : ''}</div>
+    <p>${u.team.map(esc).join('<br>')}${CONTACT ? `<br>${esc(u.contact)}${esc(CONTACT)}` : ''}</p></div>
     <div class="nav"><button class="btn alt" id="no">${esc(u.decline)}</button><button class="btn" id="ok">${esc(u.agree)}</button></div></div>`;
   $('no').onclick = () => pageEnd('declined');
   $('ok').onclick = async () => {
