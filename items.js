@@ -39,7 +39,7 @@ const PAGES = {
     items: [
       // 控制變數：受試者是否清楚自己的鞋子尺寸（排除「可能是自己記錯尺寸」的歸因）
       { code: 'SC1', type: 'likert', zh: '我清楚記得自己鞋子的尺寸。', en: 'I clearly remember my own shoe size.' },
-      // 科技創新性：Agarwal & Prasad (1998)，七點量表；題目文字待下載原文核對
+      // 科技創新性：Agarwal & Prasad (1998, p. 210)，七點量表，α = .84；PI3 為反向題（12/13 已對照原文）
       { code: 'PI1', type: 'likert', zh: '如果聽說有新的資訊科技，我會想辦法試試看。', en: 'If I heard about a new information technology, I would look for ways to experiment with it.' },
       { code: 'PI2', type: 'likert', zh: '在朋友之間，我通常是最早嘗試新資訊科技的人。', en: 'Among my peers, I am usually the first to try out new information technologies.' },
       { code: 'PI3', type: 'likert', r: true, zh: '一般來說，我對嘗試新的資訊科技會猶豫。', en: 'In general, I am hesitant to try out new information technologies.' },
@@ -58,11 +58,10 @@ const PAGES = {
       { code: 'SH1', type: 'likert', zh: 'Mia 過去幫我代購的結果都很好。', en: 'The purchases Mia has made for me in the past have been exceptional.' },
       { code: 'SH2', type: 'likert', r: true, zh: 'Mia 過去幫我代購的品質很差。', en: "The quality of Mia's past purchases for me has been poor." },
       { code: 'SH3', type: 'likert', zh: '在這次之前，我已經讓 Mia 幫我買過很多次東西。', en: 'Before this purchase, I had let Mia buy things for me many times.' },
-      // 購買表現期待：Hien et al. (2024)；PE4 Jones-Jang & Park (2023)
+      // 購買表現期待：Hien et al. (2024, p. 8)（12/15 刪除滑桿題 PE4）
       { code: 'PE1', type: 'likert', zh: '我預期 Mia 這次代購不會出問題。', en: 'I expect no problems when Mia makes this purchase for me.' },
       { code: 'PE2', type: 'likert', zh: '我預期 Mia 這次代購能完全符合我的需求。', en: 'I expect this purchase by Mia to fully meet my needs.' },
       { code: 'PE3', type: 'likert', zh: '我預期 Mia 這次代購的品質會很好。', en: "I expect the quality of Mia's purchasing service to be good this time." },
-      { code: 'PE4', type: 'slider', zh: '你覺得 Mia 這次買對尺寸的機率是多少？', en: 'How likely do you think it is that Mia will buy the correct size this time?' },
       ...et('T0')
     ]
   },
@@ -81,11 +80,10 @@ const PAGES = {
   t1: {
     title: { zh: '收到錯誤尺寸之後，你的感受是？', en: 'After receiving the wrong size, how do you feel?' },
     items: [
-      // 意外程度：Hien et al. (2024)；SU4 Schützwohl (1998)
-      { code: 'SU1', type: 'likert', zh: 'Mia 這次代購的結果比我預期的差。', en: 'My experience with Mia this time was worse than I expected.' },
-      { code: 'SU2', type: 'likert', zh: 'Mia 這次提供的代購服務比我預期的差。', en: 'The purchasing service provided by Mia was worse than I expected.' },
-      { code: 'SU3', type: 'likert', zh: '整體來說，我對 Mia 的大部分預期都落空了。', en: 'Overall, most of my expectations of using Mia were disconfirmed.' },
-      { code: 'SU4', type: 'sd', zh: 'Mia 買錯尺寸這件事，讓你有多意外？', en: "How surprising was Mia's mistake for you?", left: { zh: '一點也不意外', en: 'Not at all' }, right: { zh: '非常意外', en: 'Very strongly' } },
+      // 意外程度：三題改寫自 Ma et al. (2017, p. 9)，原量表 α = .950、AVE = .870（12/15 更換：原 Hien 題目測的是期望落差，SU4 與 SU3 重複已刪除）
+      { code: 'SU1', type: 'likert', zh: 'Mia 買錯尺寸，讓我感到驚訝。', en: 'I felt surprised that Mia bought the wrong size.' },
+      { code: 'SU2', type: 'likert', zh: 'Mia 買錯尺寸，讓我感到錯愕。', en: 'I felt astonished that Mia bought the wrong size.' },
+      { code: 'SU3', type: 'likert', zh: 'Mia 會買錯尺寸，完全出乎我的意料。', en: 'It was completely unexpected to me that Mia bought the wrong size.' },
       // 挫折感：Brendel et al. (2023)；FR4 Lee (2023)
       { code: 'FR1', type: 'likert', zh: '這次 Mia 的代購讓我覺得很挫折。', en: "Mia's purchase this time frustrated me." },
       { code: 'FR2', type: 'likert', zh: 'Mia 買錯之後，我覺得非常挫折。', en: "I am very frustrated after Mia's mistake." },
