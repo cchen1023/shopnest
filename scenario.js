@@ -48,9 +48,11 @@ const STORY = {
     fixNote: '下單前，Mia 會先比對訂單尺寸與這裡的設定；不一致時不會送出訂單。',
     // 12/16 新增：s3 要先點「查看處理紀錄」才看得到紀錄與下一頁；三組都點一次，只差在動畫內容
     viewRec: '查看處理紀錄', viewRecHint: '請點下方按鈕，查看 Mia 的處理紀錄。',
-    procEx: ['換貨處理中…', '✓ 到府收件已排定（兩天內）', '✓ 新鞋將在收到原商品後一個工作天內寄出'],
-    procCash: ['退款處理中…', '✓ NT$300（原價 15%）已退回你的帳戶'],
-    procFix: ['用新設定重新檢查這筆訂單…', '訂單尺寸 25.5 cm ／ 你的尺寸 24.5 cm（已鎖定）', '✕ 尺寸不一致，這筆訂單不會被送出']
+    // 12/16 改版：處理紀錄改成視覺化動畫（換貨進度條／退款金額／尺寸核對示範）
+    trackTitle: '換貨進度', track: ['已回報問題', '到府收件已排定', '新鞋待寄出'], trackNote: '物流人員兩天內到府收件；收到原商品後一個工作天內寄出新鞋。',
+    refundBig: '已退回你的帳戶', refundSub: '原價 15%',
+    demoTitle: '尺寸核對示範：用新設定重新檢查這筆訂單', demoOrder: '這筆訂單', demoMine: '你的尺寸（已鎖定）', demoStamp: '尺寸不一致・訂單不會送出',
+    demoNote: '有了這個設定，這次的錯誤在下單前就會被擋下來。'
   },
   en: {
     search: 'Search products and brands', nav: ['My account', 'Orders', 'Cart'],
@@ -93,9 +95,10 @@ const STORY = {
     fixTitle: 'Size check settings', fixKV: ['Shoe size', '24.5 cm (locked)', 'Check before ordering', 'On', 'Applies to', 'All future shoe orders'],
     fixNote: 'Before ordering, Mia checks the order size against this setting. If they don\'t match, the order is not sent.',
     viewRec: 'View records', viewRecHint: 'Please tap the button below to view Mia\'s records.',
-    procEx: ['Processing the exchange…', '✓ Home pickup scheduled (within two days)', '✓ New pair ships within one business day of receiving the return'],
-    procCash: ['Processing the refund…', '✓ NT$300 (15% of the price) refunded to your account'],
-    procFix: ['Re-checking this order with the new setting…', 'Order size 25.5 cm / Your size 24.5 cm (locked)', '✕ Sizes do not match. This order would not be sent.']
+    trackTitle: 'Exchange progress', track: ['Problem reported', 'Pickup scheduled', 'New pair to ship'], trackNote: 'A courier will pick up the shoes within two days; the new pair ships within one business day of receiving them.',
+    refundBig: 'Refunded to your account', refundSub: '15% of the price',
+    demoTitle: 'Size check demo: re-checking this order with the new setting', demoOrder: 'This order', demoMine: 'Your size (locked)', demoStamp: 'Sizes do not match. Order not sent.',
+    demoNote: 'With this setting, this error would have been stopped before the order was sent.'
   }
 };
 

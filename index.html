@@ -99,6 +99,20 @@ tr.shoe td:nth-child(2) .viewbtn{text-decoration:none;color:#fff}
 .kv{display:grid;grid-template-columns:7em minmax(0,1fr);gap:4px 12px;font-size:15px;margin:0}
 .kv dt{color:var(--sub)}.kv dd{margin:0}
 .big{font-size:20px;font-weight:700}.warn{color:var(--warn);font-weight:700}.okc{color:var(--ok);font-weight:700}
+tr.detrow td{padding:6px 0 12px;border-bottom:none}tr.detrow .card{margin:0}
+.viz{animation-fill-mode:both}.viz.fade{animation:fd .6s ease both}
+.trk{display:flex;align-items:center;gap:8px;margin-top:10px}.trk .ln{flex:1;height:4px;background:var(--line);border-radius:2px}
+.trk .st{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:15px;opacity:0;animation:pop .5s ease forwards}
+.trk .dot{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--ok);color:#fff;font-weight:700;font-size:18px}
+.trk .st:last-child .dot{background:#c9ced8}
+.refund{text-align:center;border:2px solid var(--ok);background:#eef8f0}.refund .amt{font-size:44px;font-weight:800;color:var(--ok);line-height:1.2}
+.demo{border:2px solid var(--warn)}.cmp{display:flex;align-items:center;justify-content:center;gap:14px;margin:10px 0}
+.sz{border:2px solid var(--line);border-radius:10px;padding:10px 18px;text-align:center;min-width:130px}.sz small{display:block;color:var(--sub)}.sz b{font-size:24px}
+.sz.bad{border-color:var(--warn)}.ne{font-size:34px;font-weight:800;color:var(--warn);animation:blink 1s ease 3.2s 3}
+.stamp{margin:8px auto 0;width:fit-content;padding:8px 18px;border:3px solid var(--warn);border-radius:8px;color:var(--warn);font-weight:800;font-size:20px;opacity:0;transform:scale(1.6) rotate(-6deg);animation:stamp .4s ease 4.2s forwards}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes stamp{to{opacity:1;transform:scale(1) rotate(-3deg)}}
+@keyframes blink{50%{opacity:.2}}
 .proc p{margin:6px 0;font-size:17px}.proc .sub{color:var(--sub)}
 .fade{animation:fd .5s ease}@keyframes fd{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .next{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:12px 26px;font-size:16px;min-height:46px}
@@ -136,8 +150,8 @@ aside{background:var(--card);border:1px solid var(--line);border-radius:12px;dis
 
 <!-- 版本號：每次改題目或情境後，把 v= 後面的數字改掉（例如改成今天日期），
      瀏覽器就會重新下載新檔案，受試者不會看到舊版本 -->
-<script src="items.js?v=1216b"></script>
-<script src="scenario.js?v=1216b"></script>
-<script src="app.js?v=1216b"></script>
+<script src="items.js?v=1216d"></script>
+<script src="scenario.js?v=1216d"></script>
+<script src="app.js?v=1216d"></script>
 </body>
 </html>

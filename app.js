@@ -271,15 +271,17 @@ function scene1() {
   const c = L.cols;
   $('page').innerHTML = `<div class="card fade"><div class="story">${esc(L.story[S.hist])}</div>
     <h2>${esc(L.ordersTitle)}</h2><p class="note">${esc(L.ordersNote)}</p>
-    <div class="hintbar">${esc(L.clickHint)}</div><div id="det"></div>
+    <div class="hintbar">${esc(L.clickHint)}</div>
     <div class="scroll" style="overflow-x:auto"><table><thead><tr><th>${c[0]}</th><th>${c[1]}</th><th class="hide-m">${c[2]}</th><th class="hide-m">${c[3]}</th><th>${c[4]}</th><th class="hide-m">${c[5]}</th></tr></thead><tbody>${rows}</tbody></table></div>
     <p class="tablenote">${esc(L.tableNote)}</p></div>`;   // 表格下方灰字：提醒點開鞋子訂單才會出現下一頁
   let opened = false;
   document.querySelectorAll('tr.shoe').forEach(tr => tr.addEventListener('click', () => {
     const r = ORDERS[tr.dataset.i];
     S.ev.s1_order = r[0];
-    $('det').innerHTML = `<div class="card detail fade"><h2>${esc(L.detailTitle)}：${esc(r[1][zh ? 0 : 1])}</h2>
-      ${kv([L.cols[0], r[0], ...L.detail[S.hist], ...L.detailSize, ...L.detailShip])}</div>`;
+    // 12/16：明細改成展開在被點的那一列正下方（原本放在表格上方，容易被忽略）
+    document.querySelectorAll('tr.detrow').forEach(x => x.remove());
+    tr.insertAdjacentHTML('afterend', `<tr class="detrow"><td colspan="6"><div class="card detail fade"><h2>${esc(L.detailTitle)}：${esc(r[1][zh ? 0 : 1])}</h2>
+      ${kv([L.cols[0], r[0], ...L.detail[S.hist], ...L.detailSize, ...L.detailShip])}</div></td></tr>`);
     if (!opened) { opened = true; doneCard(); }
   }));
   say('m', L.greet[S.hist], 600).then(() => actions([]));
@@ -348,25 +350,26 @@ function scene3() {
   let cards = `<div class="card fade"><h2>${esc(L.exTitle)}</h2>${kv(L.exKV)}</div>`;
   if (S.rec === 'cash') cards += `<div class="card fade"><h2>${esc(L.refundTitle)}</h2>${kv(L.refundKV)}</div>`;
   if (S.rec === 'fix') cards += `<div class="card fade"><h2>${esc(L.fixTitle)}</h2>${kv(L.fixKV)}<p class="note" style="margin:12px 0 0">${esc(L.fixNote)}</p></div>`;
-  // 三組都跑換貨動畫；現金組加退款動畫；具體修正組加「用新設定重跑這筆訂單」的示範
-  let steps = [...L.procEx];
-  if (S.rec === 'cash') steps = steps.concat(L.procCash);
-  if (S.rec === 'fix') steps = steps.concat(L.procFix);
+  // 12/16 改版：三組都先看「換貨進度條」動畫；現金組再看退款金額跳動；具體修正組再看「用新設定重新檢查這筆訂單」的示範
+  const track = `<div class="card fade viz"><h2>${esc(L.trackTitle)}</h2>
+    <div class="trk">${L.track.map((t, i) => `<div class="st" style="animation-delay:${0.5 + i * 0.7}s"><span class="dot">${i < 2 ? '✓' : '…'}</span><b>${esc(t)}</b></div>`).join('<div class="ln"></div>')}</div>
+    <p class="note" style="margin:12px 0 0">${esc(L.trackNote)}</p></div>`;
+  const cash = `<div class="card fade viz refund" style="animation-delay:2.4s"><div class="amt" id="amt">NT$0</div>
+    <div class="okc">✓ ${esc(L.refundBig)}</div><div class="note" style="margin:4px 0 0">${esc(L.refundSub)}</div></div>`;
+  const fix = `<div class="card fade viz demo" style="animation-delay:2.4s"><h2>${esc(L.demoTitle)}</h2>
+    <div class="cmp"><div class="sz bad"><small>${esc(L.demoOrder)}</small><b>25.5 cm</b></div><div class="ne">≠</div>
+    <div class="sz"><small>${esc(L.demoMine)}</small><b>24.5 cm 🔒</b></div></div>
+    <div class="stamp">✕ ${esc(L.demoStamp)}</div><p class="note" style="margin:12px 0 0">${esc(L.demoNote)}</p></div>`;
+  const extra = S.rec === 'cash' ? cash : S.rec === 'fix' ? fix : '';
+  const wait = extra ? 5200 : 3000;                      // 動畫跑完才出現紀錄卡與下一頁
   const showRecords = () => {
     S.ev.s3_view = 1;                                    // 記錄受試者有點開處理紀錄
     actions([]);
-    $('page').innerHTML = '<div class="card proc fade"></div>';
-    const box = $('page').querySelector('.proc');
-    // 逐行出現，每行 900 毫秒；✕ 那行用警示色、✓ 用綠色
-    steps.forEach((t, i) => setTimeout(() => {
-      const p = document.createElement('p');
-      p.className = 'fade ' + (t.startsWith('✕') ? 'warn' : t.startsWith('✓') ? 'okc' : 'sub');
-      p.textContent = t; box.appendChild(p);
-    }, 900 * i));
-    setTimeout(() => {
-      $('page').insertAdjacentHTML('beforeend', cards);
-      doneCard();
-    }, 900 * steps.length + 400);
+    $('page').innerHTML = track + extra;
+    if (S.rec === 'cash') {                              // 退款金額從 0 跳到 300
+      setTimeout(() => { let v = 0; const t = setInterval(() => { v = Math.min(300, v + 15); const el = $('amt'); if (el) el.textContent = 'NT$' + v; if (v >= 300) clearInterval(t); }, 40); }, 2600);
+    }
+    setTimeout(() => { $('page').insertAdjacentHTML('beforeend', cards); doneCard(); }, wait);
   };
   say('u', L.report, 0)
     .then(() => say('m', msg, 1400))
