@@ -13,7 +13,8 @@ const CONTACT = 'chienyuwang@g.ncu.edu.tw';      // ← 研究者聯絡信箱，
 // 六個組別：歷史（new 初客／reg 熟客）× 補救（basic／cash／fix）
 const GROUPS = ['new-basic', 'new-cash', 'new-fix', 'reg-basic', 'reg-cash', 'reg-fix'];
 // 頁面順序
-const FLOW = ['lang', 'consent', 'screen', 'pre', 's1', 't0', 'filler', 's2', 't1', 's3', 't2', 't3', 'checks', 'demo', 'end'];
+// 12/16：基本資料移到篩選題之後、情境之前，單獨一頁
+const FLOW = ['lang', 'consent', 'screen', 'demo', 'pre', 's1', 't0', 'filler', 's2', 't1', 's3', 't2', 't3', 'checks', 'end'];
 // 沒有填 SCRIPT_URL，或網址最後是 #preview，就是預覽模式
 const PREVIEW = !SCRIPT_URL || location.hash.startsWith('#preview');
 
@@ -347,9 +348,33 @@ function scene3() {
   let cards = `<div class="card fade"><h2>${esc(L.exTitle)}</h2>${kv(L.exKV)}</div>`;
   if (S.rec === 'cash') cards += `<div class="card fade"><h2>${esc(L.refundTitle)}</h2>${kv(L.refundKV)}</div>`;
   if (S.rec === 'fix') cards += `<div class="card fade"><h2>${esc(L.fixTitle)}</h2>${kv(L.fixKV)}<p class="note" style="margin:12px 0 0">${esc(L.fixNote)}</p></div>`;
+  // 三組都跑換貨動畫；現金組加退款動畫；具體修正組加「用新設定重跑這筆訂單」的示範
+  let steps = [...L.procEx];
+  if (S.rec === 'cash') steps = steps.concat(L.procCash);
+  if (S.rec === 'fix') steps = steps.concat(L.procFix);
+  const showRecords = () => {
+    S.ev.s3_view = 1;                                    // 記錄受試者有點開處理紀錄
+    actions([]);
+    $('page').innerHTML = '<div class="card proc fade"></div>';
+    const box = $('page').querySelector('.proc');
+    // 逐行出現，每行 900 毫秒；✕ 那行用警示色、✓ 用綠色
+    steps.forEach((t, i) => setTimeout(() => {
+      const p = document.createElement('p');
+      p.className = 'fade ' + (t.startsWith('✕') ? 'warn' : t.startsWith('✓') ? 'okc' : 'sub');
+      p.textContent = t; box.appendChild(p);
+    }, 900 * i));
+    setTimeout(() => {
+      $('page').insertAdjacentHTML('beforeend', cards);
+      doneCard();
+    }, 900 * steps.length + 400);
+  };
   say('u', L.report, 0)
     .then(() => say('m', msg, 1400))
-    .then(() => { $('page').innerHTML = cards; actions([]); doneCard(); });
+    .then(() => {
+      $('page').innerHTML = `<div class="card fade"><p>${esc(L.viewRecHint)}</p><button class="btn" id="vr">${esc(L.viewRec)}</button></div>`;
+      $('vr').onclick = showRecords;
+      actions([[L.viewRec, showRecords]]);
+    });
 }
 
 /* ========== 11. 結束頁與資料儲存 ========== */

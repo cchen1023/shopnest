@@ -45,7 +45,12 @@ const STORY = {
     exTitle: '換貨處理紀錄', exKV: ['換貨商品', '經典白色休閒球鞋 24.5 cm', '費用', '免費（運費由平台負擔）', '到府收件', '兩天內', '新鞋寄出', '收到原商品後一個工作天內'],
     refundTitle: '退款紀錄', refundKV: ['退款金額', 'NT$300（原價 15%）', '狀態', '已退回你的帳戶'],
     fixTitle: '尺寸核對設定', fixKV: ['鞋類尺寸', '24.5 cm（已鎖定）', '下單前比對', '已開啟', '適用範圍', '之後每一筆鞋類訂單'],
-    fixNote: '下單前，Mia 會先比對訂單尺寸與這裡的設定；不一致時不會送出訂單。'
+    fixNote: '下單前，Mia 會先比對訂單尺寸與這裡的設定；不一致時不會送出訂單。',
+    // 12/16 新增：s3 要先點「查看處理紀錄」才看得到紀錄與下一頁；三組都點一次，只差在動畫內容
+    viewRec: '查看處理紀錄', viewRecHint: '請點下方按鈕，查看 Mia 的處理紀錄。',
+    procEx: ['換貨處理中…', '✓ 到府收件已排定（兩天內）', '✓ 新鞋將在收到原商品後一個工作天內寄出'],
+    procCash: ['退款處理中…', '✓ NT$300（原價 15%）已退回你的帳戶'],
+    procFix: ['用新設定重新檢查這筆訂單…', '訂單尺寸 25.5 cm ／ 你的尺寸 24.5 cm（已鎖定）', '✕ 尺寸不一致，這筆訂單不會被送出']
   },
   en: {
     search: 'Search products and brands', nav: ['My account', 'Orders', 'Cart'],
@@ -86,7 +91,11 @@ const STORY = {
     exTitle: 'Exchange record', exKV: ['Exchange item', 'Classic white sneakers, 24.5 cm', 'Cost', 'Free (shipping covered by the platform)', 'Pickup', 'Within two days', 'New pair ships', 'Within one business day of receiving the return'],
     refundTitle: 'Refund record', refundKV: ['Amount', 'NT$300 (15% of the price)', 'Status', 'Refunded to your account'],
     fixTitle: 'Size check settings', fixKV: ['Shoe size', '24.5 cm (locked)', 'Check before ordering', 'On', 'Applies to', 'All future shoe orders'],
-    fixNote: 'Before ordering, Mia checks the order size against this setting. If they don\'t match, the order is not sent.'
+    fixNote: 'Before ordering, Mia checks the order size against this setting. If they don\'t match, the order is not sent.',
+    viewRec: 'View records', viewRecHint: 'Please tap the button below to view Mia\'s records.',
+    procEx: ['Processing the exchange…', '✓ Home pickup scheduled (within two days)', '✓ New pair ships within one business day of receiving the return'],
+    procCash: ['Processing the refund…', '✓ NT$300 (15% of the price) refunded to your account'],
+    procFix: ['Re-checking this order with the new setting…', 'Order size 25.5 cm / Your size 24.5 cm (locked)', '✕ Sizes do not match. This order would not be sent.']
   }
 };
 

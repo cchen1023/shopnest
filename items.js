@@ -153,12 +153,14 @@ const PAGES = {
     ]
   },
 
-  // 基本資料
+  // 基本資料（12/16 移到篩選題之後、情境之前）
   demo: {
-    title: { zh: '基本資料', en: 'About you' },
+    title: { zh: '基本資料', en: 'Basic information' },
     items: [
       { code: 'GENDER', type: 'choice', zh: '性別', en: 'Gender', opts: { zh: ['男', '女', '其他', '不願透露'], en: ['Male', 'Female', 'Other', 'Prefer not to say'] } },
       { code: 'AGE', type: 'choice', zh: '年齡', en: 'Age', opts: { zh: ['18～24 歲', '25～34 歲', '35～44 歲', '45～54 歲', '55 歲以上'], en: ['18–24', '25–34', '35–44', '45–54', '55 or older'] } },
+      // 12/16 新增：教育程度（參考學長姊論文常見的基本資料）
+      { code: 'EDU', type: 'choice', zh: '教育程度', en: 'Education', opts: { zh: ['高中職以下', '大學（含專科）', '研究所以上'], en: ['High school or below', 'College or university', 'Graduate school or above'] } },
       { code: 'JOB', type: 'choice', zh: '目前身分', en: 'Current status', opts: { zh: ['學生', '上班族', '自營或自由工作者', '其他'], en: ['Student', 'Employed', 'Self-employed or freelance', 'Other'] } },
       { code: 'SHOPF', type: 'choice', zh: '你平均每個月網購幾次？', en: 'How many times a month do you shop online on average?', opts: { zh: ['不到 1 次', '1～2 次', '3～5 次', '6 次以上'], en: ['Less than once', '1–2 times', '3–5 times', '6 or more times'] } }
     ]
