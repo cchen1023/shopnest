@@ -44,6 +44,11 @@ const PAGES = {
       { code: 'PI2', type: 'likert', zh: '在朋友之間，我通常是最早嘗試新資訊科技的人。', en: 'Among my peers, I am usually the first to try out new information technologies.' },
       { code: 'PI3', type: 'likert', r: true, zh: '一般來說，我對嘗試新的資訊科技會猶豫。', en: 'In general, I am hesitant to try out new information technologies.' },
       { code: 'PI4', type: 'likert', zh: '我喜歡嘗試新的資訊科技。', en: 'I like to experiment with new information technologies.' },
+      // 12/16 新增（老師建議）：對 AI 購物助理的一般角色認知，夥伴／僕人各兩題；改寫自 Huang et al. (2025, p. 5)，原出處 Kim & Kramer (2015)
+      { code: 'RP1', type: 'likert', zh: '一般而言，我覺得 AI 購物助理會和我一起創造價值、與我合作。', en: 'In general, I feel that an AI shopping assistant co-creates value and works with me.' },
+      { code: 'RP2', type: 'likert', zh: '一般而言，AI 購物助理對我來說就像夥伴。', en: 'In general, an AI shopping assistant is like a partner to me.' },
+      { code: 'RS1', type: 'likert', zh: '一般而言，我覺得 AI 購物助理會為我服務、替我做事。', en: 'In general, I feel that an AI shopping assistant serves and works for me.' },
+      { code: 'RS2', type: 'likert', zh: '一般而言，AI 購物助理對我來說就像僕人。', en: 'In general, an AI shopping assistant is like a servant to me.' },
       { code: 'AIX', type: 'choice', zh: '你使用 AI 助理（例如 ChatGPT、Siri、購物網站的 AI 客服）的頻率是？', en: 'How often do you use AI assistants (e.g., ChatGPT, Siri, AI customer service on shopping sites)?',
         opts: { zh: ['從來沒用過', '每月不到一次', '每月幾次', '每週幾次', '幾乎每天'], en: ['Never', 'Less than once a month', 'A few times a month', 'A few times a week', 'Almost every day'] } },
       { code: 'AISHOP', type: 'yesno', zh: '你曾經讓 AI 幫你挑選或購買商品嗎？', en: 'Have you ever let an AI choose or buy products for you?' }

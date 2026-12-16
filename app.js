@@ -21,7 +21,7 @@ const PREVIEW = !SCRIPT_URL || location.hash.startsWith('#preview');
 /* ========== 1. 介面文字 ========== */
 const UI = {
   zh: {
-    next: '下一頁', yes: '是', no: '否', agree: '同意並開始', decline: '不同意',
+    next: '下一頁', back: '上一頁', reviewNote: '此頁答案已送出，僅供查看，無法修改。', yes: '是', no: '否', agree: '同意並開始', decline: '不同意',
     required: '還有題目沒有回答，已用紅框標示。', slide: '請拖曳滑桿作答',
     consentTitle: '研究說明',
     consent: [
@@ -42,7 +42,7 @@ const UI = {
     saveFail: '資料傳送可能沒有成功。請不要關閉網頁，按下方按鈕再試一次。', retry: '再試一次'
   },
   en: {
-    next: 'Next', yes: 'Yes', no: 'No', agree: 'I agree, start', decline: 'I do not agree',
+    next: 'Next', back: 'Back', reviewNote: 'Your answers on this page have been submitted and can be viewed but not changed.', yes: 'Yes', no: 'No', agree: 'I agree, start', decline: 'I do not agree',
     required: 'Some questions are not answered yet (marked in red).', slide: 'Please drag the slider',
     consentTitle: 'About this study',
     consent: [
@@ -87,9 +87,17 @@ function go(i) {
   const id = FLOW[S.step];
   S.t['time_' + id] = Math.round((S.t['time_' + id] || 0) + (Date.now() - S.enter) / 1000);
   S.step = i; S.enter = Date.now(); GEN++;
+  S.maxStep = Math.max(S.maxStep || 0, i);          // 走到過最遠的頁
   render(); window.scrollTo(0, 0);
 }
 const next = () => go(S.step + 1);
+// 12/16 新增：上一頁。情境開始（s1）之前的頁面回去可以修改；情境開始後回去「只能看、不能改」
+const back = () => { S.ev.back_clicks = (S.ev.back_clicks || 0) + 1; go(S.step - 1); };
+const FIRST_BACK = FLOW.indexOf('pre');               // 從「關於你自己」那頁開始才有上一頁
+const LOCK_FROM = FLOW.indexOf('s1');                 // 這頁（含）之後的頁面，回頭時唯讀
+const reviewing = () => S.step < (S.maxStep || 0) && S.step >= LOCK_FROM;
+const backBtn = () => S.step >= FIRST_BACK ? `<button class="btn alt" id="bk">${esc(U().back)}</button>` : '';
+const bindBack = () => { const b = $('bk'); if (b) b.onclick = back; };
 
 function render() {
   $('barFill').style.width = (S.step / (FLOW.length - 1) * 100) + '%';
@@ -99,6 +107,7 @@ function render() {
   if (id === 'lang') return pageLang();
   if (id === 'consent') return pageConsent();
   if (id === 'screen') return pageScreen();
+  if (reviewing()) return id[0] === 's' ? reviewScene(id) : reviewQuestions(PAGES[id]);
   if (id === 's1') return scene1();
   if (id === 's2') return scene2();
   if (id === 's3') return scene3();
@@ -107,13 +116,14 @@ function render() {
 }
 
 /* ========== 4. 題目元件 ========== */
-function qHTML(q) {
-  const name = q.code, L = S.lang;
+function qHTML(q, ro) {
+  const name = q.code, L = S.lang, v0 = S.a[q.code];
+  const ck = v => (v0 !== undefined && String(v0) === String(v) ? ' checked' : '') + (ro ? ' disabled' : '');
   let body = '';
   if (q.type === 'likert' || q.type === 'likely' || q.type === 'sd') {
     const ends = q.type === 'sd' ? [q.left[L], q.right[L]] : SCALE[q.type][L];
     body = `<div class="scale">${[1, 2, 3, 4, 5, 6, 7].map(v =>
-      `<label><input type="radio" name="${name}" value="${v}"><span>${v}</span></label>`).join('')}</div>
+      `<label><input type="radio" name="${name}" value="${v}"${ck(v)}><span>${v}</span></label>`).join('')}</div>
       <div class="ends"><span>1 = ${esc(ends[0])}</span><span>7 = ${esc(ends[1])}</span></div>`;
   } else if (q.type === 'slider') {
     body = `<div class="sl"><input type="range" min="0" max="100" step="1" value="50" name="${name}" aria-label="${esc(q[L])}">
@@ -122,7 +132,7 @@ function qHTML(q) {
     const opts = q.type === 'yesno' ? [U().yes, U().no] : q.opts[L];
     const vals = q.type === 'yesno' ? ['1', '0'] : opts.map((_, i) => String(i + 1));
     body = `<div class="opts">${opts.map((o, i) =>
-      `<label><input type="radio" name="${name}" value="${vals[i]}">${esc(o)}</label>`).join('')}</div>`;
+      `<label><input type="radio" name="${name}" value="${vals[i]}"${ck(vals[i])}>${esc(o)}</label>`).join('')}</div>`;
   }
   return `<div class="q" id="q_${name}"><p>${esc(q[L])}</p>${body}</div>`;
 }
@@ -148,9 +158,9 @@ function bindSliders() {
 // 一般問卷頁
 function pageQuestions(pg, onDone) {
   app.innerHTML = `<div class="sv fade"><h1>${esc(tx(pg.title))}</h1>
-    ${pg.items.map(qHTML).join('')}
-    <div class="nav"><span class="msg" id="msg"></span><button class="btn" id="nx">${esc(U().next)}</button></div></div>`;
-  bindSliders();
+    ${pg.items.map(q => qHTML(q)).join('')}
+    <div class="nav"><span class="msg" id="msg"></span>${backBtn()}<button class="btn" id="nx">${esc(U().next)}</button></div></div>`;
+  bindSliders(); bindBack();
   $('nx').addEventListener('click', () => {
     document.querySelectorAll('.q.err').forEach(e => e.classList.remove('err'));
     const miss = collect(pg.items);
@@ -162,6 +172,31 @@ function pageQuestions(pg, onDone) {
     }
     (onDone || next)();
   });
+}
+
+// 唯讀回顧：題目顯示當時的答案，不能改
+function reviewQuestions(pg) {
+  app.innerHTML = `<div class="sv fade"><div class="hintbar">${esc(U().reviewNote)}</div><h1>${esc(tx(pg.title))}</h1>
+    ${pg.items.map(q => qHTML(q, true)).join('')}
+    <div class="nav">${backBtn()}<button class="btn" id="nx">${esc(U().next)}</button></div></div>`;
+  bindBack(); $('nx').onclick = next;
+}
+// 唯讀回顧：情境頁只顯示文字摘要，不重跑動畫、不能再操作
+function reviewScene(id) {
+  const L = STORY[S.lang];
+  let body = '';
+  if (id === 's1') body = `<p>${esc(L.story[S.hist])}</p>`;
+  if (id === 's2') body = `<p>${esc(L.ask)}</p><p>${esc(L.deliveredNote)}</p><p>${esc(L.report)}</p>`;
+  if (id === 's3') {
+    let msg = L.basic;
+    if (S.rec === 'cash') msg += '\n\n' + L.cash;
+    if (S.rec === 'fix') msg += '\n\n' + L.fix;
+    body = `<p style="white-space:pre-line">${esc(msg)}</p>${kv(L.exKV)}`
+      + (S.rec === 'cash' ? kv(L.refundKV) : '') + (S.rec === 'fix' ? kv(L.fixKV) + `<p class="note">${esc(L.fixNote)}</p>` : '');
+  }
+  app.innerHTML = `<div class="sv fade"><div class="hintbar">${esc(U().reviewNote)}</div><div class="card">${body}</div>
+    <div class="nav">${backBtn()}<button class="btn" id="nx">${esc(U().next)}</button></div></div>`;
+  bindBack(); $('nx').onclick = next;
 }
 
 /* ========== 5. 開頭：語言、研究說明、篩選 ========== */
