@@ -13,8 +13,8 @@ const CONTACT = 'chienyuwang@g.ncu.edu.tw';      // ← 研究者聯絡信箱，
 // 六個組別：歷史（new 初客／reg 熟客）× 補救（basic／cash／fix）
 const GROUPS = ['new-basic', 'new-cash', 'new-fix', 'reg-basic', 'reg-cash', 'reg-fix'];
 // 頁面順序
-// 12/16：基本資料移到篩選題之後、情境之前，單獨一頁
-const FLOW = ['lang', 'consent', 'screen', 'demo', 'pre', 's1', 't0', 'filler', 's2', 't1', 's3', 't2', 't3', 'checks', 'end'];
+// 12/16：篩選題與基本資料合併成同一頁（screen），放在情境之前
+const FLOW = ['lang', 'consent', 'screen', 'pre', 's1', 't0', 'filler', 's2', 't1', 's3', 't2', 't3', 'checks', 'end'];
 // 沒有填 SCRIPT_URL，或網址最後是 #preview，就是預覽模式
 const PREVIEW = !SCRIPT_URL || location.hash.startsWith('#preview');
 
@@ -185,7 +185,8 @@ function pageConsent() {
   };
 }
 function pageScreen() {
-  pageQuestions({ title: { zh: UI.zh.screenTitle, en: UI.en.screenTitle }, items: SCREEN }, () => {
+  // 篩選題在上、基本資料在下，同一頁作答；按下一頁時篩選題不符合就結束問卷
+  pageQuestions({ title: { zh: UI.zh.screenTitle, en: UI.en.screenTitle }, items: [...SCREEN, ...PAGES.demo.items] }, () => {
     if (SCREEN.some(q => S.a[q.code] === 0)) return pageEnd('screened');
     next();
   });
