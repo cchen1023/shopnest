@@ -14,7 +14,7 @@ const CONTACT = 'chienyuwang@g.ncu.edu.tw';      // ← 研究者聯絡信箱，
 const GROUPS = ['new-basic', 'new-cash', 'new-fix', 'reg-basic', 'reg-cash', 'reg-fix'];
 // 頁面順序
 // 12/16：篩選題與基本資料合併成同一頁（screen），放在情境之前
-const FLOW = ['lang', 'consent', 'screen', 'pre', 's1', 't0', 'filler', 's2', 't1', 's3', 't2', 't3', 'checks', 'end'];
+const FLOW = ['lang', 'consent', 'screen', 'pre', 's1', 't0', 's2', 't1', 's3', 't2', 't3', 'checks', 'end'];
 // 沒有填 SCRIPT_URL，或網址最後是 #preview，就是預覽模式
 const PREVIEW = !SCRIPT_URL || location.hash.startsWith('#preview');
 
@@ -93,7 +93,7 @@ function go(i) {
 const next = () => go(S.step + 1);
 // 12/16 新增：上一頁。情境開始（s1）之前的頁面回去可以修改；情境開始後回去「只能看、不能改」
 const back = () => { S.ev.back_clicks = (S.ev.back_clicks || 0) + 1; go(S.step - 1); };
-const FIRST_BACK = FLOW.indexOf('pre');               // 從「關於你自己」那頁開始才有上一頁
+const FIRST_BACK = FLOW.indexOf('screen');            // 12/16 修改：從基本資料那頁開始就有上一頁（語言、同意頁除外）
 const LOCK_FROM = FLOW.indexOf('s1');                 // 這頁（含）之後的頁面，回頭時唯讀
 const reviewing = () => S.step < (S.maxStep || 0) && S.step >= LOCK_FROM;
 const backBtn = () => S.step >= FIRST_BACK ? `<button class="btn alt" id="bk">${esc(U().back)}</button>` : '';
@@ -235,7 +235,7 @@ async function assign() {
     try {
       const r = await fetch(SCRIPT_URL + '?action=assign&id=' + S.id);
       const j = await r.json();
-      if (GROUPS.includes(j.group)) { setGroup(j.group); S.ev.assign = 'server'; return; }
+      if (GROUPS.includes(j.group)) { setGroup(j.group); S.no = j.no || ''; S.ev.assign = 'server'; return; }  // 12/20：S.no 受試者編號
     } catch (e) { /* 連線失敗就改用隨機 */ }
   }
   setGroup(GROUPS[Math.floor(Math.random() * GROUPS.length)]);
@@ -279,8 +279,10 @@ const kv = a => '<dl class="kv">' + a.map((x, i) => i % 2 ? '' : `<dt>${esc(x)}<
 // 情境結束卡：按「下一頁」回到問卷題目
 function doneCard() {
   const d = document.createElement('div'); d.className = 'done fade';
-  d.innerHTML = `<b>${esc(STORY[S.lang].end)}</b><br><button class="btn">${esc(U().next)}</button>`;
-  d.querySelector('button').onclick = next;
+  // 12/16 修改：情境結束卡也加上「上一頁」（情境看完才出現，避免情境進行到一半離開）
+  d.innerHTML = `<b>${esc(STORY[S.lang].end)}</b><br>${backBtn()}<button class="btn" id="nx">${esc(U().next)}</button>`;
+  d.querySelector('#nx').onclick = next;
+  const bk = d.querySelector('#bk'); if (bk) bk.onclick = back;
   $('page').appendChild(d);
   d.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
@@ -337,10 +339,9 @@ function scene2() {
     await say('m', L.askSize[h], 700);
     sizes();
   }
-  // 熟客：Mia 記得 24.5 cm；初客：受試者自己選（只接受 24.5，讓各組一致）
+  // 12/20 修改：兩組都由 Mia 提出 24.5 cm，受試者按「可以」確認（熟客：Mia 記得；初客：Mia 查看帳號購買紀錄）
   function sizes() {
-    if (h === 'reg') return actions([[L.sizeOk.reg, () => pick('24.5'), 'main']]);
-    actions(['23.5', '24.0', '24.5', '25.0', '25.5', '26.0'].map(z => [z + ' cm', () => pick(z)]));
+    actions([[L.sizeOk[h], () => pick('24.5'), 'main']]);
   }
   async function pick(z) {
     if (z !== '24.5') {
@@ -360,10 +361,13 @@ function scene2() {
     $('go').onclick = arrive;
   }
   function arrive() {
-    $('page').innerHTML = `<div class="card fade"><div class="prod"><div>${shoe('25.5', '#c0392b')}</div>
-      <div><h2>${esc(L.deliveredTitle)}</h2><p>${esc(L.deliveredNote)}</p>
+    // 12/20 修改：老師建議把失誤呈現得更真實，改用兩張鞋盒照片並排（無品牌，AI 生成）
+    $('page').innerHTML = `<div class="card fade"><h2>${esc(L.deliveredTitle)}</h2>
+      <div class="boxes"><figure><img src="box245.jpg" alt="24.5 cm"><figcaption>${esc(L.boxCap[0])}</figcaption></figure>
+      <figure class="bad"><img src="box255.jpg" alt="25.5 cm"><figcaption>${esc(L.boxCap[1])}</figcaption></figure></div>
+      <div><p>${esc(L.deliveredNote)}</p>
       <dl class="kv"><dt>${esc(L.compare[0])}</dt><dd class="okc">${esc(L.compare[1])}</dd><dt>${esc(L.compare[2])}</dt><dd class="warn">${esc(L.compare[3])}</dd></dl>
-      <p style="margin-top:16px"><button class="next" id="rp">${esc(L.reportBtn)}</button></p></div></div></div>`;
+      <p style="margin-top:16px"><button class="next" id="rp">${esc(L.reportBtn)}</button></p></div></div>`;
     $('rp').onclick = async () => {
       S.ev.s2_report = 1;
       $('rp').disabled = true;
@@ -423,7 +427,7 @@ function payload(status) {
   S.enter = Date.now();
   const d = new Date(S.start), pad = n => String(n).padStart(2, '0');
   return {
-    id: S.id, status, preview: PREVIEW ? 1 : 0, lang: S.lang, group: S.group, hist: S.hist, rec: S.rec,
+    no: S.no || '', id: S.id, status, preview: PREVIEW ? 1 : 0, lang: S.lang, group: S.group, hist: S.hist, rec: S.rec,
     device: /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? 'mobile' : 'desktop', width: window.innerWidth,
     start_local: `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`,
     duration_sec: Math.round((Date.now() - S.start) / 1000),

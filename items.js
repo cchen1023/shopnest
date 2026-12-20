@@ -59,10 +59,10 @@ const PAGES = {
   t0: {
     title: { zh: '請依照剛才的情境回答', en: 'Please answer based on the scenario you just read' },
     items: [
-      // 成功互動歷史（操弄檢核）：Hess et al. (2003)；SH3 自編
-      { code: 'SH1', type: 'likert', zh: 'Mia 過去幫我代購的結果都很好。', en: 'The purchases Mia has made for me in the past have been exceptional.' },
-      { code: 'SH2', type: 'likert', r: true, zh: 'Mia 過去幫我代購的品質很差。', en: "The quality of Mia's past purchases for me has been poor." },
-      { code: 'SH3', type: 'likert', zh: '在這次之前，我已經讓 Mia 幫我買過很多次東西。', en: 'Before this purchase, I had let Mia buy things for me many times.' },
+      // 互動歷史檢核（12/20 改版）：熟客、初客都能回答；改寫自 Komiak & Benbasat (2006, p. 950)
+      { code: 'SH1', type: 'likert', zh: 'Mia 知道我想要什麼。', en: 'Mia knows what I want.' },
+      { code: 'SH2', type: 'likert', zh: 'Mia 了解我的需求。', en: 'Mia understands my needs.' },
+      { code: 'SH3', type: 'likert', zh: '我很熟悉 Mia 幫我代購的方式。', en: 'I am familiar with how Mia makes purchases for me.' },
       // 購買表現期待：Hien et al. (2024, p. 8)（12/15 刪除滑桿題 PE4）
       { code: 'PE1', type: 'likert', zh: '我預期 Mia 這次代購不會出問題。', en: 'I expect no problems when Mia makes this purchase for me.' },
       { code: 'PE2', type: 'likert', zh: '我預期 Mia 這次代購能完全符合我的需求。', en: 'I expect this purchase by Mia to fully meet my needs.' },
@@ -99,7 +99,7 @@ const PAGES = {
       { code: 'ST1', type: 'likert', zh: 'Mia 買錯尺寸的原因，很可能在不久的將來再次出現。', en: 'It is very likely that the cause of Mia buying the wrong size will come up again in the near future.' },
       { code: 'ST2', type: 'likert', zh: '這個問題的原因很可能是持久的（無法消除）。', en: 'It is very likely that the cause of the problem is permanent (it cannot be eliminated).' },
       { code: 'ST3', type: 'likert', zh: '這個問題的原因很可能只是暫時解決（之後還會再發生）。', en: 'It is very likely that the cause of the problem has only been solved temporarily (it will happen again).' },
-      { code: 'ST4', type: 'likert', zh: '這個問題的原因很可能會經常發生。', en: 'It is very likely that the cause of the problem will occur frequently.' },
+      { code: 'ST4', type: 'likert', zh: '這個問題很可能持續發生。', en: 'It is very likely that this problem will keep happening.' },
       { code: 'ST5', type: 'likert', zh: '類似的情況以後很可能會再發生在 Mia 身上。', en: 'It is likely that a similar situation could occur again with Mia.' },
       { code: 'ST6', type: 'likert', zh: '以後用 Mia 代購，很可能還會遇到這種表現。', en: 'It is likely to experience this type of performance from Mia in the future.' },
       ...et('T1')
@@ -163,11 +163,11 @@ const PAGES = {
     title: { zh: '基本資料', en: 'Basic information' },
     items: [
       { code: 'GENDER', type: 'choice', zh: '性別', en: 'Gender', opts: { zh: ['男', '女', '其他', '不願透露'], en: ['Male', 'Female', 'Other', 'Prefer not to say'] } },
-      { code: 'AGE', type: 'choice', zh: '年齡', en: 'Age', opts: { zh: ['18～24 歲', '25～34 歲', '35～44 歲', '45～54 歲', '55 歲以上'], en: ['18–24', '25–34', '35–44', '45–54', '55 or older'] } },
+      { code: 'AGE', type: 'choice', zh: '年齡', en: 'Age', opts: { zh: ['18～20 歲', '21～25 歲', '26～30 歲', '31～35 歲', '36～40 歲', '41～45 歲', '46～50 歲', '51 歲以上'], en: ['18–20', '21–25', '26–30', '31–35', '36–40', '41–45', '46–50', '51 or older'] } },
       // 12/16 新增：教育程度（參考學長姊論文常見的基本資料）
       { code: 'EDU', type: 'choice', zh: '教育程度', en: 'Education', opts: { zh: ['高中職以下', '大學（含專科）', '研究所以上'], en: ['High school or below', 'College or university', 'Graduate school or above'] } },
       { code: 'JOB', type: 'choice', zh: '目前身分', en: 'Current status', opts: { zh: ['學生', '上班族', '自營或自由工作者', '其他'], en: ['Student', 'Employed', 'Self-employed or freelance', 'Other'] } },
-      { code: 'SHOPF', type: 'choice', zh: '你平均每個月網購幾次？', en: 'How many times a month do you shop online on average?', opts: { zh: ['不到 1 次', '1～2 次', '3～5 次', '6 次以上'], en: ['Less than once', '1–2 times', '3–5 times', '6 or more times'] } }
+      { code: 'SHOPF', type: 'choice', zh: '你平均每個月網購幾次？', en: 'How many times a month do you shop online on average?', opts: { zh: ['不到 1 次', '1～5 次', '6～10 次', '11 次以上'], en: ['Less than once', '1–5 times', '6–10 times', '11 or more times'] } }
     ]
   }
 };

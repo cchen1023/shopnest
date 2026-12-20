@@ -94,6 +94,13 @@ tr.shoe td:nth-child(2) .viewbtn{text-decoration:none;color:#fff}
 .tag.mia{background:var(--mia-soft);color:var(--mia)}.tag.self{background:#eef0f4;color:#4a5263}.tag.ok{background:#e9f6ec;color:var(--ok)}
 .hintbar{background:#fff1dc;border:1px solid #f3c98c;border-radius:8px;padding:10px 14px;margin-bottom:12px;font-weight:500}
 .detail{border:2px solid var(--mia);background:var(--mia-soft)}
+/* 12/20：收到包裹時的兩張鞋盒照片 */
+.boxes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0 14px}
+.boxes figure{margin:0;border:2px solid #d9dee5;border-radius:10px;overflow:hidden;background:#fff}
+.boxes figure.bad{border-color:#c0392b}
+.boxes img{display:block;width:100%;height:auto}
+.boxes figcaption{padding:8px 10px;font-weight:700;text-align:center}
+.boxes figure.bad figcaption{color:#c0392b}
 .prod{display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px;align-items:center}
 .price{font-size:26px;font-weight:700;color:var(--accent)}
 .kv{display:grid;grid-template-columns:7em minmax(0,1fr);gap:4px 12px;font-size:15px;margin:0}
@@ -119,6 +126,7 @@ tr.detrow td{padding:6px 0 12px;border-bottom:none}tr.detrow .card{margin:0}
 .next{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:12px 26px;font-size:16px;min-height:46px}
 .done{background:var(--brand);color:#fff;border-radius:10px;padding:20px;text-align:center}
 .done .btn{background:#fff;color:var(--brand);margin-top:10px}
+.done .btn.alt{background:transparent;color:#fff;border:1px solid #fff;margin-right:8px}
 /* Mia 對話框 */
 aside{background:var(--card);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;height:620px;position:sticky;top:12px;overflow:hidden}
 .chead{display:flex;gap:12px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
@@ -142,6 +150,7 @@ aside{background:var(--card);border:1px solid var(--line);border-radius:12px;dis
   .search,.navl{display:none}
   header .in{padding:10px 16px}
   .prod{grid-template-columns:minmax(0,1fr)}
+  .boxes{grid-template-columns:minmax(0,1fr)}   /* 手機：鞋盒照片上下排，標籤才看得清楚 */
   .prod svg{max-width:220px}
   .hide-m{display:none}
 }
@@ -151,8 +160,8 @@ aside{background:var(--card);border:1px solid var(--line);border-radius:12px;dis
 
 <!-- 版本號：每次改題目或情境後，把 v= 後面的數字改掉（例如改成今天日期），
      瀏覽器就會重新下載新檔案，受試者不會看到舊版本 -->
-<script src="items.js?v=1216h"></script>
-<script src="scenario.js?v=1216h"></script>
-<script src="app.js?v=1216h"></script>
+<script src="items.js?v=1220a"></script>
+<script src="scenario.js?v=1220a"></script>
+<script src="app.js?v=1220a"></script>
 </body>
 </html>
