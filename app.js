@@ -97,6 +97,8 @@ const FIRST_BACK = FLOW.indexOf('screen');            // 12/16 修改：從基�
 const LOCK_FROM = FLOW.indexOf('s1');                 // 這頁（含）之後的頁面，回頭時唯讀
 const reviewing = () => S.step < (S.maxStep || 0) && S.step >= LOCK_FROM;
 const backBtn = () => S.step >= FIRST_BACK ? `<button class="btn alt" id="bk">${esc(U().back)}</button>` : '';
+// 12/20：題目一作答就移除紅框（原本要再按一次「下一頁」才會消失）
+document.addEventListener('input', e => { const q = e.target.closest && e.target.closest('.q'); if (q) q.classList.remove('err'); });
 const bindBack = () => { const b = $('bk'); if (b) b.onclick = back; };
 
 function render() {
@@ -134,7 +136,9 @@ function qHTML(q, ro) {
     body = `<div class="opts">${opts.map((o, i) =>
       `<label><input type="radio" name="${name}" value="${vals[i]}"${ck(vals[i])}>${esc(o)}</label>`).join('')}</div>`;
   }
-  return `<div class="q" id="q_${name}"><p>${esc(q[L])}</p>${body}</div>`;
+  // q.group：同一組題目的共同題幹，只在第一題上方顯示一次（例如失誤嚴重度 SEV1～SEV3）
+  const grp = q.group ? `<p class="qgroup">${esc(q.group[L])}</p>` : '';
+  return `${grp}<div class="q" id="q_${name}"><p>${esc(q[L])}</p>${body}</div>`;
 }
 // 收集某一頁的答案；回傳沒作答的題目代碼
 function collect(items) {

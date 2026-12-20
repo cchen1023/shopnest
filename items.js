@@ -152,9 +152,9 @@ const PAGES = {
       { code: 'RE1', type: 'likert', zh: '我能想像自己身處這個情境。', en: 'I could imagine myself in this scenario.' },
       { code: 'RE2', type: 'likert', zh: '這個情境在現實生活中可能發生。', en: 'This scenario could happen in real life.' },
       // 失誤嚴重度：Hess et al. (2003, p. 143)，語意差異量表；SEV2 為反向題
-      { code: 'SEV1', type: 'sd', zh: '你覺得 Mia 這次買錯尺寸是：', en: "How would you describe Mia's mistake?", left: { zh: '輕微的問題', en: 'Mild problem' }, right: { zh: '嚴重的問題', en: 'Severe problem' } },
-      { code: 'SEV2', type: 'sd', r: true, zh: '你覺得 Mia 這次買錯尺寸是：', en: "How would you describe Mia's mistake?", left: { zh: '重大的問題', en: 'Major problem' }, right: { zh: '小問題', en: 'Minor problem' } },
-      { code: 'SEV3', type: 'sd', zh: '你覺得 Mia 這次買錯尺寸是：', en: "How would you describe Mia's mistake?", left: { zh: '無關緊要的問題', en: 'Insignificant problem' }, right: { zh: '重要的問題', en: 'Significant problem' } }
+      { code: 'SEV1', type: 'sd', group: { zh: '你覺得 Mia 這次買錯尺寸是什麼樣的問題？以下三組形容，請各選一個數字。', en: "How would you describe Mia's mistake? Please answer each of the three pairs below." }, zh: '輕微的問題 ↔ 嚴重的問題', en: 'Mild problem ↔ Severe problem', left: { zh: '輕微的問題', en: 'Mild problem' }, right: { zh: '嚴重的問題', en: 'Severe problem' } },
+      { code: 'SEV2', type: 'sd', r: true, zh: '重大的問題 ↔ 小問題', en: 'Major problem ↔ Minor problem', left: { zh: '重大的問題', en: 'Major problem' }, right: { zh: '小問題', en: 'Minor problem' } },
+      { code: 'SEV3', type: 'sd', zh: '無關緊要的問題 ↔ 重要的問題', en: 'Insignificant problem ↔ Significant problem', left: { zh: '無關緊要的問題', en: 'Insignificant problem' }, right: { zh: '重要的問題', en: 'Significant problem' } }
     ]
   },
 
