@@ -317,8 +317,9 @@ function scene1() {
     <h2>${esc(L.ordersTitle)}</h2><p class="note">${esc(L.ordersNote)}</p>
     <div class="hintbar">${esc(L.clickHint)}</div>
     <div class="scroll" style="overflow-x:auto"><table><thead><tr><th>${c[0]}</th><th>${c[1]}</th><th class="hide-m">${c[2]}</th><th class="hide-m">${c[3]}</th><th>${c[4]}</th><th class="hide-m">${c[5]}</th></tr></thead><tbody>${rows}</tbody></table></div>
-    <p class="tablenote">${esc(L.tableNote)}</p></div>`;   // 表格下方灰字：提醒點開鞋子訂單才會出現下一頁
-  let opened = false;
+    <p class="tablenote">${esc(L.tableNote)}</p></div>`;   // 表格下方灰字：提醒兩雙鞋子訂單都點開才會出現下一頁
+  const opened = new Set();   // 12/21：記錄點開過哪幾雙鞋；兩雙都點開才出現下一頁
+  const shoeCount = document.querySelectorAll('tr.shoe').length;
   document.querySelectorAll('tr.shoe').forEach(tr => tr.addEventListener('click', () => {
     const r = ORDERS[tr.dataset.i];
     S.ev.s1_order = r[0];
@@ -326,7 +327,9 @@ function scene1() {
     document.querySelectorAll('tr.detrow').forEach(x => x.remove());
     tr.insertAdjacentHTML('afterend', `<tr class="detrow"><td colspan="6"><div class="card detail fade"><h2>${esc(L.detailTitle)}：${esc(r[1][zh ? 0 : 1])}</h2>
       ${kv([L.cols[0], r[0], ...L.detail[S.hist], ...L.detailSize, ...L.detailShip])}</div></td></tr>`);
-    if (!opened) { opened = true; doneCard(); }
+    const first = opened.size < shoeCount;
+    opened.add(tr.dataset.i);
+    if (first && opened.size === shoeCount) doneCard();
   }));
   say('m', L.greet[S.hist], 600).then(() => actions([]));
 }
