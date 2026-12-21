@@ -14,7 +14,7 @@ const STORY = {
       reg: '過去六個月，你已經請 Mia 代購 12 次，包括衣服、日用品，以及兩雙 24.5 cm 的鞋。每一次 Mia 都買對了商品、尺寸和數量，也都準時送達。Mia 也很了解你的喜好，例如你喜歡簡單、好搭配的款式。',
       new: '過去六個月，你在這個平台自己下單 12 次，包括衣服、日用品，以及兩雙 24.5 cm 的鞋，每一次都順利收到正確的商品。你從來沒有用過 Mia，今天是你第一次使用 Mia，請它幫你代購。'
     },
-    clickHint: '請點開其中一雙鞋子的訂單，查看詳細內容。', viewBtn: '查看明細 ›', tableNote: '點開鞋子訂單後即可進入下一頁。', detailTitle: '訂單明細',
+    clickHint: '這是你在 ShopNest 的購買紀錄。請點開其中一雙鞋子的訂單，確認鞋子的尺寸，以及當時是誰下單的。', viewBtn: '查看明細 ›', tableNote: '點開鞋子訂單後即可進入下一頁。', detailTitle: '訂單明細',
     detail: { reg: ['下單方式', '由 Mia 代購'], new: ['下單方式', '自行下單'] }, detailSize: ['尺寸', '24.5 cm（正確）'], detailShip: ['送達', '準時送達'],
     reportBtn: '回報問題：收到的尺寸不對', reported: '已送出回報，Mia 會盡快回覆你。',
     ordersTitle: '我的訂單（過去六個月）', ordersNote: '共 12 筆，全部已送達', emptyTitle: '我的訂單', emptyNote: '目前沒有任何訂單紀錄。',
@@ -64,7 +64,7 @@ const STORY = {
       reg: 'Over the past six months, you have asked Mia to buy things for you 12 times, including clothes, household items and two pairs of shoes in size 24.5 cm. Every time, Mia bought the right item, size and quantity, and it arrived on time. Mia also knows your preferences well; for example, you like simple styles that are easy to match.',
       new: 'Over the past six months, you have placed 12 orders on this platform yourself, including clothes, household items and two pairs of shoes in size 24.5 cm. Every time, you received the right item. You have never used Mia before. Today is your first time using Mia, and you are asking it to buy something for you.'
     },
-    clickHint: 'Please open one of the shoe orders to see its details.', viewBtn: 'View details ›', tableNote: 'Open a shoe order to continue to the next page.', detailTitle: 'Order details',
+    clickHint: 'This is your purchase history on ShopNest. Please open one of the shoe orders and check the shoe size and who placed the order.', viewBtn: 'View details ›', tableNote: 'Open a shoe order to continue to the next page.', detailTitle: 'Order details',
     detail: { reg: ['Ordered by', 'Mia'], new: ['Ordered by', 'You'] }, detailSize: ['Size', '24.5 cm (correct)'], detailShip: ['Delivery', 'Delivered on time'],
     reportBtn: 'Report a problem: wrong size received', reported: 'Your report has been sent. Mia will reply soon.',
     ordersTitle: 'My orders (past six months)', ordersNote: '12 orders, all delivered', emptyTitle: 'My orders', emptyNote: 'You have no orders yet.',

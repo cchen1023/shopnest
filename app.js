@@ -95,7 +95,9 @@ const next = () => go(S.step + 1);
 const back = () => { S.ev.back_clicks = (S.ev.back_clicks || 0) + 1; go(S.step - 1); };
 const FIRST_BACK = FLOW.indexOf('screen');            // 12/16 修改：從基本資料那頁開始就有上一頁（語言、同意頁除外）
 const LOCK_FROM = FLOW.indexOf('s1');                 // 這頁（含）之後的頁面，回頭時唯讀
-const reviewing = () => S.step < (S.maxStep || 0) && S.step >= LOCK_FROM;
+// 12/21 修改（芊渝決定）：所有題目頁回頭都可以修改；只有情境頁（s1～s3）回頭時只能看，不能重新操作
+// 受試者按「上一頁」的次數記在 back_clicks 欄，分析時可用來檢查
+const reviewing = () => S.step < (S.maxStep || 0) && S.step >= LOCK_FROM && FLOW[S.step][0] === 's';
 const backBtn = () => S.step >= FIRST_BACK ? `<button class="btn alt" id="bk">${esc(U().back)}</button>` : '';
 // 12/20：題目一作答就移除紅框（原本要再按一次「下一頁」才會消失）
 document.addEventListener('input', e => { const q = e.target.closest && e.target.closest('.q'); if (q) q.classList.remove('err'); });
