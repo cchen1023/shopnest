@@ -101,7 +101,7 @@ const PAGES = {
       { code: 'ST3', type: 'likert', zh: '這個問題的原因很可能只是暫時解決（之後還會再發生）。', en: 'It is very likely that the cause of the problem has only been solved temporarily (it will happen again).' },
       { code: 'ST4', type: 'likert', zh: '這個問題很可能持續發生。', en: 'It is very likely that this problem will keep happening.' },
       { code: 'ST5', type: 'likert', zh: '類似的情況以後很可能會再發生在 Mia 身上。', en: 'It is likely that a similar situation could occur again with Mia.' },
-      { code: 'ST6', type: 'likert', zh: '以後用 Mia 代購，很可能還會遇到這種表現。', en: 'It is likely to experience this type of performance from Mia in the future.' },
+      { code: 'ST6', type: 'likert', zh: '以後用 Mia 代購，很可能還會遇到這種表現。', en: 'I am likely to experience this kind of performance from Mia again in the future.' },
       ...et('T1')
     ]
   },
@@ -128,14 +128,14 @@ const PAGES = {
       { code: 'SP1', type: 'likert', zh: '下次買鞋，我會自己挑、自己下單，不透過 Mia。', en: 'Next time I buy shoes, I will choose and order them myself without using Mia.' },
       { code: 'SP2', type: 'likert', zh: '下次買鞋，我比較想自己處理。', en: 'Next time I buy shoes, I would rather handle the purchase myself.' },
       // 四種購買方式各自評分（七點可能性）；依 Wang & Lee (2026) 三種自動化程度，第 4 種自編
-      { code: 'CH1A', type: 'likely', zh: '下次買鞋，你有多可能「讓 Mia 直接下單」？', en: 'How likely are you to let Mia place the order directly?' },
-      { code: 'CH1B', type: 'likely', zh: '下次買鞋，你有多可能「讓 Mia 挑好，我確認後下單」？', en: 'How likely are you to let Mia select the shoes and confirm before ordering?' },
-      { code: 'CH1C', type: 'likely', zh: '下次買鞋，你有多可能「Mia 只推薦，我自己決定並下單」？', en: 'How likely are you to let Mia recommend, then decide and order yourself?' },
-      { code: 'CH1D', type: 'likely', zh: '下次買鞋，你有多可能「不透過 Mia，自己挑、自己買」？', en: 'How likely are you to choose and buy the shoes yourself without Mia?' },
+      { code: 'CH1A', type: 'likely', zh: '下次買鞋，你有多可能「讓 Mia 直接下單」？', en: 'Next time you buy shoes, how likely are you to let Mia place the order directly?' },
+      { code: 'CH1B', type: 'likely', zh: '下次買鞋，你有多可能「讓 Mia 挑好，我確認後下單」？', en: 'Next time you buy shoes, how likely are you to let Mia choose the shoes and place the order after your confirmation?' },
+      { code: 'CH1C', type: 'likely', zh: '下次買鞋，你有多可能「Mia 只推薦，我自己決定並下單」？', en: 'Next time you buy shoes, how likely are you to let Mia only recommend shoes, while you decide and order them yourself?' },
+      { code: 'CH1D', type: 'likely', zh: '下次買鞋，你有多可能「不透過 Mia，自己挑、自己買」？', en: 'Next time you buy shoes, how likely are you to choose and buy the shoes yourself without Mia?' },
       // 補充：最後只能選一種（不想要可以整題刪掉）
       { code: 'CH2', type: 'choice', zh: '如果只能選一種，你會怎麼做？', en: 'If you could choose only one, what would you do?',
         opts: { zh: ['讓 Mia 直接下單', '讓 Mia 挑好，我確認後下單', 'Mia 只推薦，我自己決定並下單', '不透過 Mia，自己挑、自己買'],
-                en: ['Let Mia place the order directly', 'Let Mia select the shoes and confirm before ordering', 'Let Mia recommend, then decide and order myself', 'Choose and buy the shoes myself without Mia'] } }
+                en: ['Let Mia place the order directly', 'Mia chooses the shoes, and I confirm before ordering', 'Mia only recommends, and I decide and order myself', 'Choose and buy the shoes myself without Mia'] } }
     ]
   },
 
@@ -143,7 +143,7 @@ const PAGES = {
   checks: {
     title: { zh: '最後幾個關於情境的問題', en: 'A few last questions about the scenario' },
     items: [
-      { code: 'RC1', type: 'yesno', zh: 'Mia 除了換貨，還有退給你現金嗎？', en: 'Besides the exchange, did Mia refund part of the price to you?' },
+      { code: 'RC1', type: 'yesno', zh: '除了免費換鞋（含免運費），Mia 還有退給你部分鞋款金額嗎？', en: 'Apart from the free exchange of the shoes (including free shipping), did Mia also refund part of the price of the shoes to you?' },
       { code: 'RC2', type: 'yesno', zh: 'Mia 有告訴你它已經新增下單前的尺寸核對嗎？', en: 'Did Mia tell you that it has added a size check before placing orders?' },
       { code: 'MC1', type: 'choice', zh: '在這次之前，你大約請 Mia 代購過幾次？', en: 'Before this purchase, about how many times had you asked Mia to buy something for you?',
         opts: { zh: ['0 次（這次是第一次）', '1～5 次', '6～11 次', '12 次以上'], en: ['0 (this was the first time)', '1–5 times', '6–11 times', '12 or more times'] } },
