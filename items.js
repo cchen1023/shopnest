@@ -83,7 +83,7 @@ const PAGES = {
 
   // T1：失誤後、補救前
   t1: {
-    title: { zh: '收到錯誤尺寸之後，你的感受是？', en: 'After receiving the wrong size, how do you feel?' },
+    title: { zh: '收到錯誤尺寸之後，你的感受和想法是？', en: 'After receiving the wrong size, how do you feel and what do you think?' },
     items: [
       // 意外程度：三題改寫自 Ma et al. (2017, p. 9)，原量表 α = .950、AVE = .870（12/15 更換：原 Hien 題目測的是期望落差，SU4 與 SU3 重複已刪除）
       { code: 'SU1', type: 'likert', zh: 'Mia 買錯尺寸，讓我感到驚訝。', en: 'I felt surprised that Mia bought the wrong size.' },
@@ -97,11 +97,11 @@ const PAGES = {
       { code: 'FR4', type: 'likert', zh: 'Mia 買錯尺寸這件事讓我覺得很煩躁。', en: 'I feel annoyed that Mia bought the wrong size.' },
       // 穩定性歸因：ST1–ST4 Iglesias et al. (2015)；ST5–ST6 Belanche et al. (2020)
       { code: 'ST1', type: 'likert', zh: 'Mia 買錯尺寸的原因，很可能在不久的將來再次出現。', en: 'It is very likely that the cause of Mia buying the wrong size will come up again in the near future.' },
-      { code: 'ST2', type: 'likert', zh: '這個問題的原因很可能是持久的（無法消除）。', en: 'It is very likely that the cause of the problem is permanent (it cannot be eliminated).' },
-      { code: 'ST3', type: 'likert', zh: '這個問題的原因很可能只是暫時解決（之後還會再發生）。', en: 'It is very likely that the cause of the problem has only been solved temporarily (it will happen again).' },
-      { code: 'ST4', type: 'likert', zh: '這個問題很可能持續發生。', en: 'It is very likely that this problem will keep happening.' },
-      { code: 'ST5', type: 'likert', zh: '類似的情況以後很可能會再發生在 Mia 身上。', en: 'It is likely that a similar situation could occur again with Mia.' },
-      { code: 'ST6', type: 'likert', zh: '以後用 Mia 代購，很可能還會遇到這種表現。', en: 'I am likely to experience this kind of performance from Mia again in the future.' },
+      { code: 'ST2', type: 'likert', zh: '買錯尺寸這個問題的原因很可能是持久的（無法消除）。', en: 'It is very likely that the cause of the wrong-size problem is permanent (it cannot be eliminated).' },
+      { code: 'ST3', type: 'likert', zh: '買錯尺寸這個問題的原因很可能只是暫時解決（之後還會再發生）。', en: 'It is very likely that the cause of the wrong-size problem has only been solved temporarily (it will happen again).' },
+      { code: 'ST4', type: 'likert', zh: '買錯尺寸這個問題很可能持續發生。', en: 'It is very likely that the wrong-size problem will keep happening.' },
+      { code: 'ST5', type: 'likert', zh: '類似買錯尺寸的情況，以後很可能會再發生在 Mia 身上。', en: 'It is likely that a situation like buying the wrong size could occur again with Mia.' },
+      { code: 'ST6', type: 'likert', zh: '以後用 Mia 代購，很可能還會遇到買錯尺寸這種表現。', en: 'I am likely to experience this kind of performance (buying the wrong size) from Mia again in the future.' },
       ...et('T1')
     ]
   },
@@ -114,7 +114,7 @@ const PAGES = {
       // 分配公平：Holloway et al. (2009)
       { code: 'DJ1', type: 'likert', zh: '我認為 Mia 對這個問題找到了合適的解決方式。', en: 'I believe that Mia found the right solution for the problem.' },
       { code: 'DJ2', type: 'likert', zh: '就這次的情況來說，Mia 給我的補償足以彌補我的麻煩。', en: 'Given the circumstances, I felt that Mia offered adequate compensation for my troubles.' },
-      { code: 'DJ3', type: 'likert', zh: '處理這個問題時，Mia 給了我應得的。', en: 'In responding to the problem, Mia gave me what I deserved.' },
+      { code: 'DJ3', type: 'likert', zh: '處理這個問題時，我得到了應有的對待。', en: 'In responding to the problem, Mia gave me what I deserved.' },
       { code: 'RC3', type: 'likert', zh: '這次的補救讓我得到額外的補償。', en: 'This recovery gave me additional compensation.' }
     ]
   },

@@ -26,7 +26,7 @@ const UI = {
     consentTitle: '研究說明',
     consent: [
       '你好！這是國立中央大學 IMBA 碩士論文的研究問卷，主題是消費者使用 AI 購物助理的經驗。',
-      '問卷大約需要 15 分鐘。過程中你會看到一個購物網站的情境，並親自操作幾個步驟，之後回答一些問題。答案沒有對錯，請依照你真實的感受作答。',
+      '問卷大約需要 5～10 分鐘。過程中你會看到一個購物網站的情境，並親自操作幾個步驟，之後回答一些問題。答案沒有對錯，請依照你真實的感受作答。',
       '你的作答資料將予以保密，僅用於本碩士論文及相關學術發表，並以整體統計結果呈現，不會單獨呈現任何個人的回答。問卷最後可自由選擇是否留下電子郵件參加抽獎，信箱只用於抽獎通知，抽獎結束後即刪除。',  // 12/16：匿名改為保密
       '參與完全自願，你可以隨時關閉網頁停止作答，不會有任何不利影響。'
     ],
@@ -47,7 +47,7 @@ const UI = {
     consentTitle: 'About this study',
     consent: [
       'Hello! This survey is part of a master’s thesis at the IMBA program, National Central University, Taiwan. It is about consumers’ experiences with AI shopping assistants.',
-      'The survey takes about 15 minutes. You will see a scenario on a shopping website, try a few steps yourself, and answer some questions. There are no right or wrong answers; please answer based on how you really feel.',
+      'The survey takes about 5 to 10 minutes. You will see a scenario on a shopping website, try a few steps yourself, and answer some questions. There are no right or wrong answers; please answer based on how you really feel.',
       'Your answers will be kept confidential and used only for this master’s thesis and related academic publications, reported only as group-level statistics. At the end, you may choose to leave your email to enter a prize draw; it will be used only to contact winners and deleted after the draw.',
       'Taking part is completely voluntary. You may close the page and stop at any time without any consequences.'
     ],
