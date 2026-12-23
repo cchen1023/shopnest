@@ -28,7 +28,13 @@ const ET = [
   { code: 'ET2', type: 'likert', zh: '依賴 Mia 幫我決定買什麼，我覺得自在。', en: 'I feel comfortable about relying on Mia for my purchase decisions.' },
   { code: 'ET3', type: 'likert', zh: '依賴 Mia 幫我決定買什麼，我覺得心裡踏實。', en: 'I feel content about relying on Mia for my purchase decisions.' }
 ];
-const et = t => ET.map(q => ({ ...q, code: q.code + '_' + t }));
+// 12/23：情感信任三次測量各加共同題幹，強調「現在」的感受，避免照前一次的答案填
+const ET_STEM = {
+  T0: { zh: '看完購物紀錄後，現在的你，同不同意以下說法？', en: 'After reading your shopping history, how much do you agree with the following statements right now?' },
+  T1: { zh: '收到錯誤尺寸之後，現在的你，同不同意以下說法？', en: 'After receiving the wrong size, how much do you agree with the following statements right now?' },
+  T2: { zh: '看完 Mia 的處理之後，現在的你，同不同意以下說法？', en: "After reading Mia's response, how much do you agree with the following statements right now?" }
+};
+const et = t => ET.map((q, i) => ({ ...q, code: q.code + '_' + t, ...(i === 0 ? { group: ET_STEM[t] } : {}) }));
 
 /* ------------------------- 問卷頁面 ------------------------- */
 const PAGES = {
@@ -38,7 +44,8 @@ const PAGES = {
     title: { zh: '關於你自己', en: 'About you' },
     items: [
       // 控制變數：受試者是否清楚自己的鞋子尺寸（排除「可能是自己記錯尺寸」的歸因）
-      { code: 'SC1', type: 'likert', zh: '我清楚記得自己鞋子的尺寸。', en: 'I clearly remember my own shoe size.' },
+      // 12/23：情境前的一般題加題幹，說明和接下來的情境無關
+      { code: 'SC1', type: 'likert', group: { zh: '以下題目問的是你平常的想法，和接下來的情境無關。', en: 'The following questions are about your usual views and are not related to the scenario that follows.' }, zh: '我清楚記得自己鞋子的尺寸。', en: 'I clearly remember my own shoe size.' },
       // 科技創新性：Agarwal & Prasad (1998, p. 210)，七點量表，α = .84；PI3 為反向題（12/13 已對照原文）
       { code: 'PI1', type: 'likert', zh: '如果聽說有新的資訊科技，我會想辦法試試看。', en: 'If I heard about a new information technology, I would look for ways to experiment with it.' },
       { code: 'PI2', type: 'likert', zh: '在朋友之間，我通常是最早嘗試新資訊科技的人。', en: 'Among my peers, I am usually the first to try out new information technologies.' },
@@ -60,13 +67,15 @@ const PAGES = {
     title: { zh: '請依照剛才的情境回答', en: 'Please answer based on the scenario you just read' },
     items: [
       // 互動歷史檢核（12/20 改版）：熟客、初客都能回答；改寫自 Komiak & Benbasat (2006, p. 950)
-      { code: 'SH1', type: 'likert', zh: 'Mia 知道我想要什麼。', en: 'Mia knows what I want.' },
+      // 12/23：加共同題幹（不寫「熟悉程度」，避免提示受試者這題在檢查什麼）
+      { code: 'SH1', type: 'likert', group: { zh: '根據剛才情境中的描述（過去六個月的購物紀錄），你同不同意以下說法？', en: 'Based on the scenario you just read (your shopping history over the past six months), how much do you agree with the following statements?' }, zh: 'Mia 知道我想要什麼。', en: 'Mia knows what I want.' },
       { code: 'SH2', type: 'likert', zh: 'Mia 了解我的需求。', en: 'Mia understands my needs.' },
       { code: 'SH3', type: 'likert', zh: '我很熟悉 Mia 幫我代購的方式。', en: 'I am familiar with how Mia makes purchases for me.' },
       // 購買表現期待：Hien et al. (2024, p. 8)（12/15 刪除滑桿題 PE4）
-      { code: 'PE1', type: 'likert', zh: '我預期 Mia 這次代購不會出問題。', en: 'I expect no problems when Mia makes this purchase for me.' },
-      { code: 'PE2', type: 'likert', zh: '我預期 Mia 這次代購能完全符合我的需求。', en: 'I expect this purchase by Mia to fully meet my needs.' },
-      { code: 'PE3', type: 'likert', zh: '我預期 Mia 這次代購的品質會很好。', en: "I expect the quality of Mia's purchasing service to be good this time." },
+      // 12/23：加共同題幹，讓受試者知道問的是接下來這次購物
+      { code: 'PE1', type: 'likert', group: { zh: '在接下來這次的購物中（請 Mia 幫你買鞋），我預期⋯⋯', en: 'For the purchase you are about to make (asking Mia to buy shoes for you), I expect that…' }, zh: 'Mia 這次代購不會出問題。', en: 'Mia will make this purchase without any problems.' },
+      { code: 'PE2', type: 'likert', zh: 'Mia 這次代購能完全符合我的需求。', en: 'This purchase by Mia will fully meet my needs.' },
+      { code: 'PE3', type: 'likert', zh: 'Mia 這次代購的品質會很好。', en: "The quality of Mia's purchasing service will be good this time." },
       ...et('T0')
     ]
   },
@@ -96,7 +105,8 @@ const PAGES = {
       { code: 'FR3', type: 'likert', zh: '整體來說，經歷這次代購之後，我感到很挫折。', en: 'I would say that I am frustrated after dealing with Mia.' },
       { code: 'FR4', type: 'likert', zh: 'Mia 買錯尺寸這件事讓我覺得很煩躁。', en: 'I feel annoyed that Mia bought the wrong size.' },
       // 穩定性歸因：ST1–ST4 Iglesias et al. (2015)；ST5–ST6 Belanche et al. (2020)
-      { code: 'ST1', type: 'likert', zh: 'Mia 買錯尺寸的原因，很可能在不久的將來再次出現。', en: 'It is very likely that the cause of Mia buying the wrong size will come up again in the near future.' },
+      // 12/23：穩定性歸因加題幹，從感受題轉到「原因」
+      { code: 'ST1', type: 'likert', group: { zh: '想一想 Mia 這次買錯尺寸的原因，你同不同意以下說法？', en: 'Think about why Mia bought the wrong size this time. How much do you agree with the following statements?' }, zh: 'Mia 買錯尺寸的原因，很可能在不久的將來再次出現。', en: 'It is very likely that the cause of Mia buying the wrong size will come up again in the near future.' },
       { code: 'ST2', type: 'likert', zh: '買錯尺寸這個問題的原因很可能是持久的（無法消除）。', en: 'It is very likely that the cause of the wrong-size problem is permanent (it cannot be eliminated).' },
       { code: 'ST3', type: 'likert', zh: '買錯尺寸這個問題的原因很可能只是暫時解決（之後還會再發生）。', en: 'It is very likely that the cause of the wrong-size problem has only been solved temporarily (it will happen again).' },
       { code: 'ST4', type: 'likert', zh: '買錯尺寸這個問題很可能持續發生。', en: 'It is very likely that the wrong-size problem will keep happening.' },
@@ -116,7 +126,7 @@ const PAGES = {
       { code: 'DJ2', type: 'likert', zh: '就這次的情況來說，Mia 的處理足以彌補我的麻煩。', en: 'Given the circumstances, I felt that Mia\'s response made up for my troubles.' },
       { code: 'DJ3', type: 'likert', zh: '處理這個問題時，我得到了應有的對待。', en: 'In responding to the problem, Mia gave me what I deserved.' },
       // 12/23 新增：補救後再測穩定性歸因（同 T1 的 ST4～ST6），檢驗具體修正是否讓人覺得不會再錯
-      { code: 'ST4_T2', type: 'likert', zh: '買錯尺寸這個問題很可能持續發生。', en: 'It is very likely that the wrong-size problem will keep happening.' },
+      { code: 'ST4_T2', type: 'likert', group: { zh: '看完 Mia 的處理後，再想一想以後的情況，你同不同意以下說法？', en: "After reading Mia's response, think again about what may happen in the future. How much do you agree with the following statements?" }, zh: '買錯尺寸這個問題很可能持續發生。', en: 'It is very likely that the wrong-size problem will keep happening.' },
       { code: 'ST5_T2', type: 'likert', zh: '類似買錯尺寸的情況，以後很可能會再發生在 Mia 身上。', en: 'It is likely that a situation like buying the wrong size could occur again with Mia.' },
       { code: 'ST6_T2', type: 'likert', zh: '以後用 Mia 代購，很可能還會遇到買錯尺寸這種表現。', en: 'I am likely to experience this kind of performance (buying the wrong size) from Mia again in the future.' },
       { code: 'RC3', type: 'likert', zh: '這次除了換貨，Mia 還退給我現金。', en: 'Besides the exchange, Mia also gave me money back this time.' }
