@@ -73,9 +73,9 @@ const PAGES = {
       { code: 'SH3', type: 'likert', zh: '我很熟悉 Mia 幫我代購的方式。', en: 'I am familiar with how Mia makes purchases for me.' },
       // 購買表現期待：Hien et al. (2024, p. 8)（12/15 刪除滑桿題 PE4）
       // 12/23：加共同題幹，讓受試者知道問的是接下來這次購物
-      { code: 'PE1', type: 'likert', group: { zh: '在接下來這次的購物中（請 Mia 幫你買鞋），我預期⋯⋯', en: 'For the purchase you are about to make (asking Mia to buy shoes for you), I expect that…' }, zh: 'Mia 這次代購不會出問題。', en: 'Mia will make this purchase without any problems.' },
-      { code: 'PE2', type: 'likert', zh: 'Mia 這次代購能完全符合我的需求。', en: 'This purchase by Mia will fully meet my needs.' },
-      { code: 'PE3', type: 'likert', zh: 'Mia 這次代購的品質會很好。', en: "The quality of Mia's purchasing service will be good this time." },
+      { code: 'PE1', type: 'likert', group: { zh: '關於接下來這次的購物（請 Mia 幫你買鞋）：', en: 'About the purchase you are about to make (asking Mia to buy shoes for you):' }, zh: '我預期 Mia 這次代購不會出問題。', en: 'I expect that Mia will make this purchase without any problems.' },
+      { code: 'PE2', type: 'likert', zh: '我預期 Mia 這次代購能完全符合我的需求。', en: 'I expect that this purchase by Mia will fully meet my needs.' },
+      { code: 'PE3', type: 'likert', zh: '我預期 Mia 這次代購的品質會很好。', en: "I expect that the quality of Mia's purchasing service will be good this time." },
       ...et('T0')
     ]
   },
@@ -173,10 +173,6 @@ const PAGES = {
       { code: 'SEV1', type: 'sd', group: { zh: '你覺得 Mia 這次買錯尺寸是什麼樣的問題？以下三組形容，請各選一個數字。', en: "How would you describe Mia's mistake? Please answer each of the three pairs below." }, zh: '輕微的問題 ↔ 嚴重的問題', en: 'Mild problem ↔ Severe problem', left: { zh: '輕微的問題', en: 'Mild problem' }, right: { zh: '嚴重的問題', en: 'Severe problem' } },
       { code: 'SEV2', type: 'sd', r: true, zh: '重大的問題 ↔ 小問題', en: 'Major problem ↔ Minor problem', left: { zh: '重大的問題', en: 'Major problem' }, right: { zh: '小問題', en: 'Minor problem' } },
       { code: 'SEV3', type: 'sd', zh: '無關緊要的問題 ↔ 重要的問題', en: 'Insignificant problem ↔ Significant problem', left: { zh: '無關緊要的問題', en: 'Insignificant problem' }, right: { zh: '重要的問題', en: 'Significant problem' } },
-      // 12/23 老師討論後新增：過去網購遇到問題的經驗（只當參考／控制變數；問題類型參考 Holloway & Beatty, 2003 的線上零售失誤分類，頁碼待核對）
-      // 放在問卷最後，避免情境前提醒受試者「網購會出錯」
-      { code: 'PFAIL', type: 'choice', zh: '過去一年，你在網路購物時，遇過以下任何一種問題嗎？例如：商品寄錯（款式、尺寸或數量不對）、延遲或沒有送達、商品有瑕疵或和描述不符、付款或退換貨不順利。', en: 'In the past year, have you had any of the following problems when shopping online? For example: the wrong item was sent (wrong style, size or quantity), the order was late or never arrived, the item was defective or not as described, or payment, return or exchange did not go smoothly.',
-        opts: { zh: ['沒有', '1 次', '2～3 次', '4 次以上'], en: ['Never', 'Once', '2–3 times', '4 times or more'] } },
     ]
   },
 
@@ -184,12 +180,16 @@ const PAGES = {
   demo: {
     title: { zh: '基本資料', en: 'Basic information' },
     items: [
+      // 12/23 老師討論後新增：過去網購遇到問題的經驗（只當參考／控制變數；問題類型參考 Holloway & Beatty, 2003 的線上零售失誤分類，頁碼待核對）
+      // 12/23 芊渝決定：放在第 3 頁，緊接在篩選題「你曾經在網路上購物嗎？」後面（基本資料第一題）
+      { code: 'PFAIL', type: 'choice', zh: '過去一年，你在網路購物時，遇過以下任何一種問題嗎？例如：商品寄錯（款式、尺寸或數量不對）、延遲或沒有送達、商品有瑕疵或和描述不符、付款或退換貨不順利。', en: 'In the past year, have you had any of the following problems when shopping online? For example: the wrong item was sent (wrong style, size or quantity), the order was late or never arrived, the item was defective or not as described, or payment, return or exchange did not go smoothly.',
+        opts: { zh: ['沒有', '1 次', '2～3 次', '4 次以上'], en: ['Never', 'Once', '2–3 times', '4 times or more'] } },
       { code: 'GENDER', type: 'choice', zh: '性別', en: 'Gender', opts: { zh: ['男', '女', '其他', '不願透露'], en: ['Male', 'Female', 'Other', 'Prefer not to say'] } },
       { code: 'AGE', type: 'choice', zh: '年齡', en: 'Age', opts: { zh: ['18～20 歲', '21～25 歲', '26～30 歲', '31～35 歲', '36～40 歲', '41～45 歲', '46～50 歲', '51 歲以上'], en: ['18–20', '21–25', '26–30', '31–35', '36–40', '41–45', '46–50', '51 or older'] } },
       // 12/16 新增：教育程度（參考學長姊論文常見的基本資料）
       { code: 'EDU', type: 'choice', zh: '教育程度', en: 'Education', opts: { zh: ['高中職以下', '大學（含專科）', '研究所以上'], en: ['High school or below', 'College or university', 'Graduate school or above'] } },
       { code: 'JOB', type: 'choice', zh: '目前身分', en: 'Current status', opts: { zh: ['學生', '上班族', '自營或自由工作者', '其他'], en: ['Student', 'Employed', 'Self-employed or freelance', 'Other'] } },
-      { code: 'SHOPF', type: 'choice', zh: '你平均每個月網購幾次？', en: 'How many times a month do you shop online on average?', opts: { zh: ['不到 1 次', '1～5 次', '6～10 次', '11 次以上'], en: ['Less than once', '1–5 times', '6–10 times', '11 or more times'] } }
+      { code: 'SHOPF', type: 'choice', zh: '你平均每個月網購幾次？', en: 'How many times a month do you shop online on average?', opts: { zh: ['不到 1 次', '1～5 次', '6～10 次', '11 次以上'], en: ['Less than once', '1–5 times', '6–10 times', '11 or more times'] } },
     ]
   }
 };
