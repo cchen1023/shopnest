@@ -113,9 +113,9 @@ const PAGES = {
       ...et('T2'),
       // 分配公平：Holloway et al. (2009)
       { code: 'DJ1', type: 'likert', zh: '我認為 Mia 對這個問題找到了合適的解決方式。', en: 'I believe that Mia found the right solution for the problem.' },
-      { code: 'DJ2', type: 'likert', zh: '就這次的情況來說，Mia 給我的補償足以彌補我的麻煩。', en: 'Given the circumstances, I felt that Mia offered adequate compensation for my troubles.' },
+      { code: 'DJ2', type: 'likert', zh: '就這次的情況來說，Mia 的處理足以彌補我的麻煩。', en: 'Given the circumstances, I felt that Mia\'s response made up for my troubles.' },
       { code: 'DJ3', type: 'likert', zh: '處理這個問題時，我得到了應有的對待。', en: 'In responding to the problem, Mia gave me what I deserved.' },
-      { code: 'RC3', type: 'likert', zh: '這次的補救讓我得到額外的補償。', en: 'This recovery gave me additional compensation.' }
+      { code: 'RC3', type: 'likert', zh: '這次除了換貨，Mia 還退給我現金。', en: 'Besides the exchange, Mia also gave me money back this time.' }
     ]
   },
 

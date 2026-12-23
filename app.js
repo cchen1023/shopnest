@@ -26,7 +26,7 @@ const UI = {
     consentTitle: '研究說明',
     consent: [
       '你好！這是國立中央大學 IMBA 碩士論文的研究問卷，主題是消費者使用 AI 購物助理的經驗。',
-      '問卷大約需要 5～10 分鐘。過程中你會看到一個購物網站的情境，並親自操作幾個步驟，之後回答一些問題。答案沒有對錯，請依照你真實的感受作答。',
+      '問卷大約需要 10 分鐘。過程中你會看到一個購物網站的情境，並親自操作幾個步驟，之後回答一些問題。答案沒有對錯，請依照你真實的感受作答。',
       '你的作答資料將予以保密，僅用於本碩士論文及相關學術發表，並以整體統計結果呈現，不會單獨呈現任何個人的回答。問卷最後可自由選擇是否留下電子郵件參加抽獎，信箱只用於抽獎通知，抽獎結束後即刪除。',  // 12/16：匿名改為保密
       '參與完全自願，你可以隨時關閉網頁停止作答，不會有任何不利影響。'
     ],
@@ -47,7 +47,7 @@ const UI = {
     consentTitle: 'About this study',
     consent: [
       'Hello! This survey is part of a master’s thesis at the IMBA program, National Central University, Taiwan. It is about consumers’ experiences with AI shopping assistants.',
-      'The survey takes about 5 to 10 minutes. You will see a scenario on a shopping website, try a few steps yourself, and answer some questions. There are no right or wrong answers; please answer based on how you really feel.',
+      'The survey takes about 10 minutes. You will see a scenario on a shopping website, try a few steps yourself, and answer some questions. There are no right or wrong answers; please answer based on how you really feel.',
       'Your answers will be kept confidential and used only for this master’s thesis and related academic publications, reported only as group-level statistics. At the end, you may choose to leave your email to enter a prize draw; it will be used only to contact winners and deleted after the draw.',
       'Taking part is completely voluntary. You may close the page and stop at any time without any consequences.'
     ],
@@ -169,18 +169,31 @@ function bindSliders() {
 const vis = items => items.filter(q => !q.hidden && (PREVIEW ? !q.liveOnly : !q.previewOnly));   // hidden：停用的舊題目
 function pageQuestions(pg, onDone) {
   pg = { ...pg, items: vis(pg.items) };
+  // 12/23：回到之前作答過的頁面時，先記下原本的答案，離開時比對有沒有被改
+  const pageName = FLOW[S.step], revisit = S.step < (S.maxStep || 0);
+  const before = Object.fromEntries(pg.items.map(q => [q.code, S.a[q.code]]));
+  const logEdits = () => {
+    if (!revisit) return;
+    const changed = pg.items.filter(q => before[q.code] !== undefined && S.a[q.code] !== before[q.code]).map(q => q.code);
+    if (!changed.length) return;
+    S.ev['edit_' + pageName] = (S.ev['edit_' + pageName] || 0) + changed.length;   // 這一頁被改了幾題
+    S.ev.edit_items = [S.ev.edit_items, ...changed].filter(Boolean).join(' ');       // 被改的題目代碼
+    changed.forEach(c => before[c] = S.a[c]);                                         // 避免同一次修改重複計算
+  };
   app.innerHTML = `<div class="sv fade"><h1>${esc(tx(pg.title))}</h1>
     ${pg.items.map(q => qHTML(q)).join('')}
     <div class="nav"><span class="msg" id="msg"></span>${backBtn()}<button class="btn" id="nx">${esc(U().next)}</button></div></div>`;
   bindSliders(); bindBack();
   document.querySelectorAll('.jump').forEach(b => b.onclick = () => {
     collect(pg.items);                                  // 先存下這頁已作答的部分
+    logEdits();
     S.ev.jump_clicks = (S.ev.jump_clicks || 0) + 1;     // 記錄回去查看情境的次數
     S.returnTo = S.step; go(FLOW.indexOf(b.dataset.jump));
   });
   $('nx').addEventListener('click', () => {
     document.querySelectorAll('.q.err').forEach(e => e.classList.remove('err'));
     const miss = collect(pg.items);
+    logEdits();
     if (miss.length && !PREVIEW) {
       miss.forEach(c => $('q_' + c).classList.add('err'));
       $('msg').textContent = U().required;
@@ -492,6 +505,7 @@ function payload(status) {
     device: /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? 'mobile' : 'desktop', width: window.innerWidth,
     start_local: `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`,
     duration_sec: Math.round((Date.now() - S.start) / 1000),
+    edit_pre: 0, edit_t0: 0, edit_t1: 0, edit_t2: 0, edit_t3: 0, edit_checks: 0, edit_items: '',   // 12/23：回頭修改紀錄
     ...S.a, ...S.ev, ...S.t
   };
 }
