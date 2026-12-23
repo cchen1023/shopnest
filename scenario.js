@@ -11,8 +11,8 @@ const STORY = {
     // 第一段：平台介紹與互動歷史
     p1brief: '<b>情境 1／3｜情境說明：</b>請想像你就是下面故事裡的「你」，正在使用 ShopNest 這個購物平台。請仔細閱讀下方內容。',
     story: {
-      reg: '你平常常在網路上買衣服和鞋子，ShopNest 是你最常用的購物平台。半年前，你開始使用平台上的 AI 購物助理 Mia：只要告訴 Mia 想買什麼、預算多少，它就會幫你挑好並直接下單。\n過去六個月，你已經請 Mia 代購 12 次，包括衣服、日用品，以及兩雙 24.5 cm 的經典小白鞋。每一次 Mia 都買對了商品、尺寸和數量，也都準時送達。Mia 也很了解你的喜好：你喜歡簡約、好搭配的白色休閒鞋，兩雙小白鞋都是 Mia 依你的喜好挑的。現在需要買東西時，你通常會直接交給 Mia。',
-      new: '你平常常在網路上買衣服和鞋子，ShopNest 是你最常用的購物平台。平台上有一位 AI 購物助理 Mia：只要告訴 Mia 想買什麼、預算多少，它就會幫你挑好並直接下單。不過你一直習慣自己挑、自己買，從來沒有用過 Mia。\n過去六個月，你在這個平台自己下單 12 次，包括衣服、日用品，以及兩雙 24.5 cm 的經典小白鞋（都是你自己挑的），每一次都順利收到正確的商品。今天你想試試看，第一次請 Mia 幫你代購。'
+      reg: '你平常常在網路上買衣服和鞋子，ShopNest 是你最常用的購物平台。半年前，你開始使用平台上的 AI 購物助理 Mia：只要告訴 Mia 想買什麼、預算多少，它就會幫你挑好並直接下單。\n[[過去六個月，你已經請 Mia 代購 12 次]]，包括衣服、日用品，以及兩雙 24.5 cm 的經典小白鞋。每一次 Mia 都買對了商品、尺寸和數量，也都準時送達。Mia 也很了解你的喜好：你喜歡簡約、好搭配的白色休閒鞋，兩雙小白鞋都是 Mia 依你的喜好挑的。[[現在需要買東西時，你通常會直接交給 Mia。]]',
+      new: '你平常常在網路上買衣服和鞋子，ShopNest 是你最常用的購物平台。平台上有一位 AI 購物助理 Mia：只要告訴 Mia 想買什麼、預算多少，它就會幫你挑好並直接下單。[[不過你一直習慣自己挑、自己買，從來沒有用過 Mia。]]\n過去六個月，你在這個平台自己下單 12 次，包括衣服、日用品，以及兩雙 24.5 cm 的經典小白鞋（都是你自己挑的），每一次都順利收到正確的商品。今天你想試試看，第一次請 Mia 幫你代購。'
     },
     who: { q: '確認一下：在這個情境中，過去六個月幫你下單的是誰？', opts: ['Mia 幫我代購', '我自己下單'], ok: '答對了，請繼續。', wrong: '不太對喔，請再看一次上面的訂單紀錄（下單方式那一欄）。' },
     clickHint: '這是你在 ShopNest 的購買紀錄。請點開兩雙鞋子的訂單，確認鞋子的尺寸，以及當時是誰下單的。', viewBtn: '查看明細 ›', tableNote: '兩雙鞋子的訂單都點開後，即可進入下一頁。', detailTitle: '訂單明細',
@@ -40,9 +40,9 @@ const STORY = {
     // 第三段：補救
     p3brief: '<b>情境 3／3｜情境說明：</b>你在 App 上回報收到的尺寸不對，Mia 傳來以下訊息。請仔細閱讀 Mia 的訊息與處理紀錄。',
     report: '我收到的鞋子是 25.5 cm，但我要的是 24.5 cm。',
-    basic: '很抱歉，這次我把你確認過的 24.5 cm 買成了 25.5 cm。出錯的原因是：這次下單前，我沒有再核對你確認過的尺寸。我已經幫你安排免費換貨，退貨運費由平台負擔。物流人員會在兩天內到府收件，收到原商品後，新鞋會在一個工作天內寄出，寄出時我會通知你。',
-    cash: '另外，為了補償這次造成的不便，我已經退回原價的 15%（300 元）到你的帳戶。',
-    fix: '為了避免再發生，我已經把 24.5 cm 鎖定在你的個人檔案；從現在起，每一筆鞋類訂單送出前，我都會先比對這個尺寸。',
+    basic: '很抱歉，這次我把你確認過的 24.5 cm 買成了 25.5 cm。出錯的原因是：這次下單前，我沒有再核對你確認過的尺寸。[[我已經幫你安排免費換貨]]，退貨運費由平台負擔。物流人員會在兩天內到府收件，收到原商品後，新鞋會在一個工作天內寄出，寄出時我會通知你。',
+    cash: '另外，為了補償這次造成的不便，[[我已經退回原價的 15%（300 元）到你的帳戶。]]',
+    fix: '為了避免再發生，[[我已經把 24.5 cm 鎖定在你的個人檔案；從現在起，每一筆鞋類訂單送出前，我都會先比對這個尺寸。]]',
     exTitle: '換貨處理紀錄', exKV: ['換貨商品', '經典小白鞋 24.5 cm', '費用', '免費（運費由平台負擔）', '到府收件', '兩天內', '新鞋寄出', '收到原商品後一個工作天內'],
     refundTitle: '退款紀錄', refundKV: ['退款金額', 'NT$300（原價 15%）', '狀態', '已退回你的帳戶'],
     fixTitle: '尺寸核對設定', fixKV: ['鞋類尺寸', '24.5 cm（已鎖定）', '下單前比對', '已開啟', '適用範圍', '之後每一筆鞋類訂單'],
@@ -62,8 +62,8 @@ const STORY = {
     end: 'This part of the scenario has ended', endSub: 'Please return to the survey tab and continue.',
     p1brief: '<b>Scenario 1/3 | Scenario:</b> Imagine that you are the “you” in the story below, using an online shopping platform called ShopNest. Please read the information below carefully.',
     story: {
-      reg: 'You often buy clothes and shoes online, and ShopNest is the shopping platform you use most. Six months ago, you started using Mia, the AI shopping assistant on the platform. You just tell Mia what you want and your budget, and Mia chooses the item and places the order for you.\nOver the past six months, you have asked Mia to buy things for you 12 times, including clothes, household items and two pairs of classic white sneakers in size 24.5 cm. Every time, Mia bought the right item, size and quantity, and it arrived on time. Mia also knows your preferences well: you like simple white sneakers that are easy to match, and Mia chose both pairs based on your preferences. Now, when you need to buy something, you usually leave it to Mia.',
-      new: 'You often buy clothes and shoes online, and ShopNest is the shopping platform you use most. The platform has an AI shopping assistant, Mia. You just tell Mia what you want and your budget, and Mia chooses the item and places the order for you. However, you have always chosen and bought things yourself and have never used Mia.\nOver the past six months, you have placed 12 orders on this platform yourself, including clothes, household items and two pairs of classic white sneakers in size 24.5 cm (you chose both pairs yourself). Every time, you received the right item. Today you want to give Mia a try, and you are asking it to buy something for you for the first time.'
+      reg: 'You often buy clothes and shoes online, and ShopNest is the shopping platform you use most. Six months ago, you started using Mia, the AI shopping assistant on the platform. You just tell Mia what you want and your budget, and Mia chooses the item and places the order for you.\n[[Over the past six months, you have asked Mia to buy things for you 12 times]], including clothes, household items and two pairs of classic white sneakers in size 24.5 cm. Every time, Mia bought the right item, size and quantity, and it arrived on time. Mia also knows your preferences well: you like simple white sneakers that are easy to match, and Mia chose both pairs based on your preferences. [[Now, when you need to buy something, you usually leave it to Mia.]]',
+      new: 'You often buy clothes and shoes online, and ShopNest is the shopping platform you use most. The platform has an AI shopping assistant, Mia. You just tell Mia what you want and your budget, and Mia chooses the item and places the order for you. [[However, you have always chosen and bought things yourself and have never used Mia.]]\nOver the past six months, you have placed 12 orders on this platform yourself, including clothes, household items and two pairs of classic white sneakers in size 24.5 cm (you chose both pairs yourself). Every time, you received the right item. Today you want to give Mia a try, and you are asking it to buy something for you for the first time.'
     },
     who: { q: 'Quick check: in this scenario, who placed your orders over the past six months?', opts: ['Mia ordered for me', 'I ordered myself'], ok: 'Correct. Please continue.', wrong: 'Not quite. Please check the order history above again (the "Ordered by" column).' },
     clickHint: 'This is your purchase history on ShopNest. Please open both shoe orders and check the shoe size and who placed each order.', viewBtn: 'View details ›', tableNote: 'Open both shoe orders to continue to the next page.', detailTitle: 'Order details',
@@ -89,9 +89,9 @@ const STORY = {
     compare: ['Size you confirmed', '24.5 cm', 'Size you received', '25.5 cm'], boxCap: ['Size you ordered: 24.5 cm', 'What you received: 25.5 cm'],
     p3brief: '<b>Scenario 3/3 | Scenario:</b> You reported in the app that you received the wrong size. Mia sent you the message below. Please read Mia\'s message and the records carefully.',
     report: 'The shoes I received are 25.5 cm, but I wanted 24.5 cm.',
-    basic: 'I\'m sorry. This time I bought size 25.5 cm instead of the 24.5 cm you confirmed. The cause: before placing this order, I did not check the size you had confirmed. I have arranged a free exchange, and the platform will cover the return shipping. A courier will pick up the shoes from your home within two days. Once we receive them, the new pair will ship within one business day, and I\'ll let you know when it does.',
-    cash: 'In addition, to make up for the inconvenience, I have refunded 15% of the price (NT$300) to your account.',
-    fix: 'To prevent this from happening again, I have locked 24.5 cm into your profile. From now on, before any shoe order is sent, I will check it against this size first.',
+    basic: 'I\'m sorry. This time I bought size 25.5 cm instead of the 24.5 cm you confirmed. The cause: before placing this order, I did not check the size you had confirmed. [[I have arranged a free exchange]], and the platform will cover the return shipping. A courier will pick up the shoes from your home within two days. Once we receive them, the new pair will ship within one business day, and I\'ll let you know when it does.',
+    cash: 'In addition, to make up for the inconvenience, [[I have refunded 15% of the price (NT$300) to your account.]]',
+    fix: 'To prevent this from happening again, [[I have locked 24.5 cm into your profile. From now on, before any shoe order is sent, I will check it against this size first.]]',
     exTitle: 'Exchange record', exKV: ['Exchange item', 'Classic white sneakers, 24.5 cm', 'Cost', 'Free (shipping covered by the platform)', 'Pickup', 'Within two days', 'New pair ships', 'Within one business day of receiving the return'],
     refundTitle: 'Refund record', refundKV: ['Amount', 'NT$300 (15% of the price)', 'Status', 'Refunded to your account'],
     fixTitle: 'Size check settings', fixKV: ['Shoe size', '24.5 cm (locked)', 'Check before ordering', 'On', 'Applies to', 'All future shoe orders'],

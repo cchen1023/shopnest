@@ -21,12 +21,12 @@ const PREVIEW = !SCRIPT_URL || location.hash.startsWith('#preview');
 /* ========== 1. 介面文字 ========== */
 const UI = {
   zh: {
-    next: '下一頁', back: '上一頁', reviewNote: '此頁答案已送出，僅供查看，無法修改。', reviewScene: '這是剛才的情境，可以再看一次，但不能重新操作。', jumpTo: { s1: '查看情境 1／3 ›', s3: '查看情境 3／3 ›' }, returnQ: '‹ 回到剛才的題目', yes: '是', no: '否', agree: '同意並開始', decline: '不同意',
+    next: '下一頁', back: '上一頁', lockNext: '確認送出，下一頁 ›', cfmText: '送出之後，就不能再回來修改這一頁的答案。確定要送出嗎？', cfmNo: '再檢查一下', cfmYes: '確定送出', lockNote: '⚠ 這一頁按下「確認送出」之後，就不能再回來修改。請確認每一題都是你真實的想法。', reviewNote: '此頁答案已送出，僅供查看，無法修改。', reviewScene: '這是剛才的情境，可以再看一次，但不能重新操作。', jumpTo: { s1: '查看情境 1／3 ›', s3: '查看情境 3／3 ›' }, returnQ: '‹ 回到剛才的題目', yes: '是', no: '否', agree: '同意並開始', decline: '不同意',
     required: '還有題目沒有回答，已用紅框標示。', slide: '請拖曳滑桿作答',
     consentTitle: '研究說明',
     consent: [
       '你好！這是國立中央大學 IMBA 碩士論文的研究問卷，主題是消費者使用 AI 購物助理的經驗。',
-      '問卷大約需要 10 分鐘。過程中你會看到一個購物網站的情境，並親自操作幾個步驟，之後回答一些問題。答案沒有對錯，請依照你真實的感受作答。',
+      '問卷大約需要 10 分鐘。過程中你會看到一個購物網站的情境，並親自操作幾個步驟，之後回答一些問題。答案沒有對錯，請依照你真實的感受作答。部分題目頁按下「確認送出」後就無法返回修改，請看清楚再作答。',
       '你的作答資料將予以保密，僅用於本碩士論文及相關學術發表，並以整體統計結果呈現，不會單獨呈現任何個人的回答。問卷最後可自由選擇是否留下電子郵件參加抽獎，信箱只用於抽獎通知，抽獎結束後即刪除。',  // 12/16：匿名改為保密
       '參與完全自願，你可以隨時關閉網頁停止作答，不會有任何不利影響。'
     ],
@@ -42,12 +42,12 @@ const UI = {
     saveFail: '資料傳送可能沒有成功。請不要關閉網頁，按下方按鈕再試一次。', retry: '再試一次'
   },
   en: {
-    next: 'Next', back: 'Back', reviewNote: 'Your answers on this page have been submitted and can be viewed but not changed.', reviewScene: 'This is the scenario you just saw. You can look at it again, but you cannot redo it.', jumpTo: { s1: 'See Scenario 1/3 ›', s3: 'See Scenario 3/3 ›' }, returnQ: '‹ Back to the questions', yes: 'Yes', no: 'No', agree: 'I agree, start', decline: 'I do not agree',
+    next: 'Next', back: 'Back', lockNext: 'Submit and continue ›', cfmText: 'After you submit, you cannot come back to change your answers on this page. Are you sure you want to submit?', cfmNo: 'Let me check again', cfmYes: 'Submit', lockNote: '⚠ After you click “Submit and continue,” you cannot come back to change your answers on this page. Please make sure each answer reflects how you really feel.', reviewNote: 'Your answers on this page have been submitted and can be viewed but not changed.', reviewScene: 'This is the scenario you just saw. You can look at it again, but you cannot redo it.', jumpTo: { s1: 'See Scenario 1/3 ›', s3: 'See Scenario 3/3 ›' }, returnQ: '‹ Back to the questions', yes: 'Yes', no: 'No', agree: 'I agree, start', decline: 'I do not agree',
     required: 'Some questions are not answered yet (marked in red).', slide: 'Please drag the slider',
     consentTitle: 'About this study',
     consent: [
       'Hello! This survey is part of a master’s thesis at the IMBA program, National Central University, Taiwan. It is about consumers’ experiences with AI shopping assistants.',
-      'The survey takes about 10 minutes. You will see a scenario on a shopping website, try a few steps yourself, and answer some questions. There are no right or wrong answers; please answer based on how you really feel.',
+      'The survey takes about 10 minutes. You will see a scenario on a shopping website, try a few steps yourself, and answer some questions. There are no right or wrong answers; please answer based on how you really feel. On some pages, once you click “Submit and continue,” you cannot go back to change your answers, so please read carefully.',
       'Your answers will be kept confidential and used only for this master’s thesis and related academic publications, reported only as group-level statistics. At the end, you may choose to leave your email to enter a prize draw; it will be used only to contact winners and deleted after the draw.',
       'Taking part is completely voluntary. You may close the page and stop at any time without any consequences.'
     ],
@@ -74,6 +74,8 @@ const S = {
 };
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// 12/23 老師討論後：操弄的句子在文字中用 [[ ]] 標出，畫面上顯示紅字粗體（六組都有，只是內容不同）
+const mkr = s => esc(s).replace(/\[\[/g, '<b class="mk">').replace(/\]\]/g, '</b>');
 const U = () => UI[S.lang || 'zh'];
 const tx = o => o[S.lang || 'zh'];
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -99,7 +101,10 @@ const LOCK_FROM = FLOW.indexOf('s1');                 // 這頁（含）之後�
 // 12/21 修改（芊渝決定）：所有題目頁回頭都可以修改；只有情境頁（s1～s3）回頭時只能看，不能重新操作
 // 受試者按「上一頁」的次數記在 back_clicks 欄，分析時可用來檢查
 const reviewing = () => S.step < (S.maxStep || 0) && S.step >= LOCK_FROM && FLOW[S.step][0] === 's';
-const backBtn = () => S.step >= FIRST_BACK ? `<button class="btn alt" id="bk">${esc(U().back)}</button>` : '';
+// 12/23 老師討論後：情境前（pre）、T0、T1、T2 四頁送出後鎖住，不能再回去修改，避免看到後面的情境後回頭改答案
+// 這四頁上方顯示提醒，按鈕改為「確認送出，下一頁」；上一頁如果會回到這四頁，就不顯示上一頁按鈕
+const LOCKED = ['pre', 't0', 't1', 't2'];
+const backBtn = () => S.step >= FIRST_BACK && !LOCKED.includes(FLOW[S.step - 1]) ? `<button class="btn alt" id="bk">${esc(U().back)}</button>` : '';
 // 12/20：題目一作答就移除紅框（原本要再按一次「下一頁」才會消失）
 document.addEventListener('input', e => { const q = e.target.closest && e.target.closest('.q'); if (q) q.classList.remove('err'); });
 const bindBack = () => { const b = $('bk'); if (b) b.onclick = back; };
@@ -180,9 +185,11 @@ function pageQuestions(pg, onDone) {
     S.ev.edit_items = [S.ev.edit_items, ...changed].filter(Boolean).join(' ');       // 被改的題目代碼
     changed.forEach(c => before[c] = S.a[c]);                                         // 避免同一次修改重複計算
   };
+  const locked = LOCKED.includes(pageName);   // 12/23：鎖住的頁面顯示提醒、按鈕改字
   app.innerHTML = `<div class="sv fade"><h1>${esc(tx(pg.title))}</h1>
+    ${locked ? `<div class="lockNote">${esc(U().lockNote)}</div>` : ''}
     ${pg.items.map(q => qHTML(q)).join('')}
-    <div class="nav"><span class="msg" id="msg"></span>${backBtn()}<button class="btn" id="nx">${esc(U().next)}</button></div></div>`;
+    <div class="nav"><span class="msg" id="msg"></span>${backBtn()}<button class="btn" id="nx">${esc(locked ? U().lockNext : U().next)}</button></div></div>`;
   bindSliders(); bindBack();
   document.querySelectorAll('.jump').forEach(b => b.onclick = () => {
     collect(pg.items);                                  // 先存下這頁已作答的部分
@@ -200,7 +207,14 @@ function pageQuestions(pg, onDone) {
       $('q_' + miss[0]).scrollIntoView({ behavior: 'smooth', block: 'center' });
       return;
     }
-    (onDone || next)();
+    if (!locked) return (onDone || next)();
+    // 12/23：鎖住的頁面送出前跳出確認框（頁面內的視窗，不用瀏覽器的 confirm）
+    const box = document.createElement('div'); box.className = 'cfm';
+    box.innerHTML = `<div class="cfmIn"><p>${esc(U().cfmText)}</p>
+      <div class="nav"><button class="btn alt" id="cfNo">${esc(U().cfmNo)}</button><button class="btn" id="cfYes">${esc(U().cfmYes)}</button></div></div>`;
+    document.body.appendChild(box);
+    box.querySelector('#cfNo').onclick = () => { S.ev.cfm_back = (S.ev.cfm_back || 0) + 1; box.remove(); };   // 記錄按「再檢查一下」的次數
+    box.querySelector('#cfYes').onclick = () => { box.remove(); (onDone || next)(); };
   });
 }
 
@@ -232,13 +246,13 @@ function reviewScene(id) {
     return;
   }
   let body = '';
-  if (id === 's1') body = `<p>${esc(L.story[S.hist]).replace(/\n/g, '<br><br>')}</p>`;
+  if (id === 's1') body = `<p>${mkr(L.story[S.hist]).replace(/\n/g, '<br><br>')}</p>`;
   if (id === 's2') body = `<p>${esc(L.ask)}</p><p>${esc(L.deliveredNote)}</p><p>${esc(L.report)}</p>`;
   if (id === 's3') {
     let msg = L.basic;
     if (S.rec === 'cash') msg += '\n\n' + L.cash;
     if (S.rec === 'fix') msg += '\n\n' + L.fix;
-    body = `<p style="white-space:pre-line">${esc(msg)}</p>${kv(L.exKV)}`
+    body = `<p style="white-space:pre-line">${mkr(msg)}</p>${kv(L.exKV)}`
       + (S.rec === 'cash' ? kv(L.refundKV) : '') + (S.rec === 'fix' ? kv(L.fixKV) + `<p class="note">${esc(L.fixNote)}</p>` : '');
   }
   app.innerHTML = `<div class="sv fade"><div class="hintbar">${esc(U().reviewNote)}</div><div class="card">${body}</div>
@@ -310,7 +324,7 @@ async function say(who, text, delay = 900) {
     if (g !== GEN) return new Promise(() => {}); // 已換頁就停止
     t.remove();
   }
-  const b = document.createElement('div'); b.className = 'b ' + who + ' fade'; b.textContent = text;
+  const b = document.createElement('div'); b.className = 'b ' + who + ' fade'; b.innerHTML = mkr(text);
   box.appendChild(b); box.scrollTop = box.scrollHeight;
   if (b.offsetHeight > box.clientHeight * 0.5) box.scrollTop = b.offsetTop - 70; // 長訊息從開頭顯示
 }
@@ -378,7 +392,7 @@ function scene1() {
       <td class="hide-m"><span class="tag ok">${esc(L.delivered)}</span></td></tr>`;
   }).join('');
   const c = L.cols;
-  $('page').innerHTML = `<div class="card fade"><div class="story">${esc(L.story[S.hist]).replace(/\n/g, '<br><br>')}</div>
+  $('page').innerHTML = `<div class="card fade"><div class="story">${mkr(L.story[S.hist]).replace(/\n/g, '<br><br>')}</div>
     <h2>${esc(L.ordersTitle)}</h2><p class="note">${esc(L.ordersNote)}</p>
     <div class="hintbar">${esc(L.clickHint)}</div>
     <div class="scroll" style="overflow-x:auto"><table><thead><tr><th>${c[0]}</th><th>${c[1]}</th><th class="hide-m">${c[2]}</th><th class="hide-m">${c[3]}</th><th>${c[4]}</th><th class="hide-m">${c[5]}</th></tr></thead><tbody>${rows}</tbody></table></div>

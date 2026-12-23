@@ -162,7 +162,11 @@ const PAGES = {
       // 失誤嚴重度：Hess et al. (2003, p. 143)，語意差異量表；SEV2 為反向題
       { code: 'SEV1', type: 'sd', group: { zh: '你覺得 Mia 這次買錯尺寸是什麼樣的問題？以下三組形容，請各選一個數字。', en: "How would you describe Mia's mistake? Please answer each of the three pairs below." }, zh: '輕微的問題 ↔ 嚴重的問題', en: 'Mild problem ↔ Severe problem', left: { zh: '輕微的問題', en: 'Mild problem' }, right: { zh: '嚴重的問題', en: 'Severe problem' } },
       { code: 'SEV2', type: 'sd', r: true, zh: '重大的問題 ↔ 小問題', en: 'Major problem ↔ Minor problem', left: { zh: '重大的問題', en: 'Major problem' }, right: { zh: '小問題', en: 'Minor problem' } },
-      { code: 'SEV3', type: 'sd', zh: '無關緊要的問題 ↔ 重要的問題', en: 'Insignificant problem ↔ Significant problem', left: { zh: '無關緊要的問題', en: 'Insignificant problem' }, right: { zh: '重要的問題', en: 'Significant problem' } }
+      { code: 'SEV3', type: 'sd', zh: '無關緊要的問題 ↔ 重要的問題', en: 'Insignificant problem ↔ Significant problem', left: { zh: '無關緊要的問題', en: 'Insignificant problem' }, right: { zh: '重要的問題', en: 'Significant problem' } },
+      // 12/23 老師討論後新增：過去網購遇到問題的經驗（只當參考／控制變數；問題類型參考 Holloway & Beatty, 2003 的線上零售失誤分類，頁碼待核對）
+      // 放在問卷最後，避免情境前提醒受試者「網購會出錯」
+      { code: 'PFAIL', type: 'choice', zh: '過去一年，你在網路購物時，遇過以下任何一種問題嗎？例如：商品寄錯（款式、尺寸或數量不對）、延遲或沒有送達、商品有瑕疵或和描述不符、付款或退換貨不順利。', en: 'In the past year, have you had any of the following problems when shopping online? For example: the wrong item was sent (wrong style, size or quantity), the order was late or never arrived, the item was defective or not as described, or payment, return or exchange did not go smoothly.',
+        opts: { zh: ['沒有', '1 次', '2～3 次', '4 次以上'], en: ['Never', 'Once', '2–3 times', '4 times or more'] } },
     ]
   },
 
