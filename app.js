@@ -103,6 +103,8 @@ const LOCK_FROM = FLOW.indexOf('s1');                 // 這頁（含）之後�
 const reviewing = () => S.step < (S.maxStep || 0) && S.step >= LOCK_FROM && FLOW[S.step][0] === 's';
 // 12/23 老師討論後：情境前（pre）、T0、T1、T2 四頁送出後鎖住，不能再回去修改，避免看到後面的情境後回頭改答案
 // 這四頁上方顯示提醒，按鈕改為「確認送出，下一頁」；上一頁如果會回到這四頁，就不顯示上一頁按鈕
+// 12/24：網站版本（每次改題目都要更新，並同步 index.html 的 ?v=）；1224d＝專家審查版
+const VERSION = '1224d';
 const LOCKED = ['pre', 't0', 't1', 't2'];
 const backBtn = () => S.step >= FIRST_BACK && !LOCKED.includes(FLOW[S.step - 1]) ? `<button class="btn alt" id="bk">${esc(U().back)}</button>` : '';
 // 12/20：題目一作答就移除紅框（原本要再按一次「下一頁」才會消失）
@@ -526,6 +528,7 @@ function payload(status) {
     device: /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? 'mobile' : 'desktop', width: window.innerWidth,
     start_local: `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`,
     duration_sec: Math.round((Date.now() - S.start) / 1000),
+    ver: VERSION,   // 12/24：記錄受試者填的是哪一版網站
     edit_pre: 0, edit_t0: 0, edit_t1: 0, edit_t2: 0, edit_t3: 0, edit_checks: 0, edit_items: '',   // 12/23：回頭修改紀錄
     ...S.a, ...S.ev, ...S.t
   };
