@@ -232,7 +232,7 @@ function reviewScene(id) {
     return;
   }
   let body = '';
-  if (id === 's1') body = `<p>${esc(L.story[S.hist])}</p>`;
+  if (id === 's1') body = `<p>${esc(L.story[S.hist]).replace(/\n/g, '<br><br>')}</p>`;
   if (id === 's2') body = `<p>${esc(L.ask)}</p><p>${esc(L.deliveredNote)}</p><p>${esc(L.report)}</p>`;
   if (id === 's3') {
     let msg = L.basic;
@@ -378,7 +378,7 @@ function scene1() {
       <td class="hide-m"><span class="tag ok">${esc(L.delivered)}</span></td></tr>`;
   }).join('');
   const c = L.cols;
-  $('page').innerHTML = `<div class="card fade"><div class="story">${esc(L.story[S.hist])}</div>
+  $('page').innerHTML = `<div class="card fade"><div class="story">${esc(L.story[S.hist]).replace(/\n/g, '<br><br>')}</div>
     <h2>${esc(L.ordersTitle)}</h2><p class="note">${esc(L.ordersNote)}</p>
     <div class="hintbar">${esc(L.clickHint)}</div>
     <div class="scroll" style="overflow-x:auto"><table><thead><tr><th>${c[0]}</th><th>${c[1]}</th><th class="hide-m">${c[2]}</th><th class="hide-m">${c[3]}</th><th>${c[4]}</th><th class="hide-m">${c[5]}</th></tr></thead><tbody>${rows}</tbody></table></div>
