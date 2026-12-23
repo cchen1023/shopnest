@@ -9,11 +9,12 @@ const STORY = {
     miaSub: 'ShopNest AI 購物助理', idle: '（目前沒有可以進行的操作）',
     end: '本段情境結束', endSub: '請回到問卷分頁，繼續作答。',
     // 第一段：平台介紹與互動歷史
-    p1brief: '<b>情境說明：</b>請想像你正在使用 ShopNest 這個購物平台。ShopNest 有一位 AI 購物助理 Mia，可以依照你的需求挑選商品，並直接幫你下單。請仔細閱讀下方內容。',
+    p1brief: '<b>情境 1／3｜情境說明：</b>請想像你正在使用 ShopNest 這個購物平台。ShopNest 有一位 AI 購物助理 Mia，可以依照你的需求挑選商品，並直接幫你下單。請仔細閱讀下方內容。',
     story: {
       reg: '過去六個月，你已經請 Mia 代購 12 次，包括衣服、日用品，以及兩雙 24.5 cm 的鞋。每一次 Mia 都買對了商品、尺寸和數量，也都準時送達。Mia 也很了解你的喜好，例如你喜歡簡單、好搭配的款式。',
       new: '過去六個月，你在這個平台自己下單 12 次，包括衣服、日用品，以及兩雙 24.5 cm 的鞋，每一次都順利收到正確的商品。你從來沒有用過 Mia，今天是你第一次使用 Mia，請它幫你代購。'
     },
+    who: { q: '確認一下：在這個情境中，過去六個月幫你下單的是誰？', opts: ['Mia 幫我代購', '我自己下單'], ok: '答對了，請繼續。', wrong: '不太對喔，請再看一次上面的訂單紀錄（下單方式那一欄）。' },
     clickHint: '這是你在 ShopNest 的購買紀錄。請點開兩雙鞋子的訂單，確認鞋子的尺寸，以及當時是誰下單的。', viewBtn: '查看明細 ›', tableNote: '兩雙鞋子的訂單都點開後，即可進入下一頁。', detailTitle: '訂單明細',
     detail: { reg: ['下單方式', '由 Mia 代購'], new: ['下單方式', '自行下單'] }, detailSize: ['尺寸', '24.5 cm（正確）'], detailShip: ['送達', '準時送達'],
     reportBtn: '回報問題：收到的尺寸不對', reported: '已送出回報，Mia 會盡快回覆你。',
@@ -25,7 +26,7 @@ const STORY = {
       new: '你好，我是 Mia，ShopNest 的 AI 購物助理。這是你第一次使用我，告訴我你想買什麼，我可以幫你挑選並直接下單。'
     },
     // 第二段：請 Mia 買鞋，收到錯誤尺寸
-    p2brief: '<b>你的任務：</b>這次你想買一雙白色球鞋，預算 2,000 元，你的鞋子尺寸是 24.5 cm。請在 Mia 的對話框中，請 Mia 幫你購買。',
+    p2brief: '<b>情境 2／3｜你的任務：</b>這次你想買一雙白色球鞋，預算 2,000 元，你的鞋子尺寸是 24.5 cm。請在 Mia 的對話框中，請 Mia 幫你購買。',
     ask: '幫我買一雙白色球鞋，預算 2,000 元',
     found: '好的！我幫你找到這雙，評價很好，價格也在預算內：',
     prodName: '經典白色休閒球鞋', prodSpec: ['品牌', 'ShopNest 嚴選', '顏色', '白色', '價格', 'NT$2,000', '運送', '3 天內送達'],
@@ -37,7 +38,7 @@ const STORY = {
     deliveredTitle: '包裹已送達', deliveredNote: '你打開包裹，發現鞋盒和鞋子上標示的尺寸都是 25.5 cm。',
     compare: ['你確認的尺寸', '24.5 cm', '收到的尺寸', '25.5 cm'], boxCap: ['你訂的尺寸：24.5 cm', '你收到的：25.5 cm'],
     // 第三段：補救
-    p3brief: '<b>情境說明：</b>你在 App 上回報收到的尺寸不對，Mia 傳來以下訊息。請仔細閱讀 Mia 的訊息與處理紀錄。',
+    p3brief: '<b>情境 3／3｜情境說明：</b>你在 App 上回報收到的尺寸不對，Mia 傳來以下訊息。請仔細閱讀 Mia 的訊息與處理紀錄。',
     report: '我收到的鞋子是 25.5 cm，但我要的是 24.5 cm。',
     basic: '很抱歉，這次我把你確認過的 24.5 cm 買成了 25.5 cm。我已經幫你安排免費換貨，退貨運費由平台負擔。物流人員會在兩天內到府收件，收到原商品後，新鞋會在一個工作天內寄出，寄出時我會通知你。',
     cash: '另外，為了補償這次造成的不便，我已經退回原價的 15%（300 元）到你的帳戶。',
@@ -59,11 +60,12 @@ const STORY = {
     cats: ['Women', 'Men', 'Shoes', 'Home', 'Beauty', 'Sports'],
     miaSub: 'ShopNest AI shopping assistant', idle: '(No action available right now)',
     end: 'This part of the scenario has ended', endSub: 'Please return to the survey tab and continue.',
-    p1brief: '<b>Scenario:</b> Imagine that you are using an online shopping platform called ShopNest. ShopNest has an AI shopping assistant, Mia, who can choose products for you and place orders on your behalf. Please read the information below carefully.',
+    p1brief: '<b>Scenario 1/3 | Scenario:</b> Imagine that you are using an online shopping platform called ShopNest. ShopNest has an AI shopping assistant, Mia, who can choose products for you and place orders on your behalf. Please read the information below carefully.',
     story: {
       reg: 'Over the past six months, you have asked Mia to buy things for you 12 times, including clothes, household items and two pairs of shoes in size 24.5 cm. Every time, Mia bought the right item, size and quantity, and it arrived on time. Mia also knows your preferences well; for example, you like simple styles that are easy to match.',
       new: 'Over the past six months, you have placed 12 orders on this platform yourself, including clothes, household items and two pairs of shoes in size 24.5 cm. Every time, you received the right item. You have never used Mia before. Today is your first time using Mia, and you are asking it to buy something for you.'
     },
+    who: { q: 'Quick check: in this scenario, who placed your orders over the past six months?', opts: ['Mia ordered for me', 'I ordered myself'], ok: 'Correct. Please continue.', wrong: 'Not quite. Please check the order history above again (the "Ordered by" column).' },
     clickHint: 'This is your purchase history on ShopNest. Please open both shoe orders and check the shoe size and who placed each order.', viewBtn: 'View details ›', tableNote: 'Open both shoe orders to continue to the next page.', detailTitle: 'Order details',
     detail: { reg: ['Ordered by', 'Mia'], new: ['Ordered by', 'You'] }, detailSize: ['Size', '24.5 cm (correct)'], detailShip: ['Delivery', 'Delivered on time'],
     reportBtn: 'Report a problem: wrong size received', reported: 'Your report has been sent. Mia will reply soon.',
@@ -74,7 +76,7 @@ const STORY = {
       reg: 'Welcome back! I\'m Mia. I\'ve shopped for you 12 times over the past six months, and I remember your size and preferences. Just let me know what you need.',
       new: 'Hi, I\'m Mia, ShopNest\'s AI shopping assistant. This is your first time using me. Tell me what you\'d like to buy, and I can choose it and place the order for you.'
     },
-    p2brief: '<b>Your task:</b> This time you want a pair of white sneakers with a budget of NT$2,000, and your shoe size is 24.5 cm. Please use the chat with Mia to ask it to buy them.',
+    p2brief: '<b>Scenario 2/3 | Your task:</b> This time you want a pair of white sneakers with a budget of NT$2,000, and your shoe size is 24.5 cm. Please use the chat with Mia to ask it to buy them.',
     ask: 'Please buy me a pair of white sneakers, budget NT$2,000',
     found: 'Sure! I found this pair. It\'s well reviewed and within your budget:',
     prodName: 'Classic white sneakers', prodSpec: ['Brand', 'ShopNest Select', 'Color', 'White', 'Price', 'NT$2,000', 'Delivery', 'Within 3 days'],
@@ -85,7 +87,7 @@ const STORY = {
     later: 'Three days later…', laterBtn: 'Continue',
     deliveredTitle: 'Your package has arrived', deliveredNote: 'You open the package and find that both the shoe box and the shoes say size 25.5 cm.',
     compare: ['Size you confirmed', '24.5 cm', 'Size you received', '25.5 cm'], boxCap: ['Size you ordered: 24.5 cm', 'What you received: 25.5 cm'],
-    p3brief: '<b>Scenario:</b> You reported in the app that you received the wrong size. Mia sent you the message below. Please read Mia\'s message and the records carefully.',
+    p3brief: '<b>Scenario 3/3 | Scenario:</b> You reported in the app that you received the wrong size. Mia sent you the message below. Please read Mia\'s message and the records carefully.',
     report: 'The shoes I received are 25.5 cm, but I wanted 24.5 cm.',
     basic: 'I\'m sorry. This time I bought size 25.5 cm instead of the 24.5 cm you confirmed. I have arranged a free exchange, and the platform will cover the return shipping. A courier will pick up the shoes from your home within two days. Once we receive them, the new pair will ship within one business day, and I\'ll let you know when it does.',
     cash: 'In addition, to make up for the inconvenience, I have refunded 15% of the price (NT$300) to your account.',

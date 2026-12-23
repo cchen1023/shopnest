@@ -34,11 +34,11 @@ const UI = {
     team: ['研究者：國立中央大學 IMBA 碩士生 王芊渝', '指導教授：許文錦 教授'],
     contact: '研究者聯絡信箱：',
     screenTitle: '開始之前',
-    screenedTitle: '謝謝你的參與', screened: '本研究需要年滿 18 歲、且過去 6 個月內曾在網路上購買衣服或鞋子的受試者。你不符合條件，問卷到此結束，謝謝！',
+    screenedTitle: '謝謝你的參與', screened: '本研究需要年滿 18 歲、且有網路購物經驗的受試者。你不符合條件，問卷到此結束，謝謝！',
     declined: '你選擇不參加本研究，問卷到此結束，謝謝！',
     nextPage: '下一頁', sending: '資料儲存中，請稍候……',
     endTitle: '問卷完成，謝謝你的參與！', endText: '你的回答已經儲存。剛才的購物情境是為研究設計的虛構情境，ShopNest 與 Mia 並不存在。',
-    lottery: '如果想參加抽獎，請留下電子郵件（非必填）。信箱會和作答資料分開儲存，無法對應到你的答案。', lotterySend: '登記抽獎', lotteryOk: '已登記，謝謝！',
+    lottery: '如果想參加抽獎，請留下電子郵件（非必填）。信箱會和作答資料分開儲存，無法對應到你的答案。', lotterySend: '登記抽獎', lotteryOk: '已登記，謝謝！', lotteryBad: '請輸入正確的電子郵件格式，例如 name@gmail.com。',
     saveFail: '資料傳送可能沒有成功。請不要關閉網頁，按下方按鈕再試一次。', retry: '再試一次'
   },
   en: {
@@ -54,11 +54,11 @@ const UI = {
     team: ['Researcher: Chien-Yu Wang, IMBA master’s student, National Central University', 'Advisor: Prof. Allen Hsu'],
     contact: 'Researcher’s email: ',
     screenTitle: 'Before we start',
-    screenedTitle: 'Thank you', screened: 'This study requires participants who are 18 or older and have bought clothes or shoes online in the past 6 months. You do not meet the criteria, so the survey ends here. Thank you!',
+    screenedTitle: 'Thank you', screened: 'This study requires participants who are 18 or older and have online shopping experience. You do not meet the criteria, so the survey ends here. Thank you!',
     declined: 'You chose not to take part in this study. The survey ends here. Thank you!',
     nextPage: 'Next', sending: 'Saving your answers…',
     endTitle: 'All done. Thank you for taking part!', endText: 'Your answers have been saved. The shopping scenario was designed for this study; ShopNest and Mia do not exist.',
-    lottery: 'If you would like to enter the prize draw, leave your email (optional). It is stored separately from your answers and cannot be linked to them.', lotterySend: 'Enter the draw', lotteryOk: 'Entered. Thank you!',
+    lottery: 'If you would like to enter the prize draw, leave your email (optional). It is stored separately from your answers and cannot be linked to them.', lotterySend: 'Enter the draw', lotteryOk: 'Entered. Thank you!', lotteryBad: 'Please enter a valid email address, e.g., name@gmail.com.',
     saveFail: 'Your answers may not have been sent. Please keep this page open and try again.', retry: 'Try again'
   }
 };
@@ -162,7 +162,10 @@ function bindSliders() {
   }));
 }
 // 一般問卷頁
+// previewOnly：只在預覽模式出現的新題目；liveOnly：預覽模式先隱藏的舊題目（12/23 新增）
+const vis = items => items.filter(q => !q.hidden && (PREVIEW ? !q.liveOnly : !q.previewOnly));   // hidden：停用的舊題目
 function pageQuestions(pg, onDone) {
+  pg = { ...pg, items: vis(pg.items) };
   app.innerHTML = `<div class="sv fade"><h1>${esc(tx(pg.title))}</h1>
     ${pg.items.map(q => qHTML(q)).join('')}
     <div class="nav"><span class="msg" id="msg"></span>${backBtn()}<button class="btn" id="nx">${esc(U().next)}</button></div></div>`;
@@ -182,6 +185,7 @@ function pageQuestions(pg, onDone) {
 
 // 唯讀回顧：題目顯示當時的答案，不能改
 function reviewQuestions(pg) {
+  pg = { ...pg, items: vis(pg.items) };
   app.innerHTML = `<div class="sv fade"><div class="hintbar">${esc(U().reviewNote)}</div><h1>${esc(tx(pg.title))}</h1>
     ${pg.items.map(q => qHTML(q, true)).join('')}
     <div class="nav">${backBtn()}<button class="btn" id="nx">${esc(U().next)}</button></div></div>`;
@@ -283,6 +287,28 @@ function actions(list) {
 }
 const kv = a => '<dl class="kv">' + a.map((x, i) => i % 2 ? '' : `<dt>${esc(x)}</dt><dd>${esc(a[i + 1])}</dd>`).join('') + '</dl>';
 // 情境結束卡：按「下一頁」回到問卷題目
+// ===== 12/23 新增：情境一的理解確認（答錯會提示重看訂單，答對才出現下一頁）=====
+// 12/23 起對所有受試者開啟
+const CHECK_S1 = true;
+function whoCheck() {
+  const L = STORY[S.lang].who;
+  const right = S.hist === 'reg' ? 0 : 1;          // 熟客：Mia；初客：我自己
+  const d = document.createElement('div'); d.className = 'box fade'; d.id = 'who';
+  d.innerHTML = `<p><b>${esc(L.q)}</b></p><div class="sl" style="grid-template-columns:1fr 1fr">
+    ${L.opts.map((o, i) => `<button class="btn alt" data-i="${i}">${esc(o)}</button>`).join('')}</div><p class="okc" id="whomsg"></p>`;
+  d.querySelectorAll('button').forEach(b => b.onclick = () => {
+    S.ev.who_tries = (S.ev.who_tries || 0) + 1;        // 記錄答了幾次才答對
+    if (Number(b.dataset.i) === right) {
+      d.querySelectorAll('button').forEach(x => x.disabled = true);
+      $('whomsg').style.color = ''; $('whomsg').textContent = L.ok;
+      doneCard();
+    } else {
+      $('whomsg').style.color = 'var(--bad, #c0392b)'; $('whomsg').textContent = L.wrong;
+    }
+  });
+  $('page').appendChild(d);
+  d.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
 function doneCard() {
   const d = document.createElement('div'); d.className = 'done fade';
   // 12/16 修改：情境結束卡也加上「上一頁」（情境看完才出現，避免情境進行到一半離開）
@@ -329,7 +355,7 @@ function scene1() {
       ${kv([L.cols[0], r[0], ...L.detail[S.hist], ...L.detailSize, ...L.detailShip])}</div></td></tr>`);
     const first = opened.size < shoeCount;
     opened.add(tr.dataset.i);
-    if (first && opened.size === shoeCount) doneCard();
+    if (first && opened.size === shoeCount) (CHECK_S1 ? whoCheck() : doneCard());
   }));
   say('m', L.greet[S.hist], 600).then(() => actions([]));
 }
@@ -474,8 +500,11 @@ async function pageEnd(status) {
       <button class="btn" id="lt">${esc(u.lotterySend)}</button></div><p class="okc" id="ltok"></p></div>
     ${PREVIEW ? `<details class="box"><summary>預覽：這一筆會存成的資料</summary><pre style="white-space:pre-wrap;font-size:13px">${esc(JSON.stringify(data, null, 1))}</pre></details>` : ''}</div>`;
   $('lt').onclick = async () => {
-    const v = $('em').value.trim();
-    if (!/^\S+@\S+\.\S+$/.test(v)) { $('em').focus(); return; }
+    // 全形英數與符號轉半形、去掉空白（中文輸入法常打出 ＠ 或 ．）
+    const v = $('em').value.replace(/[\uFF01-\uFF5E]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/[\s\u3000]/g, '');
+    $('em').value = v;
+    if (!/^\S+@\S+\.\S+$/.test(v)) { $('ltok').textContent = u.lotteryBad; $('ltok').style.color = 'var(--bad, #c0392b)'; $('em').focus(); return; }
+    $('ltok').style.color = '';
     $('lt').disabled = true;
     if (!PREVIEW) await fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'lottery', email: v }) }).catch(() => {});
     $('ltok').textContent = u.lotteryOk;

@@ -143,8 +143,12 @@ const PAGES = {
   checks: {
     title: { zh: '最後幾個關於情境的問題', en: 'A few last questions about the scenario' },
     items: [
-      { code: 'RC1', type: 'yesno', zh: '除了免費換鞋（含免運費），Mia 還有退給你部分鞋款金額嗎？', en: 'Apart from the free exchange of the shoes (including free shipping), did Mia also refund part of the price of the shoes to you?' },
-      { code: 'RC2', type: 'yesno', zh: 'Mia 有告訴你它已經新增下單前的尺寸核對嗎？', en: 'Did Mia tell you that it has added a size check before placing orders?' },
+      // 12/23 新增：補救辨識改為單選題，取代 RC1、RC2（1 = 基本、2 = 現金、3 = 具體修正）
+      { code: 'RCM', type: 'choice', zh: 'Mia 這次是怎麼處理尺寸錯誤的？（忘記的話，可以按「上一頁」回到「情境 3／3」再看一次）', en: 'How did Mia handle the wrong size this time? (If you do not remember, click "Back" to see "Scenario 3/3" again.)',
+        opts: { zh: ['道歉，並免費換貨', '道歉，免費換貨，並退還 15% 的鞋款（NT$300）', '道歉，免費換貨，並新增下單前的尺寸核對'],
+                en: ['Apologized and gave a free exchange', 'Apologized, gave a free exchange, and refunded 15% of the price (NT$300)', 'Apologized, gave a free exchange, and added a size check before placing orders'] } },
+      { code: 'RC1', type: 'yesno', hidden: true, zh: '除了免費換鞋（含免運費），Mia 還有退給你部分鞋款金額嗎？', en: 'Apart from the free exchange of the shoes (including free shipping), did Mia also refund part of the price of the shoes to you?' },
+      { code: 'RC2', type: 'yesno', hidden: true, zh: 'Mia 有告訴你它已經新增下單前的尺寸核對嗎？', en: 'Did Mia tell you that it has added a size check before placing orders?' },
       { code: 'MC1', type: 'choice', zh: '在這次之前，你大約請 Mia 代購過幾次？', en: 'Before this purchase, about how many times had you asked Mia to buy something for you?',
         opts: { zh: ['0 次（這次是第一次）', '1～5 次', '6～11 次', '12 次以上'], en: ['0 (this was the first time)', '1–5 times', '6–11 times', '12 or more times'] } },
       { code: 'PF1', type: 'likert', zh: '在情境中，我很熟悉 ShopNest 這個平台的購物流程。', en: 'In the scenario, I was familiar with the shopping process on ShopNest.' },
@@ -175,5 +179,5 @@ const PAGES = {
 // 篩選題：任何一題不符合就結束作答
 const SCREEN = [
   { code: 'SCR_AGE', type: 'yesno', zh: '你已年滿 18 歲嗎？', en: 'Are you 18 years of age or older?' },
-  { code: 'SCR_SHOP', type: 'yesno', zh: '過去 6 個月內，你曾經在網路上購買衣服或鞋子嗎？', en: 'In the past 6 months, have you bought clothes or shoes online?' }
+  { code: 'SCR_SHOP', type: 'yesno', zh: '你曾經在網路上購物嗎？', en: 'Have you ever shopped online?' }
 ];
