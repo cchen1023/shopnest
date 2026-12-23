@@ -111,7 +111,7 @@ const PAGES = {
       { code: 'ST3', type: 'likert', zh: '買錯尺寸這個問題的原因很可能只是暫時解決（之後還會再發生）。', en: 'It is very likely that the cause of the wrong-size problem has only been solved temporarily (it will happen again).' },
       { code: 'ST4', type: 'likert', zh: '買錯尺寸這個問題很可能持續發生。', en: 'It is very likely that the wrong-size problem will keep happening.' },
       { code: 'ST5', type: 'likert', zh: '類似買錯尺寸的情況，以後很可能會再發生在 Mia 身上。', en: 'It is likely that a situation like buying the wrong size could occur again with Mia.' },
-      { code: 'ST6', type: 'likert', zh: '以後用 Mia 代購，很可能還會遇到買錯尺寸這種表現。', en: 'I am likely to experience this kind of performance (buying the wrong size) from Mia again in the future.' },
+      { code: 'ST6', type: 'likert', zh: '以後用 Mia 代購，很可能還會遇到買錯尺寸這種錯誤。', en: 'In the future, I am likely to experience this kind of mistake (buying the wrong size) from Mia again.' },
       ...et('T1')
     ]
   },
@@ -128,8 +128,8 @@ const PAGES = {
       // 12/23 新增：補救後再測穩定性歸因（同 T1 的 ST4～ST6），檢驗具體修正是否讓人覺得不會再錯
       { code: 'ST4_T2', type: 'likert', group: { zh: '看完 Mia 的處理後，再想一想以後的情況，你同不同意以下說法？', en: "After reading Mia's response, think again about what may happen in the future. How much do you agree with the following statements?" }, zh: '買錯尺寸這個問題很可能持續發生。', en: 'It is very likely that the wrong-size problem will keep happening.' },
       { code: 'ST5_T2', type: 'likert', zh: '類似買錯尺寸的情況，以後很可能會再發生在 Mia 身上。', en: 'It is likely that a situation like buying the wrong size could occur again with Mia.' },
-      { code: 'ST6_T2', type: 'likert', zh: '以後用 Mia 代購，很可能還會遇到買錯尺寸這種表現。', en: 'I am likely to experience this kind of performance (buying the wrong size) from Mia again in the future.' },
-      { code: 'RC3', type: 'likert', zh: '這次除了換貨，Mia 還退給我現金。', en: 'Besides the exchange, Mia also gave me money back this time.' }
+      { code: 'ST6_T2', type: 'likert', zh: '以後用 Mia 代購，很可能還會遇到買錯尺寸這種錯誤。', en: 'In the future, I am likely to experience this kind of mistake (buying the wrong size) from Mia again.' },
+      { code: 'RC3', type: 'likert', zh: '這次除了免費換貨，Mia 還退還了鞋款價格的 15%（NT$300）給我。', en: 'Besides the free exchange, Mia also refunded 15% of the shoe price (NT$300) to me this time.' }   // 12/24：寫明金額，避免沒拿到錢的人誤會
     ]
   },
 
@@ -163,8 +163,10 @@ const PAGES = {
                 en: ['Apologized and gave a free exchange', 'Apologized, gave a free exchange, and refunded 15% of the price (NT$300)', 'Apologized, gave a free exchange, and added a size check before placing orders'] } },
       { code: 'RC1', type: 'yesno', hidden: true, zh: '除了免費換鞋（含免運費），Mia 還有退給你部分鞋款金額嗎？', en: 'Apart from the free exchange of the shoes (including free shipping), did Mia also refund part of the price of the shoes to you?' },
       { code: 'RC2', type: 'yesno', hidden: true, zh: 'Mia 有告訴你它已經新增下單前的尺寸核對嗎？', en: 'Did Mia tell you that it has added a size check before placing orders?' },
-      { code: 'MC1', type: 'choice', zh: '在這次之前，你大約請 Mia 代購過幾次？（忘記的話，可以點下方按鈕回去看）', en: 'Before this purchase, about how many times had you asked Mia to buy something for you? (If you do not remember, click the button below to look again.)', jump: 's1',
-        opts: { zh: ['0 次（這次是第一次）', '1～5 次', '6～11 次', '12 次以上'], en: ['0 (this was the first time)', '1–5 times', '6–11 times', '12 or more times'] } },
+      // 12/24：改成填數字（熟客填 10 以上、初客填 0 算答對）；選項版的「1～5 次」容易讓人只數兩雙鞋
+      { code: 'MC1', type: 'number', min: 0, max: 99, unit: { zh: '次', en: 'times' },
+        zh: '在情境中，過去六個月你請 Mia 代購過幾次？（衣服、日用品、鞋子都算；沒有的話請填 0。忘記的話，可以點下方按鈕回去看）',
+        en: 'In the scenario, how many times did you ask Mia to buy something for you over the past six months? (Count clothes, household items and shoes; enter 0 if none. If you do not remember, click the button below to look again.)', jump: 's1' },
       { code: 'PF1', type: 'likert', zh: '在情境中，我很熟悉在 ShopNest 上挑選商品和下單的流程。', en: 'In the scenario, I was familiar with choosing products and placing orders on ShopNest.' },
       { code: 'RESP1', type: 'likert', zh: '這次買錯尺寸，主要是 Mia 的責任。', en: "Buying the wrong size this time was mainly Mia's responsibility." },
       { code: 'RE1', type: 'likert', zh: '我能想像自己身處這個情境。', en: 'I could imagine myself in this scenario.' },

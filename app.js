@@ -135,6 +135,9 @@ function qHTML(q, ro) {
     body = `<div class="scale">${[1, 2, 3, 4, 5, 6, 7].map(v =>
       `<label><input type="radio" name="${name}" value="${v}"${ck(v)}><span>${v}</span></label>`).join('')}</div>
       <div class="ends"><span>1 = ${esc(ends[0])}</span><span>7 = ${esc(ends[1])}</span></div>`;
+  } else if (q.type === 'number') {
+    // 12/24：填數字題（MC1），手機會跳出數字鍵盤
+    body = `<div class="num"><input type="number" inputmode="numeric" min="${q.min}" max="${q.max}" step="1" name="${name}"${v0 !== undefined ? ` value="${v0}"` : ''}${ro ? ' disabled' : ''}> <span>${esc(q.unit[L])}</span></div>`;
   } else if (q.type === 'slider') {
     body = `<div class="sl"><input type="range" min="0" max="100" step="1" value="50" name="${name}" aria-label="${esc(q[L])}">
       <output id="o_${name}">—</output></div><div class="ends"><span>0%</span><span>${esc(U().slide)}</span><span>100%</span></div>`;
@@ -157,6 +160,10 @@ function collect(items) {
     if (q.type === 'slider') {
       const el = document.querySelector(`input[name="${q.code}"]`);
       if (el.dataset.touched) S.a[q.code] = Number(el.value); else miss.push(q.code);
+    } else if (q.type === 'number') {
+      // 只收 min～max 的整數，其他（空白、小數、超出範圍）視為未作答
+      const el = document.querySelector(`input[name="${q.code}"]`), v = el.value.trim();
+      if (/^\d+$/.test(v) && +v >= q.min && +v <= q.max) S.a[q.code] = Number(v); else miss.push(q.code);
     } else {
       const el = document.querySelector(`input[name="${q.code}"]:checked`);
       if (el) S.a[q.code] = Number(el.value); else miss.push(q.code);
