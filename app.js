@@ -368,7 +368,7 @@ function scene2() {
   say('m', L.greet[h], 500).then(() => actions([[L.ask, step1, 'main']]));
   async function step1() {
     actions([]); await say('u', L.ask, 0);
-    await say('m', L.found);
+    await say('m', L.found[S.hist]);   // 12/23：熟客、初客的推薦說法不同
     $('page').innerHTML = `<div class="card fade"><div class="prod"><div>${shoe('', '')}</div>
       <div><h2>${esc(L.prodName)}</h2><div class="price">NT$2,000</div>${kv(L.prodSpec)}</div></div></div>`;
     await say('m', L.askSize[h], 700);

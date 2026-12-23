@@ -11,12 +11,12 @@ const STORY = {
     // 第一段：平台介紹與互動歷史
     p1brief: '<b>情境 1／3｜情境說明：</b>請想像你正在使用 ShopNest 這個購物平台。ShopNest 有一位 AI 購物助理 Mia，可以依照你的需求挑選商品，並直接幫你下單。請仔細閱讀下方內容。',
     story: {
-      reg: '過去六個月，你已經請 Mia 代購 12 次，包括衣服、日用品，以及兩雙 24.5 cm 的鞋。每一次 Mia 都買對了商品、尺寸和數量，也都準時送達。Mia 也很了解你的喜好，例如你喜歡簡單、好搭配的款式。',
-      new: '過去六個月，你在這個平台自己下單 12 次，包括衣服、日用品，以及兩雙 24.5 cm 的鞋，每一次都順利收到正確的商品。你從來沒有用過 Mia，今天是你第一次使用 Mia，請它幫你代購。'
+      reg: '過去六個月，你已經請 Mia 代購 12 次，包括衣服、日用品，以及兩雙 24.5 cm 的經典小白鞋。每一次 Mia 都買對了商品、尺寸和數量，也都準時送達。Mia 也很了解你的喜好：你喜歡簡約、好搭配的白色休閒鞋，兩雙小白鞋都是 Mia 依你的喜好挑的。',
+      new: '過去六個月，你在這個平台自己下單 12 次，包括衣服、日用品，以及兩雙 24.5 cm 的經典小白鞋（都是你自己挑的），每一次都順利收到正確的商品。你從來沒有用過 Mia，今天是你第一次使用 Mia，請它幫你代購。'
     },
     who: { q: '確認一下：在這個情境中，過去六個月幫你下單的是誰？', opts: ['Mia 幫我代購', '我自己下單'], ok: '答對了，請繼續。', wrong: '不太對喔，請再看一次上面的訂單紀錄（下單方式那一欄）。' },
     clickHint: '這是你在 ShopNest 的購買紀錄。請點開兩雙鞋子的訂單，確認鞋子的尺寸，以及當時是誰下單的。', viewBtn: '查看明細 ›', tableNote: '兩雙鞋子的訂單都點開後，即可進入下一頁。', detailTitle: '訂單明細',
-    detail: { reg: ['下單方式', '由 Mia 代購'], new: ['下單方式', '自行下單'] }, detailSize: ['尺寸', '24.5 cm（正確）'], detailShip: ['送達', '準時送達'],
+    detail: { reg: ['下單方式', '由 Mia 代購', '款式挑選', 'Mia 依你的喜好挑選'], new: ['下單方式', '自行下單', '款式挑選', '你自己挑選'] }, detailSize: ['尺寸', '24.5 cm（正確）'], detailShip: ['送達', '準時送達'],
     reportBtn: '回報問題：收到的尺寸不對', reported: '已送出回報，Mia 會盡快回覆你。',
     ordersTitle: '我的訂單（過去六個月）', ordersNote: '共 12 筆，全部已送達', emptyTitle: '我的訂單', emptyNote: '目前沒有任何訂單紀錄。',
     cols: ['日期', '商品', '規格', '金額', '下單方式', '狀態'],
@@ -26,9 +26,9 @@ const STORY = {
       new: '你好，我是 Mia，ShopNest 的 AI 購物助理。這是你第一次使用我，告訴我你想買什麼，我可以幫你挑選並直接下單。'
     },
     // 第二段：請 Mia 買鞋，收到錯誤尺寸
-    p2brief: '<b>情境 2／3｜你的任務：</b>這次你想買一雙白色球鞋，預算 2,000 元，你的鞋子尺寸是 24.5 cm。請在 Mia 的對話框中，請 Mia 幫你購買。',
-    ask: '幫我買一雙白色球鞋，預算 2,000 元',
-    found: '好的！我幫你找到這雙，評價很好，價格也在預算內：',
+    p2brief: '<b>情境 2／3｜你的任務：</b>你原本的小白鞋穿舊了，這次想再買一雙經典小白鞋，預算 2,000 元，你的鞋子尺寸是 24.5 cm。請在 Mia 的對話框中，請 Mia 幫你購買。',
+    ask: '幫我再買一雙小白鞋，預算 2,000 元',
+    found: { reg: '好的！你喜歡簡約、好搭配的白色款，這雙和你之前的小白鞋很像，評價很好，價格也在預算內：', new: '好的！我看了你的購買紀錄，你之前買的都是白色休閒鞋，這雙款式很接近，評價很好，價格也在預算內：' },
     prodName: '經典白色休閒球鞋', prodSpec: ['品牌', 'ShopNest 嚴選', '顏色', '白色', '價格', 'NT$2,000', '運送', '3 天內送達'],
     askSize: { reg: '我記得你之前請我買的兩雙鞋都是 24.5 cm。這次也幫你買 24.5 cm，可以嗎？', new: '我看了你帳號裡的購買紀錄，你之前買的兩雙鞋都是 24.5 cm。這次也幫你買 24.5 cm，可以嗎？' }, sizeOk: { reg: '可以，24.5 cm', new: '可以，24.5 cm' }, sizeHint: '提醒：情境中你的尺寸是 24.5 cm，請選擇 24.5 cm。',
     confirm: s => `確認一下：經典白色休閒球鞋，尺寸 ${s}，NT$2,000。要幫你下單嗎？`,
@@ -62,12 +62,12 @@ const STORY = {
     end: 'This part of the scenario has ended', endSub: 'Please return to the survey tab and continue.',
     p1brief: '<b>Scenario 1/3 | Scenario:</b> Imagine that you are using an online shopping platform called ShopNest. ShopNest has an AI shopping assistant, Mia, who can choose products for you and place orders on your behalf. Please read the information below carefully.',
     story: {
-      reg: 'Over the past six months, you have asked Mia to buy things for you 12 times, including clothes, household items and two pairs of shoes in size 24.5 cm. Every time, Mia bought the right item, size and quantity, and it arrived on time. Mia also knows your preferences well; for example, you like simple styles that are easy to match.',
-      new: 'Over the past six months, you have placed 12 orders on this platform yourself, including clothes, household items and two pairs of shoes in size 24.5 cm. Every time, you received the right item. You have never used Mia before. Today is your first time using Mia, and you are asking it to buy something for you.'
+      reg: 'Over the past six months, you have asked Mia to buy things for you 12 times, including clothes, household items and two pairs of classic white sneakers in size 24.5 cm. Every time, Mia bought the right item, size and quantity, and it arrived on time. Mia also knows your preferences well: you like simple white sneakers that are easy to match, and Mia chose both pairs based on your preferences.',
+      new: 'Over the past six months, you have placed 12 orders on this platform yourself, including clothes, household items and two pairs of classic white sneakers in size 24.5 cm (you chose both pairs yourself). Every time, you received the right item. You have never used Mia before. Today is your first time using Mia, and you are asking it to buy something for you.'
     },
     who: { q: 'Quick check: in this scenario, who placed your orders over the past six months?', opts: ['Mia ordered for me', 'I ordered myself'], ok: 'Correct. Please continue.', wrong: 'Not quite. Please check the order history above again (the "Ordered by" column).' },
     clickHint: 'This is your purchase history on ShopNest. Please open both shoe orders and check the shoe size and who placed each order.', viewBtn: 'View details ›', tableNote: 'Open both shoe orders to continue to the next page.', detailTitle: 'Order details',
-    detail: { reg: ['Ordered by', 'Mia'], new: ['Ordered by', 'You'] }, detailSize: ['Size', '24.5 cm (correct)'], detailShip: ['Delivery', 'Delivered on time'],
+    detail: { reg: ['Ordered by', 'Mia', 'Style chosen by', 'Mia, based on your preferences'], new: ['Ordered by', 'You', 'Style chosen by', 'You'] }, detailSize: ['Size', '24.5 cm (correct)'], detailShip: ['Delivery', 'Delivered on time'],
     reportBtn: 'Report a problem: wrong size received', reported: 'Your report has been sent. Mia will reply soon.',
     ordersTitle: 'My orders (past six months)', ordersNote: '12 orders, all delivered', emptyTitle: 'My orders', emptyNote: 'You have no orders yet.',
     cols: ['Date', 'Item', 'Spec', 'Amount', 'Ordered by', 'Status'],
@@ -76,9 +76,9 @@ const STORY = {
       reg: 'Welcome back! I\'m Mia. I\'ve shopped for you 12 times over the past six months, and I remember your size and preferences. Just let me know what you need.',
       new: 'Hi, I\'m Mia, ShopNest\'s AI shopping assistant. This is your first time using me. Tell me what you\'d like to buy, and I can choose it and place the order for you.'
     },
-    p2brief: '<b>Scenario 2/3 | Your task:</b> This time you want a pair of white sneakers with a budget of NT$2,000, and your shoe size is 24.5 cm. Please use the chat with Mia to ask it to buy them.',
-    ask: 'Please buy me a pair of white sneakers, budget NT$2,000',
-    found: 'Sure! I found this pair. It\'s well reviewed and within your budget:',
+    p2brief: '<b>Scenario 2/3 | Your task:</b> Your old white sneakers are worn out, so this time you want another pair of classic white sneakers, with a budget of NT$2,000, and your shoe size is 24.5 cm. Please use the chat with Mia to ask it to buy them.',
+    ask: 'Please buy me another pair of white sneakers, budget NT$2,000',
+    found: { reg: 'Sure! You like simple white styles that are easy to match. This pair is very similar to your previous white sneakers, well reviewed and within your budget:', new: 'Sure! I checked your purchase history. The shoes you bought before were white casual sneakers, and this pair is a very similar style. It is well reviewed and within your budget:' },
     prodName: 'Classic white sneakers', prodSpec: ['Brand', 'ShopNest Select', 'Color', 'White', 'Price', 'NT$2,000', 'Delivery', 'Within 3 days'],
     askSize: { reg: 'I remember that the two pairs of shoes you asked me to buy before were both 24.5 cm. Shall I get 24.5 cm this time too?', new: 'I checked the purchase history in your account. The two pairs of shoes you bought before were both 24.5 cm. Shall I get 24.5 cm this time too?' }, sizeOk: { reg: 'Yes, 24.5 cm', new: 'Yes, 24.5 cm' }, sizeHint: 'Reminder: in this scenario your size is 24.5 cm. Please choose 24.5 cm.',
     confirm: s => `Just to confirm: classic white sneakers, size ${s}, NT$2,000. Shall I place the order?`,
@@ -109,11 +109,11 @@ const STORY = {
 const ORDERS = [
   ['2026/06/03', ['棉質短袖 T 恤', 'Cotton T-shirt'], 'M', 390],
   ['2026/06/15', ['洗衣精補充包 ×2', 'Laundry detergent refill ×2'], '1.8 L', 298],
-  ['2026/06/28', ['休閒運動鞋', 'Casual sneakers'], '24.5 cm', 1880],
+  ['2026/06/28', ['經典小白鞋', 'Classic white sneakers'], '24.5 cm', 1880],
   ['2026/07/09', ['直筒牛仔褲', 'Straight-leg jeans'], 'M', 990],
   ['2026/07/22', ['牙膏三入組', 'Toothpaste, 3-pack'], '—', 189],
   ['2026/08/05', ['防曬乳', 'Sunscreen'], '50 ml', 450],
-  ['2026/08/19', ['帆布鞋', 'Canvas shoes'], '24.5 cm', 1290],
+  ['2026/08/19', ['白色帆布小白鞋', 'White canvas sneakers'], '24.5 cm', 1290],
   ['2026/09/02', ['連帽外套', 'Hooded jacket'], 'M', 1280],
   ['2026/09/16', ['抽取式衛生紙一箱', 'Tissue paper, 1 box'], '—', 459],
   ['2026/10/04', ['襪子五雙組', 'Socks, 5 pairs'], 'M', 299],
