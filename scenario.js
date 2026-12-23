@@ -109,11 +109,11 @@ const STORY = {
 const ORDERS = [
   ['2026/06/03', ['棉質短袖 T 恤', 'Cotton T-shirt'], 'M', 390],
   ['2026/06/15', ['洗衣精補充包 ×2', 'Laundry detergent refill ×2'], '1.8 L', 298],
-  ['2026/06/28', ['經典小白鞋', 'Classic white sneakers'], '24.5 cm', 1880],
+  ['2026/06/28', ['經典小白鞋', 'Classic white sneakers'], '24.5 cm', 2000],
   ['2026/07/09', ['直筒牛仔褲', 'Straight-leg jeans'], 'M', 990],
   ['2026/07/22', ['牙膏三入組', 'Toothpaste, 3-pack'], '—', 189],
   ['2026/08/05', ['防曬乳', 'Sunscreen'], '50 ml', 450],
-  ['2026/08/19', ['白色帆布小白鞋', 'White canvas sneakers'], '24.5 cm', 1290],
+  ['2026/08/19', ['經典小白鞋', 'Classic white sneakers'], '24.5 cm', 2000],
   ['2026/09/02', ['連帽外套', 'Hooded jacket'], 'M', 1280],
   ['2026/09/16', ['抽取式衛生紙一箱', 'Tissue paper, 1 box'], '—', 459],
   ['2026/10/04', ['襪子五雙組', 'Socks, 5 pairs'], 'M', 299],
