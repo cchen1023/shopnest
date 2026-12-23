@@ -21,7 +21,7 @@ const PREVIEW = !SCRIPT_URL || location.hash.startsWith('#preview');
 /* ========== 1. 介面文字 ========== */
 const UI = {
   zh: {
-    next: '下一頁', back: '上一頁', reviewNote: '此頁答案已送出，僅供查看，無法修改。', yes: '是', no: '否', agree: '同意並開始', decline: '不同意',
+    next: '下一頁', back: '上一頁', reviewNote: '此頁答案已送出，僅供查看，無法修改。', reviewScene: '這是剛才的情境，可以再看一次，但不能重新操作。', jumpTo: { s1: '查看情境 1／3 ›', s3: '查看情境 3／3 ›' }, returnQ: '‹ 回到剛才的題目', yes: '是', no: '否', agree: '同意並開始', decline: '不同意',
     required: '還有題目沒有回答，已用紅框標示。', slide: '請拖曳滑桿作答',
     consentTitle: '研究說明',
     consent: [
@@ -42,7 +42,7 @@ const UI = {
     saveFail: '資料傳送可能沒有成功。請不要關閉網頁，按下方按鈕再試一次。', retry: '再試一次'
   },
   en: {
-    next: 'Next', back: 'Back', reviewNote: 'Your answers on this page have been submitted and can be viewed but not changed.', yes: 'Yes', no: 'No', agree: 'I agree, start', decline: 'I do not agree',
+    next: 'Next', back: 'Back', reviewNote: 'Your answers on this page have been submitted and can be viewed but not changed.', reviewScene: 'This is the scenario you just saw. You can look at it again, but you cannot redo it.', jumpTo: { s1: 'See Scenario 1/3 ›', s3: 'See Scenario 3/3 ›' }, returnQ: '‹ Back to the questions', yes: 'Yes', no: 'No', agree: 'I agree, start', decline: 'I do not agree',
     required: 'Some questions are not answered yet (marked in red).', slide: 'Please drag the slider',
     consentTitle: 'About this study',
     consent: [
@@ -87,6 +87,7 @@ function go(i) {
   const id = FLOW[S.step];
   S.t['time_' + id] = Math.round((S.t['time_' + id] || 0) + (Date.now() - S.enter) / 1000);
   S.step = i; S.enter = Date.now(); GEN++;
+  if (FLOW[i][0] !== 's') S.returnTo = null;        // 12/23：離開情境頁就清掉返回記號
   S.maxStep = Math.max(S.maxStep || 0, i);          // 走到過最遠的頁
   render(); window.scrollTo(0, 0);
 }
@@ -140,7 +141,9 @@ function qHTML(q, ro) {
   }
   // q.group：同一組題目的共同題幹，只在第一題上方顯示一次（例如失誤嚴重度 SEV1～SEV3）
   const grp = q.group ? `<p class="qgroup">${esc(q.group[L])}</p>` : '';
-  return `${grp}<div class="q" id="q_${name}"><p>${esc(q[L])}</p>${body}</div>`;
+  // q.jump：檢核題下方的「查看情境」按鈕（12/23）
+  const jb = q.jump && !ro ? `<button type="button" class="btn alt jump" data-jump="${q.jump}" style="margin-top:10px;height:40px;font-size:14px">${esc(U().jumpTo[q.jump])}</button>` : '';
+  return `${grp}<div class="q" id="q_${name}"><p>${esc(q[L])}</p>${body}${jb}</div>`;
 }
 // 收集某一頁的答案；回傳沒作答的題目代碼
 function collect(items) {
@@ -170,6 +173,11 @@ function pageQuestions(pg, onDone) {
     ${pg.items.map(q => qHTML(q)).join('')}
     <div class="nav"><span class="msg" id="msg"></span>${backBtn()}<button class="btn" id="nx">${esc(U().next)}</button></div></div>`;
   bindSliders(); bindBack();
+  document.querySelectorAll('.jump').forEach(b => b.onclick = () => {
+    collect(pg.items);                                  // 先存下這頁已作答的部分
+    S.ev.jump_clicks = (S.ev.jump_clicks || 0) + 1;     // 記錄回去查看情境的次數
+    S.returnTo = S.step; go(FLOW.indexOf(b.dataset.jump));
+  });
   $('nx').addEventListener('click', () => {
     document.querySelectorAll('.q.err').forEach(e => e.classList.remove('err'));
     const miss = collect(pg.items);
@@ -194,6 +202,22 @@ function reviewQuestions(pg) {
 // 唯讀回顧：情境頁只顯示文字摘要，不重跑動畫、不能再操作
 function reviewScene(id) {
   const L = STORY[S.lang];
+  if (S.snap && S.snap[id]) {
+    app.innerHTML = S.snap[id];
+    // 情境裡的按鈕都停用（只能看、不能重新操作）
+    app.querySelectorAll('button').forEach(b => { b.disabled = true; });
+    const hint = `<div class="hintbar" style="margin:0 0 8px">${esc(U().reviewScene)}</div>`;
+    const br = $('brief'); if (br) br.insertAdjacentHTML('afterbegin', hint); else app.insertAdjacentHTML('afterbegin', hint);
+    const ret = S.returnTo != null;
+    app.insertAdjacentHTML('beforeend', `<div class="sv"><div class="nav">${ret ? `<button class="btn" id="rt2">${esc(U().returnQ)}</button>` : `${backBtn()}<button class="btn" id="nx">${esc(U().next)}</button>`}</div></div>`);
+    if (ret) {
+      const r = S.returnTo; $('rt2').onclick = () => go(r);
+      if (br) br.insertAdjacentHTML('afterbegin', `<button class="btn" id="rt1" style="height:40px;font-size:14px;margin-bottom:8px">${esc(U().returnQ)}</button>`);
+      const r1 = $('rt1'); if (r1) r1.onclick = () => go(r);
+    } else { bindBack(); $('nx').onclick = next; }
+    window.scrollTo(0, 0);
+    return;
+  }
   let body = '';
   if (id === 's1') body = `<p>${esc(L.story[S.hist])}</p>`;
   if (id === 's2') body = `<p>${esc(L.ask)}</p><p>${esc(L.deliveredNote)}</p><p>${esc(L.report)}</p>`;
@@ -310,6 +334,8 @@ function whoCheck() {
   d.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 function doneCard() {
+  // 12/23：存下情境完成時的畫面，回頭查看時原樣顯示
+  S.snap = S.snap || {}; S.snap[FLOW[S.step]] = app.innerHTML;
   const d = document.createElement('div'); d.className = 'done fade';
   // 12/16 修改：情境結束卡也加上「上一頁」（情境看完才出現，避免情境進行到一半離開）
   d.innerHTML = `<b>${esc(STORY[S.lang].end)}</b><br>${backBtn()}<button class="btn" id="nx">${esc(U().next)}</button>`;
