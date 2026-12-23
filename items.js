@@ -108,13 +108,17 @@ const PAGES = {
 
   // T2：補救後
   t2: {
-    title: { zh: '看完 Mia 的處理之後，你的感受是？', en: "After reading Mia's response, how do you feel?" },
+    title: { zh: '看完 Mia 的處理之後，你的感受和想法是？', en: "After reading Mia's response, how do you feel and what do you think?" },
     items: [
       ...et('T2'),
       // 分配公平：Holloway et al. (2009)
       { code: 'DJ1', type: 'likert', zh: '我認為 Mia 對這個問題找到了合適的解決方式。', en: 'I believe that Mia found the right solution for the problem.' },
       { code: 'DJ2', type: 'likert', zh: '就這次的情況來說，Mia 的處理足以彌補我的麻煩。', en: 'Given the circumstances, I felt that Mia\'s response made up for my troubles.' },
       { code: 'DJ3', type: 'likert', zh: '處理這個問題時，我得到了應有的對待。', en: 'In responding to the problem, Mia gave me what I deserved.' },
+      // 12/23 新增：補救後再測穩定性歸因（同 T1 的 ST4～ST6），檢驗具體修正是否讓人覺得不會再錯
+      { code: 'ST4_T2', type: 'likert', zh: '買錯尺寸這個問題很可能持續發生。', en: 'It is very likely that the wrong-size problem will keep happening.' },
+      { code: 'ST5_T2', type: 'likert', zh: '類似買錯尺寸的情況，以後很可能會再發生在 Mia 身上。', en: 'It is likely that a situation like buying the wrong size could occur again with Mia.' },
+      { code: 'ST6_T2', type: 'likert', zh: '以後用 Mia 代購，很可能還會遇到買錯尺寸這種表現。', en: 'I am likely to experience this kind of performance (buying the wrong size) from Mia again in the future.' },
       { code: 'RC3', type: 'likert', zh: '這次除了換貨，Mia 還退給我現金。', en: 'Besides the exchange, Mia also gave me money back this time.' }
     ]
   },
