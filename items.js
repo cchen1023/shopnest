@@ -139,7 +139,7 @@ const PAGES = {
 
   // T3：下次購買決策（老師建議全部用七點量表）
   t3: {
-    title: { zh: '想像下週你要再買一雙鞋', en: 'Imagine you need to buy another pair of shoes next week' },
+    title: { zh: '想像幾個月後，你的小白鞋又穿舊了，要再買一雙小白鞋', en: 'Imagine that a few months later, your white sneakers are worn out again, and you need to buy another pair of white sneakers' },   // 12/24：原本「下週」剛換到新鞋又要買不合理，改為幾個月後穿舊，和情境 2 的購買理由一致
     items: [
       { code: 'AA1', type: 'likert', zh: '下次買鞋，我願意讓 Mia 直接幫我決定並下單。', en: 'Next time I buy shoes, I am willing to let Mia decide what to buy and place the order for me.' },
       { code: 'AA2', type: 'likert', zh: '下次買鞋，我願意讓 Mia 代替我決定要買哪一雙。', en: 'Next time I buy shoes, I am willing to let Mia decide which pair to buy on my behalf.' },
