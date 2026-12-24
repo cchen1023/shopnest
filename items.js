@@ -45,14 +45,14 @@ const PAGES = {
     items: [
       // 控制變數：受試者是否清楚自己的鞋子尺寸（排除「可能是自己記錯尺寸」的歸因）
       // 12/23：情境前的一般題加題幹，說明和接下來的情境無關
-      { code: 'SC1', type: 'likert', group: { zh: '以下題目問的是你平常的想法，和接下來的情境無關。', en: 'The following questions are about your usual views and are not related to the scenario that follows.' }, zh: '我清楚記得自己鞋子的尺寸。', en: 'I clearly remember my own shoe size.' },
+      { code: 'SC1', type: 'likert', group: { zh: '以下題目問的是你平常的想法，和接下來的情境無關。', en: 'The following questions are about your usual views and are not related to the scenario that follows.' }, zh: '我知道自己鞋子的尺寸。', en: 'I know my shoe size.' },   // 12/24 專家意見：用字簡化
       // 科技創新性：Agarwal & Prasad (1998, p. 210)，七點量表，α = .84；PI3 為反向題（12/13 已對照原文）
       { code: 'PI1', type: 'likert', zh: '如果聽說有新的資訊科技，我會想辦法試試看。', en: 'If I heard about a new information technology, I would look for ways to experiment with it.' },
       { code: 'PI2', type: 'likert', zh: '在朋友之間，我通常是最早嘗試新資訊科技的人。', en: 'Among my peers, I am usually the first to try out new information technologies.' },
       { code: 'PI3', type: 'likert', r: true, zh: '一般來說，我對嘗試新的資訊科技會猶豫。', en: 'In general, I am hesitant to try out new information technologies.' },
       { code: 'PI4', type: 'likert', zh: '我喜歡嘗試新的資訊科技。', en: 'I like to experiment with new information technologies.' },
       // 12/16 新增（老師建議）：對 AI 購物助理的一般角色認知，夥伴／僕人各兩題；改寫自 Huang et al. (2025, p. 5)，原出處 Kim & Kramer (2015)
-      { code: 'RP1', type: 'likert', zh: '一般而言，我覺得 AI 購物助理會和我一起創造價值、與我合作。', en: 'In general, I feel that an AI shopping assistant co-creates value and works with me.' },
+      { code: 'RP1', type: 'likert', zh: '一般而言，我覺得 AI 購物助理會和我一起合作，幫我買到需要的東西。', en: 'In general, I feel that an AI shopping assistant works together with me to get what I need.' },   // 12/24 專家意見：「創造價值」太學術
       { code: 'RP2', type: 'likert', zh: '一般而言，AI 購物助理對我來說就像夥伴。', en: 'In general, an AI shopping assistant is like a partner to me.' },
       { code: 'RS1', type: 'likert', zh: '一般而言，我覺得 AI 購物助理會為我服務、替我做事。', en: 'In general, I feel that an AI shopping assistant serves and works for me.' },
       { code: 'RS2', type: 'likert', zh: '一般而言，AI 購物助理對我來說就像僕人。', en: 'In general, an AI shopping assistant is like a servant to me.' },
@@ -93,6 +93,8 @@ const PAGES = {
   // T1：失誤後、補救前
   t1: {
     title: { zh: '收到錯誤尺寸之後，你的感受和想法是？', en: 'After receiving the wrong size, how do you feel and what do you think?' },
+    // 12/24 專家意見：階段轉換說明，提醒依「現在」的感受作答
+    intro: { zh: '剛剛你收到了 Mia 買錯尺寸的鞋子。請依照你現在的感受回答，不用參考前面的答案。', en: 'You just received the shoes in the wrong size. Please answer based on how you feel right now. There is no need to match your earlier answers.' },
     items: [
       // 意外程度：三題改寫自 Ma et al. (2017, p. 9)，原量表 α = .950、AVE = .870（12/15 更換：原 Hien 題目測的是期望落差，SU4 與 SU3 重複已刪除）
       { code: 'SU1', type: 'likert', zh: 'Mia 買錯尺寸，讓我感到驚訝。', en: 'I felt surprised that Mia bought the wrong size.' },
@@ -101,9 +103,10 @@ const PAGES = {
       // 挫折感：Brendel et al. (2023)；FR4 Lee (2023)
       { code: 'FR1', type: 'likert', zh: '這次 Mia 的代購讓我覺得很挫折。', en: "Mia's purchase this time frustrated me." },
       { code: 'FR2', type: 'likert', zh: 'Mia 買錯之後，我覺得非常挫折。', en: "I am very frustrated after Mia's mistake." },
-      { code: 'ATT1', type: 'likert', check: 6, zh: '為了確認你有仔細閱讀，這一題請選「6」。', en: 'To show that you are reading carefully, please select "6" for this item.' },
-      { code: 'FR3', type: 'likert', zh: '整體來說，經歷這次代購之後，我感到很挫折。', en: 'I would say that I am frustrated after dealing with Mia.' },
+      { code: 'FR3', type: 'likert', zh: '整體來說，經歷這次代購之後，我感到很挫折。', en: 'Overall, I feel frustrated after dealing with Mia.' },   // 12/24 專家意見：對應中文「整體來說」
       { code: 'FR4', type: 'likert', zh: 'Mia 買錯尺寸這件事讓我覺得很煩躁。', en: 'I feel annoyed that Mia bought the wrong size.' },
+      // 12/24 專家意見：注意力檢核移到挫折感四題之後，避免打斷情緒題
+      { code: 'ATT1', type: 'likert', check: 6, zh: '為了確認你有仔細閱讀，這一題請選「6」。', en: 'To show that you are reading carefully, please select "6" for this item.' },
       // 穩定性歸因：ST1–ST4 Iglesias et al. (2015)；ST5–ST6 Belanche et al. (2020)
       // 12/23：穩定性歸因加題幹，從感受題轉到「原因」
       { code: 'ST1', type: 'likert', group: { zh: '想一想 Mia 這次買錯尺寸的原因，你同不同意以下說法？', en: 'Think about why Mia bought the wrong size this time. How much do you agree with the following statements?' }, zh: 'Mia 買錯尺寸的原因，很可能在不久的將來再次出現。', en: 'It is very likely that the cause of Mia buying the wrong size will come up again in the near future.' },
@@ -119,10 +122,11 @@ const PAGES = {
   // T2：補救後
   t2: {
     title: { zh: '看完 Mia 的處理之後，你的感受和想法是？', en: "After reading Mia's response, how do you feel and what do you think?" },
+    intro: { zh: '剛剛你看到了 Mia 的處理方式。請依照你現在的感受回答，不用參考前面的答案。', en: 'You just read how Mia handled the problem. Please answer based on how you feel right now. There is no need to match your earlier answers.' },
     items: [
       ...et('T2'),
       // 分配公平：Holloway et al. (2009)
-      { code: 'DJ1', type: 'likert', zh: '我認為 Mia 對這個問題找到了合適的解決方式。', en: 'I believe that Mia found the right solution for the problem.' },
+      { code: 'DJ1', type: 'likert', zh: '我認為 Mia 對這個問題找到了合適的解決方式。', en: 'I believe that Mia provided an appropriate solution to the problem.' },   // 12/24 專家意見：對應中文「合適的」
       { code: 'DJ2', type: 'likert', zh: '就這次的情況來說，Mia 的處理足以彌補我的麻煩。', en: 'Given the circumstances, I felt that Mia\'s response made up for my troubles.' },
       { code: 'DJ3', type: 'likert', zh: '處理這個問題時，我得到了應有的對待。', en: 'In responding to the problem, Mia gave me what I deserved.' },
       // 12/23 新增：補救後再測穩定性歸因（同 T1 的 ST4～ST6），檢驗具體修正是否讓人覺得不會再錯
