@@ -30,7 +30,7 @@ const ET = [
 ];
 // 12/23：情感信任三次測量各加共同題幹，強調「現在」的感受，避免照前一次的答案填
 const ET_STEM = {
-  T0: { zh: '看完購物紀錄後，[[現在的你]]，同不同意以下說法？', en: 'After reading your shopping history, how much do you agree with the following statements [[right now]]?' },
+  T0: { zh: '看完購物紀錄後，[[現在的你]]，同不同意以下說法？[[如果你還沒有用過 Mia，也請依照你目前對 Mia 的了解作答。]]', en: 'After reading your shopping history, how much do you agree with the following statements [[right now]]? [[If you have not used Mia before, please answer based on what you know about Mia now.]]' },   // 12/25：和 SH 題幹一樣提醒初客可以作答
   T1: { zh: '收到錯誤尺寸之後，[[現在的你]]，同不同意以下說法？', en: 'After receiving the wrong size, how much do you agree with the following statements [[right now]]?' },
   T2: { zh: '剛剛你看到了 [[Mia 的處理方式]]。請依照你[[現在的感受]]回答，不用參考前面的答案。你同不同意以下說法？', en: 'You just read [[how Mia handled the problem]]. Please answer based on [[how you feel right now]]; there is no need to match your earlier answers. How much do you agree with the following statements?' }   // 12/25：和 T2 頁首說明合併成一個藍框
 };
