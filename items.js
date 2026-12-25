@@ -132,7 +132,11 @@ const PAGES = {
       { code: 'DJ2', type: 'likert', zh: '就這次的情況來說，Mia 的處理足以彌補我的麻煩。', en: 'Given the circumstances, I felt that Mia\'s response made up for my troubles.' },
       { code: 'DJ3', type: 'likert', zh: '處理這個問題時，我得到了應有的對待。', en: 'In responding to the problem, Mia gave me what I deserved.' },
       // 12/23 新增：補救後再測穩定性歸因（同 T1 的 ST4～ST6），檢驗具體修正是否讓人覺得不會再錯
-      { code: 'ST4_T2', type: 'likert', group: { zh: '看完 Mia 的處理後，再想一想以後的情況，你同不同意以下說法？', en: "After reading Mia's response, think again about what may happen in the future. How much do you agree with the following statements?" }, zh: 'Mia 買錯尺寸的原因，很可能會經常出現。', en: 'It is very likely that the cause of Mia buying the wrong size will occur frequently.' },
+      // 12/25：T2 補 ST1～ST3，和 T1 一樣六題（穩定性歸因的「原因」與「再發生」兩層都在補救後再量一次）
+      { code: 'ST1_T2', type: 'likert', group: { zh: '看完 Mia 的處理後，再想一想以後的情況，你同不同意以下說法？', en: "After reading Mia's response, think again about what may happen in the future. How much do you agree with the following statements?" }, zh: 'Mia 買錯尺寸的原因，很可能在不久的將來再次出現。', en: 'It is very likely that the cause of Mia buying the wrong size will come up again in the near future.' },
+      { code: 'ST2_T2', type: 'likert', zh: '買錯尺寸這個問題的原因很可能是持久的（無法消除）。', en: 'It is very likely that the cause of the wrong-size problem is permanent (it cannot be eliminated).' },
+      { code: 'ST3_T2', type: 'likert', zh: '買錯尺寸這個問題的原因很可能只是暫時解決（之後還會再發生）。', en: 'It is very likely that the cause of the wrong-size problem has only been solved temporarily (it will happen again).' },
+      { code: 'ST4_T2', type: 'likert', zh: 'Mia 買錯尺寸的原因，很可能會經常出現。', en: 'It is very likely that the cause of Mia buying the wrong size will occur frequently.' },
       { code: 'ST5_T2', type: 'likert', zh: '類似買錯尺寸的情況，以後很可能會再發生在 Mia 身上。', en: 'It is likely that a situation like buying the wrong size could occur again with Mia.' },
       { code: 'ST6_T2', type: 'likert', zh: '以後用 Mia 代購，很可能還會遇到買錯尺寸這種錯誤。', en: 'In the future, I am likely to experience this kind of mistake (buying the wrong size) from Mia again.' },
       { code: 'RC3', type: 'likert', zh: '這次除了免費換貨，Mia 還退還了鞋款價格的 15%（NT$300）給我。', en: 'Besides the free exchange, Mia also refunded 15% of the shoe price (NT$300) to me this time.' }   // 12/24：寫明金額，避免沒拿到錢的人誤會
