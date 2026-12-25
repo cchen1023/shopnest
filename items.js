@@ -112,7 +112,8 @@ const PAGES = {
       { code: 'ST1', type: 'likert', group: { zh: '想一想 Mia 這次買錯尺寸的原因，你同不同意以下說法？', en: 'Think about why Mia bought the wrong size this time. How much do you agree with the following statements?' }, zh: 'Mia 買錯尺寸的原因，很可能在不久的將來再次出現。', en: 'It is very likely that the cause of Mia buying the wrong size will come up again in the near future.' },
       { code: 'ST2', type: 'likert', zh: '買錯尺寸這個問題的原因很可能是持久的（無法消除）。', en: 'It is very likely that the cause of the wrong-size problem is permanent (it cannot be eliminated).' },
       { code: 'ST3', type: 'likert', zh: '買錯尺寸這個問題的原因很可能只是暫時解決（之後還會再發生）。', en: 'It is very likely that the cause of the wrong-size problem has only been solved temporarily (it will happen again).' },
-      { code: 'ST4', type: 'likert', zh: '買錯尺寸這個問題很可能持續發生。', en: 'It is very likely that the wrong-size problem will keep happening.' },
+      // 12/25：ST4 改回接近 Iglesias et al. (2015, p. 723) 原文（the cause … will occur frequently），T2 的 ST4_T2 同步
+      { code: 'ST4', type: 'likert', zh: 'Mia 買錯尺寸的原因，很可能會經常出現。', en: 'It is very likely that the cause of Mia buying the wrong size will occur frequently.' },
       { code: 'ST5', type: 'likert', zh: '類似買錯尺寸的情況，以後很可能會再發生在 Mia 身上。', en: 'It is likely that a situation like buying the wrong size could occur again with Mia.' },
       { code: 'ST6', type: 'likert', zh: '以後用 Mia 代購，很可能還會遇到買錯尺寸這種錯誤。', en: 'In the future, I am likely to experience this kind of mistake (buying the wrong size) from Mia again.' },
       ...et('T1')
@@ -130,7 +131,7 @@ const PAGES = {
       { code: 'DJ2', type: 'likert', zh: '就這次的情況來說，Mia 的處理足以彌補我的麻煩。', en: 'Given the circumstances, I felt that Mia\'s response made up for my troubles.' },
       { code: 'DJ3', type: 'likert', zh: '處理這個問題時，我得到了應有的對待。', en: 'In responding to the problem, Mia gave me what I deserved.' },
       // 12/23 新增：補救後再測穩定性歸因（同 T1 的 ST4～ST6），檢驗具體修正是否讓人覺得不會再錯
-      { code: 'ST4_T2', type: 'likert', group: { zh: '看完 Mia 的處理後，再想一想以後的情況，你同不同意以下說法？', en: "After reading Mia's response, think again about what may happen in the future. How much do you agree with the following statements?" }, zh: '買錯尺寸這個問題很可能持續發生。', en: 'It is very likely that the wrong-size problem will keep happening.' },
+      { code: 'ST4_T2', type: 'likert', group: { zh: '看完 Mia 的處理後，再想一想以後的情況，你同不同意以下說法？', en: "After reading Mia's response, think again about what may happen in the future. How much do you agree with the following statements?" }, zh: 'Mia 買錯尺寸的原因，很可能會經常出現。', en: 'It is very likely that the cause of Mia buying the wrong size will occur frequently.' },
       { code: 'ST5_T2', type: 'likert', zh: '類似買錯尺寸的情況，以後很可能會再發生在 Mia 身上。', en: 'It is likely that a situation like buying the wrong size could occur again with Mia.' },
       { code: 'ST6_T2', type: 'likert', zh: '以後用 Mia 代購，很可能還會遇到買錯尺寸這種錯誤。', en: 'In the future, I am likely to experience this kind of mistake (buying the wrong size) from Mia again.' },
       { code: 'RC3', type: 'likert', zh: '這次除了免費換貨，Mia 還退還了鞋款價格的 15%（NT$300）給我。', en: 'Besides the free exchange, Mia also refunded 15% of the shoe price (NT$300) to me this time.' }   // 12/24：寫明金額，避免沒拿到錢的人誤會
@@ -145,6 +146,8 @@ const PAGES = {
       { code: 'AA2', type: 'likert', zh: '下次買鞋，我願意讓 Mia 代替我決定要買哪一雙。', en: 'Next time I buy shoes, I am willing to let Mia decide which pair to buy on my behalf.' },
       { code: 'SP1', type: 'likert', zh: '下次買鞋，我會自己挑、自己下單，不透過 Mia。', en: 'Next time I buy shoes, I will choose and order them myself without using Mia.' },
       { code: 'SP2', type: 'likert', zh: '下次買鞋，我比較想自己處理。', en: 'Next time I buy shoes, I would rather handle the purchase myself.' },
+      // 12/25 新增：改寫自 Hien et al. (2024, p. 8) SWIT3（原文 less often than before；初客沒有「以前」，改為降低機率；開頭和 SP1、SP2 一致用「下次買鞋」），讓自行購買意願有三題可算信效度
+      { code: 'SP3', type: 'likert', zh: '下次買鞋，我請 Mia 幫我代購的機率會降低。', en: 'Next time I buy shoes, I will be less likely to ask Mia to buy them for me.' },
       // 四種購買方式各自評分（七點可能性）；依 Wang & Lee (2026) 三種自動化程度，第 4 種自編
       { code: 'CH1A', type: 'likely', zh: '下次買鞋，你有多可能「讓 Mia 直接下單」？', en: 'Next time you buy shoes, how likely are you to let Mia place the order directly?' },
       { code: 'CH1B', type: 'likely', zh: '下次買鞋，你有多可能「讓 Mia 挑好，我確認後下單」？', en: 'Next time you buy shoes, how likely are you to let Mia choose the shoes and place the order after your confirmation?' },
