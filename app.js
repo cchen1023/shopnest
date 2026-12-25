@@ -150,7 +150,7 @@ function qHTML(q, ro) {
       `<label><input type="radio" name="${name}" value="${vals[i]}"${ck(vals[i])}>${esc(o)}</label>`).join('')}</div>`;
   }
   // q.group：同一組題目的共同題幹，只在第一題上方顯示一次（例如失誤嚴重度 SEV1～SEV3）
-  const grp = q.group ? `<p class="qgroup">${esc(q.group[L])}</p>` : '';
+  const grp = q.group ? `<p class="qgroup">${mkr(q.group[L])}</p>` : '';
   // q.jump：檢核題下方的「查看情境」按鈕（12/23）
   const jb = q.jump && !ro ? `<button type="button" class="btn alt jump" data-jump="${q.jump}" style="margin-top:10px;height:40px;font-size:14px">${esc(U().jumpTo[q.jump])}</button>` : '';
   return `${grp}<div class="q" id="q_${name}"><p>${esc(q[L])}</p>${body}${jb}</div>`;
@@ -197,7 +197,7 @@ function pageQuestions(pg, onDone) {
   const locked = LOCKED.includes(pageName);   // 12/23：鎖住的頁面顯示提醒、按鈕改字
   app.innerHTML = `<div class="sv fade"><h1>${esc(tx(pg.title))}</h1>
     ${locked ? `<div class="lockNote">${esc(U().lockNote)}</div>` : ''}
-    ${pg.intro ? `<p class="pgIntro">${esc(tx(pg.intro))}</p>` : ''}
+    ${pg.intro ? `<p class="pgIntro">${mkr(tx(pg.intro))}</p>` : ''}
     ${pg.items.map(q => qHTML(q)).join('')}
     <div class="nav"><span class="msg" id="msg"></span>${backBtn()}<button class="btn" id="nx">${esc(locked ? U().lockNext : U().next)}</button></div></div>`;
   bindSliders(); bindBack();

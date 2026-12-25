@@ -68,7 +68,8 @@ const PAGES = {
     items: [
       // 互動歷史檢核（12/20 改版）：熟客、初客都能回答；改寫自 Komiak & Benbasat (2006, p. 950)
       // 12/23：加共同題幹（不寫「熟悉程度」，避免提示受試者這題在檢查什麼）
-      { code: 'SH1', type: 'likert', group: { zh: '根據剛才情境中的描述（過去六個月的購物紀錄），你同不同意以下說法？', en: 'Based on the scenario you just read (your shopping history over the past six months), how much do you agree with the following statements?' }, zh: 'Mia 知道我想要什麼。', en: 'Mia knows what I want.' },
+      // 12/25 孟涵老師意見：初客不知道沒用過也能作答，題幹補充說明（紅字）
+      { code: 'SH1', type: 'likert', group: { zh: '根據剛才情境中你和 Mia 的互動經驗（過去六個月的購物紀錄），你同不同意以下說法？[[如果你還沒有用過 Mia，也請依照你目前對 Mia 的了解作答。]]', en: 'Based on your experience with Mia in the scenario (your shopping history over the past six months), how much do you agree with the following statements? [[If you have not used Mia before, please answer based on what you know about Mia now.]]' }, zh: 'Mia 知道我想要什麼。', en: 'Mia knows what I want.' },
       { code: 'SH2', type: 'likert', zh: 'Mia 了解我的需求。', en: 'Mia understands my needs.' },
       { code: 'SH3', type: 'likert', zh: '我很熟悉 Mia 幫我代購的方式。', en: 'I am familiar with how Mia makes purchases for me.' },
       // 購買表現期待：Hien et al. (2024, p. 8)（12/15 刪除滑桿題 PE4）
@@ -94,7 +95,7 @@ const PAGES = {
   t1: {
     title: { zh: '收到錯誤尺寸之後，你的感受和想法是？', en: 'After receiving the wrong size, how do you feel and what do you think?' },
     // 12/24 專家意見：階段轉換說明，提醒依「現在」的感受作答
-    intro: { zh: '剛剛你收到了 Mia 買錯尺寸的鞋子。請依照你現在的感受回答，不用參考前面的答案。', en: 'You just received the shoes in the wrong size. Please answer based on how you feel right now. There is no need to match your earlier answers.' },
+    intro: { zh: '剛剛 [[Mia 買錯了尺寸]]。請依照你[[現在的感受]]回答，不用參考前面的答案。', en: 'Mia just [[bought the wrong size]]. Please answer based on [[how you feel right now]]. There is no need to match your earlier answers.' },
     items: [
       // 意外程度：三題改寫自 Ma et al. (2017, p. 9)，原量表 α = .950、AVE = .870（12/15 更換：原 Hien 題目測的是期望落差，SU4 與 SU3 重複已刪除）
       { code: 'SU1', type: 'likert', zh: 'Mia 買錯尺寸，讓我感到驚訝。', en: 'I felt surprised that Mia bought the wrong size.' },
@@ -123,7 +124,7 @@ const PAGES = {
   // T2：補救後
   t2: {
     title: { zh: '看完 Mia 的處理之後，你的感受和想法是？', en: "After reading Mia's response, how do you feel and what do you think?" },
-    intro: { zh: '剛剛你看到了 Mia 的處理方式。請依照你現在的感受回答，不用參考前面的答案。', en: 'You just read how Mia handled the problem. Please answer based on how you feel right now. There is no need to match your earlier answers.' },
+    intro: { zh: '剛剛你看到了 [[Mia 的處理方式]]。請依照你[[現在的感受]]回答，不用參考前面的答案。', en: 'You just read [[how Mia handled the problem]]. Please answer based on [[how you feel right now]]. There is no need to match your earlier answers.' },
     items: [
       ...et('T2'),
       // 分配公平：Holloway et al. (2009)
@@ -180,8 +181,9 @@ const PAGES = {
       { code: 'RE2', type: 'likert', zh: '這個情境在現實生活中可能發生。', en: 'This scenario could happen in real life.' },
       // 失誤嚴重度：Hess et al. (2003, p. 143)，語意差異量表；SEV2 為反向題
       { code: 'SEV1', type: 'sd', group: { zh: '你覺得 Mia 這次買錯尺寸是什麼樣的問題？以下三組形容，請各選一個數字。', en: "How would you describe Mia's mistake? Please answer each of the three pairs below." }, zh: '輕微的問題 ↔ 嚴重的問題', en: 'Mild problem ↔ Severe problem', left: { zh: '輕微的問題', en: 'Mild problem' }, right: { zh: '嚴重的問題', en: 'Severe problem' } },
-      { code: 'SEV2', type: 'sd', r: true, zh: '重大的問題 ↔ 小問題', en: 'Major problem ↔ Minor problem', left: { zh: '重大的問題', en: 'Major problem' }, right: { zh: '小問題', en: 'Minor problem' } },
-      { code: 'SEV3', type: 'sd', zh: '無關緊要的問題 ↔ 重要的問題', en: 'Insignificant problem ↔ Significant problem', left: { zh: '無關緊要的問題', en: 'Insignificant problem' }, right: { zh: '重要的問題', en: 'Significant problem' } },
+      // 12/25 孟涵老師意見：「重大」和「重要」受試者分不清；依 Hess et al. (2003, p. 143) 原文 Major/Significant 都是嚴重程度，中文改為「大」「不容忽視」
+      { code: 'SEV2', type: 'sd', r: true, zh: '大問題 ↔ 小問題', en: 'Major problem ↔ Minor problem', left: { zh: '大問題', en: 'Major problem' }, right: { zh: '小問題', en: 'Minor problem' } },
+      { code: 'SEV3', type: 'sd', zh: '微不足道的問題 ↔ 不容忽視的問題', en: 'Insignificant problem ↔ Significant problem', left: { zh: '微不足道的問題', en: 'Insignificant problem' }, right: { zh: '不容忽視的問題', en: 'Significant problem' } },
     ]
   },
 

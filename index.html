@@ -18,7 +18,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
   /* 12/23：鎖住頁面的提醒（字放大） */
   /* 12/24：頁首階段轉換說明 */
-  .pgIntro{background:#eef4fb;border-left:4px solid #4a7bb7;padding:10px 14px;margin:8px 0 14px;font-size:15.5px;line-height:1.6}
+  .pgIntro{background:#eef4fb;border-left:5px solid #4a7bb7;padding:12px 16px;margin:8px 0 16px;font-size:28px;line-height:1.4;font-weight:700}
+  @media(max-width:600px){.pgIntro{font-size:23px}}   /* 12/25：藍框字和頁面標題一樣大 */
   .lockNote{font-size:1.15rem;font-weight:700;line-height:1.6;color:#7a3e00;background:#fff4e0;border:1px solid #f5c26b;border-radius:10px;padding:12px 14px;margin:4px 0 18px}
   .cfm{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:99;padding:16px}
   .cfmIn{background:#fff;border-radius:14px;max-width:420px;width:100%;padding:20px 18px}
