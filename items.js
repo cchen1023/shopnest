@@ -30,9 +30,9 @@ const ET = [
 ];
 // 12/23：情感信任三次測量各加共同題幹，強調「現在」的感受，避免照前一次的答案填
 const ET_STEM = {
-  T0: { zh: '看完購物紀錄後，現在的你，同不同意以下說法？', en: 'After reading your shopping history, how much do you agree with the following statements right now?' },
-  T1: { zh: '收到錯誤尺寸之後，現在的你，同不同意以下說法？', en: 'After receiving the wrong size, how much do you agree with the following statements right now?' },
-  T2: { zh: '看完 Mia 的處理之後，現在的你，同不同意以下說法？', en: "After reading Mia's response, how much do you agree with the following statements right now?" }
+  T0: { zh: '看完購物紀錄後，[[現在的你]]，同不同意以下說法？', en: 'After reading your shopping history, how much do you agree with the following statements [[right now]]?' },
+  T1: { zh: '收到錯誤尺寸之後，[[現在的你]]，同不同意以下說法？', en: 'After receiving the wrong size, how much do you agree with the following statements [[right now]]?' },
+  T2: { zh: '剛剛你看到了 [[Mia 的處理方式]]。請依照你[[現在的感受]]回答，不用參考前面的答案。你同不同意以下說法？', en: 'You just read [[how Mia handled the problem]]. Please answer based on [[how you feel right now]]; there is no need to match your earlier answers. How much do you agree with the following statements?' }   // 12/25：和 T2 頁首說明合併成一個藍框
 };
 const et = t => ET.map((q, i) => ({ ...q, code: q.code + '_' + t, ...(i === 0 ? { group: ET_STEM[t] } : {}) }));
 
@@ -124,7 +124,7 @@ const PAGES = {
   // T2：補救後
   t2: {
     title: { zh: '看完 Mia 的處理之後，你的感受和想法是？', en: "After reading Mia's response, how do you feel and what do you think?" },
-    intro: { zh: '剛剛你看到了 [[Mia 的處理方式]]。請依照你[[現在的感受]]回答，不用參考前面的答案。', en: 'You just read [[how Mia handled the problem]]. Please answer based on [[how you feel right now]]. There is no need to match your earlier answers.' },
+    // 12/25：T2 頁首說明已併入情感信任題幹（ET_STEM.T2），這裡不再另外顯示
     items: [
       ...et('T2'),
       // 分配公平：Holloway et al. (2009)
@@ -133,7 +133,7 @@ const PAGES = {
       { code: 'DJ3', type: 'likert', zh: '處理這個問題時，我得到了應有的對待。', en: 'In responding to the problem, Mia gave me what I deserved.' },
       // 12/23 新增：補救後再測穩定性歸因（同 T1 的 ST4～ST6），檢驗具體修正是否讓人覺得不會再錯
       // 12/25：T2 補 ST1～ST3，和 T1 一樣六題（穩定性歸因的「原因」與「再發生」兩層都在補救後再量一次）
-      { code: 'ST1_T2', type: 'likert', group: { zh: '看完 Mia 的處理後，再想一想以後的情況，你同不同意以下說法？', en: "After reading Mia's response, think again about what may happen in the future. How much do you agree with the following statements?" }, zh: 'Mia 買錯尺寸的原因，很可能在不久的將來再次出現。', en: 'It is very likely that the cause of Mia buying the wrong size will come up again in the near future.' },
+      { code: 'ST1_T2', type: 'likert', group: { zh: '看完 Mia 的處理後，再想一想[[以後]]的情況，你同不同意以下說法？', en: "After reading Mia's response, think again about what may happen [[in the future]]. How much do you agree with the following statements?" }, zh: 'Mia 買錯尺寸的原因，很可能在不久的將來再次出現。', en: 'It is very likely that the cause of Mia buying the wrong size will come up again in the near future.' },
       { code: 'ST2_T2', type: 'likert', zh: '買錯尺寸這個問題的原因很可能是持久的（無法消除）。', en: 'It is very likely that the cause of the wrong-size problem is permanent (it cannot be eliminated).' },
       { code: 'ST3_T2', type: 'likert', zh: '買錯尺寸這個問題的原因很可能只是暫時解決（之後還會再發生）。', en: 'It is very likely that the cause of the wrong-size problem has only been solved temporarily (it will happen again).' },
       { code: 'ST4_T2', type: 'likert', zh: 'Mia 買錯尺寸的原因，很可能會經常出現。', en: 'It is very likely that the cause of Mia buying the wrong size will occur frequently.' },
