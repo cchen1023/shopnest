@@ -58,7 +58,9 @@ const PAGES = {
       { code: 'RS2', type: 'likert', zh: '一般而言，AI 購物助理對我來說就像僕人。', en: 'In general, an AI shopping assistant is like a servant to me.' },
       { code: 'AIX', type: 'choice', zh: '你使用 AI 助理（例如 ChatGPT、Siri、購物網站的 AI 客服）的頻率是？', en: 'How often do you use AI assistants (e.g., ChatGPT, Siri, AI customer service on shopping sites)?',
         opts: { zh: ['從來沒用過', '每月不到一次', '每月幾次', '每週幾次', '幾乎每天'], en: ['Never', 'Less than once a month', 'A few times a month', 'A few times a week', 'Almost every day'] } },
-      { code: 'AISHOP', type: 'yesno', zh: '你曾經讓 AI 幫你挑選或購買商品嗎？', en: 'Have you ever let an AI choose or buy products for you?' }
+      // 12/25：原為是非題「挑選或購買」，意思不夠清楚；改為三個程度，對應授權程度（1 = 沒有、2 = 只推薦或比較、3 = 直接下單）
+      { code: 'AISHOP', type: 'choice', zh: '你曾經讓 AI 幫你處理購物嗎？請選最接近的一項。', en: 'Have you ever let an AI help you with shopping? Please choose the closest option.',
+        opts: { zh: ['沒有', '有，但只讓 AI 推薦或比較商品，最後由我自己決定並下單', '有，曾經讓 AI 直接幫我下單購買'], en: ['No', 'Yes, but only to recommend or compare products; I decided and ordered myself', 'Yes, I have let an AI place an order for me'] } }
     ]
   },
 
