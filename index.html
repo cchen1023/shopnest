@@ -19,7 +19,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
   /* 12/23：鎖住頁面的提醒（字放大） */
   /* 12/24：頁首階段轉換說明 */
   .pgIntro{background:#eef4fb;border-left:5px solid #4a7bb7;padding:12px 16px;margin:8px 0 16px;font-size:28px;line-height:1.4;font-weight:700}
-  @media(max-width:600px){.pgIntro{font-size:23px}}   /* 12/25：藍框字和頁面標題一樣大 */
+  @media(max-width:600px){.pgIntro,.qgroup{font-size:23px}}   /* 12/25：藍框字和頁面標題一樣大 */
   .lockNote{font-size:1.15rem;font-weight:700;line-height:1.6;color:#7a3e00;background:#fff4e0;border:1px solid #f5c26b;border-radius:10px;padding:12px 14px;margin:4px 0 18px}
   .cfm{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:99;padding:16px}
   .cfmIn{background:#fff;border-radius:14px;max-width:420px;width:100%;padding:20px 18px}
@@ -49,7 +49,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 .q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:14px}
 .q.err{border-color:var(--warn);box-shadow:0 0 0 2px #f4c7c1}
 .q p{margin:0 0 12px;font-weight:500}
-.qgroup{font-weight:600;margin:22px 0 10px}
+.qgroup{background:#eef4fb;border-left:5px solid #4a7bb7;padding:12px 16px;margin:24px 0 12px;font-size:28px;line-height:1.4;font-weight:700}   /* 12/25：題幹和藍框同樣式 */
 .scale{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .scale label{display:grid;place-items:center;height:46px;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-weight:500;background:#fafbfc}
 .scale input,.opts input{position:absolute;opacity:0;pointer-events:none}
@@ -72,7 +72,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 .box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px}
 .langs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
 .langs button{min-height:64px;font-size:20px}
-@media(max-width:600px){.sv h1{font-size:23px}.scale{gap:4px}.scale label{height:42px}}
+@media(max-width:600px){.sv h1{font-size:23px}.qgroup{font-size:23px}.scale{gap:4px}.scale label{height:42px}}
 </style>
 
 <style>
@@ -172,8 +172,8 @@ aside{background:var(--card);border:1px solid var(--line);border-radius:12px;dis
 
 <!-- 版本號：每次改題目或情境後，把 v= 後面的數字改掉（例如改成今天日期），
      瀏覽器就會重新下載新檔案，受試者不會看到舊版本 -->
-<script src="items.js?v=1225a"></script>
-<script src="scenario.js?v=1225a"></script>
-<script src="app.js?v=1225a"></script>
+<script src="items.js?v=1225d"></script>
+<script src="scenario.js?v=1225d"></script>
+<script src="app.js?v=1225d"></script>
 </body>
 </html>
