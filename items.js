@@ -171,16 +171,18 @@ const PAGES = {
   checks: {
     title: { zh: '最後幾個關於情境的問題', en: 'A few last questions about the scenario' },
     items: [
+      // 12/28：選項三原本寫「尺寸核對」，和基本訊息的「沒有再核對尺寸」同字，基本組易誤選；改用具體修正訊息的「鎖定、比對」
       // 12/23 新增：補救辨識改為單選題，取代 RC1、RC2（1 = 基本、2 = 現金、3 = 具體修正）
       { code: 'RCM', type: 'choice', zh: 'Mia 這次是怎麼處理尺寸錯誤的？（忘記的話，可以點下方按鈕回去看）', en: 'How did Mia handle the wrong size this time? (If you do not remember, click the button below to look again.)', jump: 's3',
-        opts: { zh: ['道歉，並免費換貨', '道歉，免費換貨，並退還 15% 的鞋款（NT$300）', '道歉，免費換貨，並新增下單前的尺寸核對'],
-                en: ['Apologized and gave a free exchange', 'Apologized, gave a free exchange, and refunded 15% of the price (NT$300)', 'Apologized, gave a free exchange, and added a size check before placing orders'] } },
+        opts: { zh: ['道歉，並免費換貨（沒有其他處理）', '道歉，免費換貨，並退還 15% 的鞋款（NT$300）', '道歉，免費換貨，並鎖定你的尺寸，之後下單前都會比對'],
+                en: ['Apologized and gave a free exchange (nothing else)', 'Apologized, gave a free exchange, and refunded 15% of the price (NT$300)', 'Apologized, gave a free exchange, and locked your size so it will be checked before every future order'] } },
       { code: 'RC1', type: 'yesno', hidden: true, zh: '除了免費換鞋（含免運費），Mia 還有退給你部分鞋款金額嗎？', en: 'Apart from the free exchange of the shoes (including free shipping), did Mia also refund part of the price of the shoes to you?' },
       { code: 'RC2', type: 'yesno', hidden: true, zh: 'Mia 有告訴你它已經新增下單前的尺寸核對嗎？', en: 'Did Mia tell you that it has added a size check before placing orders?' },
       // 12/24：改成填數字（熟客填 10 以上、初客填 0 算答對）；選項版的「1～5 次」容易讓人只數兩雙鞋
+      // 12/28：初客常抄情境裡「自己下單 12 次」，改問「今天買小白鞋之前」並註明自己下單的不算
       { code: 'MC1', type: 'number', min: 0, max: 99, unit: { zh: '次', en: 'times' },
-        zh: '在情境中，過去六個月你請 Mia 代購過幾次？（衣服、日用品、鞋子都算；沒有的話請填 0。忘記的話，可以點下方按鈕回去看）',
-        en: 'In the scenario, how many times did you ask Mia to buy something for you over the past six months? (Count clothes, household items and shoes; enter 0 if none. If you do not remember, click the button below to look again.)', jump: 's1' },
+        zh: '在情境中，在今天買小白鞋之前，Mia 幫你代購過幾次？（只算 Mia 幫你下單的，你自己下單的不算；沒有的話請填 0。忘記的話，可以點下方按鈕回去看）',
+        en: 'In the scenario, before buying the white sneakers today, how many times had Mia bought something for you? (Count only orders Mia placed for you, not orders you placed yourself; enter 0 if none. If you do not remember, click the button below to look again.)', jump: 's1' },
       { code: 'PF1', type: 'likert', zh: '在情境中，我很熟悉在 ShopNest 上挑選商品和下單的流程。', en: 'In the scenario, I was familiar with choosing products and placing orders on ShopNest.' },
       { code: 'RESP1', type: 'likert', zh: '這次買錯尺寸，主要是 Mia 的責任。', en: "Buying the wrong size this time was mainly Mia's responsibility." },
       { code: 'RE1', type: 'likert', zh: '我能想像自己身處這個情境。', en: 'I could imagine myself in this scenario.' },

@@ -12,7 +12,7 @@ const STORY = {
     p1brief: '<b>情境 1／3｜情境說明：</b>請想像你就是下面故事裡的「你」，正在使用 ShopNest 這個購物平台。請仔細閱讀下方內容。',
     story: {
       reg: '你平常常在網路上買衣服和鞋子，ShopNest 是你最常用的購物平台。半年前，你開始使用平台上的 AI 購物助理 Mia：只要告訴 Mia 想買什麼、預算多少，它就會幫你挑好並直接下單。\n[[過去六個月，你已經請 Mia 代購 12 次]]，包括衣服、日用品，以及[[兩雙 24.5 cm 的經典小白鞋]]。每一次 Mia 都買對了商品、尺寸和數量，也都準時送達。Mia 也很了解你的喜好：你喜歡簡約、好搭配的白色休閒鞋，[[兩雙小白鞋都是 Mia 依你的喜好挑的。]][[現在需要買東西時，你通常會直接交給 Mia。]]',
-      new: '你平常常在網路上買衣服和鞋子，ShopNest 是你最常用的購物平台。平台上有一位 AI 購物助理 Mia：只要告訴 Mia 想買什麼、預算多少，它就會幫你挑好並直接下單。[[不過你一直習慣自己挑、自己買，從來沒有用過 Mia。]]\n[[過去六個月，你在這個平台自己下單 12 次]]，包括衣服、日用品，以及[[兩雙 24.5 cm 的經典小白鞋（都是你自己挑的）]]，每一次都順利收到正確的商品。[[今天你想試試看，第一次請 Mia 幫你代購。]]'
+      new: '你平常常在網路上買衣服和鞋子，ShopNest 是你最常用的購物平台。平台上有一位 AI 購物助理 Mia：只要告訴 Mia 想買什麼、預算多少，它就會幫你挑好並直接下單。[[不過你一直習慣自己挑、自己買，從來沒有用過 Mia。]]\n過去六個月，你在這個平台買了 12 次東西，[[每一次都是你自己下單]]，包括衣服、日用品，以及[[兩雙 24.5 cm 的經典小白鞋（都是你自己挑的）]]，每一次都順利收到正確的商品。[[今天你想試試看，第一次請 Mia 幫你代購。]]'
     },
     who: { q: '確認一下：在這個情境中，過去六個月幫你下單的是誰？', opts: ['Mia 幫我代購', '我自己下單'], ok: '答對了，請繼續。', wrong: '不太對喔，請再看一次上面的訂單紀錄（下單方式那一欄）。' },
     clickHint: '這是你在 ShopNest 的購買紀錄。請點開兩雙鞋子的訂單，確認鞋子的尺寸，以及當時是誰下單的。', viewBtn: '查看明細 ›', tableNote: '兩雙鞋子的訂單都點開後，即可進入下一頁。', detailTitle: '訂單明細',
@@ -48,6 +48,9 @@ const STORY = {
     fixTitle: '尺寸核對設定', fixKV: ['鞋類尺寸', '24.5 cm（已鎖定）', '下單前比對', '已開啟', '適用範圍', '之後每一筆鞋類訂單'],
     fixNote: '下單前，Mia 會先比對訂單尺寸與這裡的設定；不一致時不會送出訂單。',
     // 12/16 新增：s3 要先點「查看處理紀錄」才看得到紀錄與下一頁；三組都點一次，只差在動畫內容
+    // 12/28：補救摘要框（A 版：三組都看到同樣三格，只差「有／沒有」），放在處理紀錄最上方
+    sumTitle: 'Mia 這次的處理', sumEx: '免費換貨',
+    sumCash: ['退還 15%（NT$300）', '沒有退還款項'], sumFix: ['鎖定 24.5 cm，之後下單前都會比對', '沒有鎖定尺寸'],
     viewRec: '查看處理紀錄', viewRecHint: '請點下方按鈕，查看 Mia 的處理紀錄。',
     // 12/16 改版：處理紀錄改成視覺化動畫（換貨進度條／退款金額／尺寸核對示範）
     trackTitle: '換貨進度', track: ['已回報問題', '到府收件已排定', '新鞋待寄出'], trackNote: '物流人員兩天內到府收件；收到原商品後一個工作天內寄出新鞋。',
@@ -63,7 +66,7 @@ const STORY = {
     p1brief: '<b>Scenario 1/3 | Scenario:</b> Imagine that you are the “you” in the story below, using an online shopping platform called ShopNest. Please read the information below carefully.',
     story: {
       reg: 'You often buy clothes and shoes online, and ShopNest is the shopping platform you use most. Six months ago, you started using Mia, the AI shopping assistant on the platform. You just tell Mia what you want and your budget, and Mia chooses the item and places the order for you.\n[[Over the past six months, you have asked Mia to buy things for you 12 times]], including clothes, household items and [[two pairs of classic white sneakers in size 24.5 cm]]. Every time, Mia bought the right item, size and quantity, and it arrived on time. Mia also knows your preferences well: you like simple white sneakers that are easy to match, and [[Mia chose both pairs based on your preferences.]] [[Now, when you need to buy something, you usually leave it to Mia.]]',
-      new: 'You often buy clothes and shoes online, and ShopNest is the shopping platform you use most. The platform has an AI shopping assistant, Mia. You just tell Mia what you want and your budget, and Mia chooses the item and places the order for you. [[However, you have always chosen and bought things yourself and have never used Mia.]]\n[[Over the past six months, you have placed 12 orders on this platform yourself]], including clothes, household items and [[two pairs of classic white sneakers in size 24.5 cm (you chose both pairs yourself)]]. Every time, you received the right item. [[Today you want to give Mia a try, and you are asking it to buy something for you for the first time.]]'
+      new: 'You often buy clothes and shoes online, and ShopNest is the shopping platform you use most. The platform has an AI shopping assistant, Mia. You just tell Mia what you want and your budget, and Mia chooses the item and places the order for you. [[However, you have always chosen and bought things yourself and have never used Mia.]]\nOver the past six months, you have bought things on this platform 12 times, and [[you placed every order yourself]], including clothes, household items and [[two pairs of classic white sneakers in size 24.5 cm (you chose both pairs yourself)]]. Every time, you received the right item. [[Today you want to give Mia a try, and you are asking it to buy something for you for the first time.]]'
     },
     who: { q: 'Quick check: in this scenario, who placed your orders over the past six months?', opts: ['Mia ordered for me', 'I ordered myself'], ok: 'Correct. Please continue.', wrong: 'Not quite. Please check the order history above again (the "Ordered by" column).' },
     clickHint: 'This is your purchase history on ShopNest. Please open both shoe orders and check the shoe size and who placed each order.', viewBtn: 'View details ›', tableNote: 'Open both shoe orders to continue to the next page.', detailTitle: 'Order details',
@@ -96,6 +99,8 @@ const STORY = {
     refundTitle: 'Refund record', refundKV: ['Amount', 'NT$300 (15% of the price)', 'Status', 'Refunded to your account'],
     fixTitle: 'Size check settings', fixKV: ['Shoe size', '24.5 cm (locked)', 'Check before ordering', 'On', 'Applies to', 'All future shoe orders'],
     fixNote: 'Before ordering, Mia checks the order size against this setting. If they don\'t match, the order is not sent.',
+    sumTitle: 'What Mia did this time', sumEx: 'Free exchange',
+    sumCash: ['Refunded 15% (NT$300)', 'No refund'], sumFix: ['Locked 24.5 cm; will check the size before every future order', 'No size lock'],
     viewRec: 'View records', viewRecHint: 'Please tap the button below to view Mia\'s records.',
     trackTitle: 'Exchange progress', track: ['Problem reported', 'Pickup scheduled', 'New pair to ship'], trackNote: 'A courier will pick up the shoes within two days; the new pair ships within one business day of receiving them.',
     refundBig: 'Refunded to your account', refundSub: '15% of the price',

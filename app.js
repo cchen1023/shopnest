@@ -104,7 +104,7 @@ const reviewing = () => S.step < (S.maxStep || 0) && S.step >= LOCK_FROM && FLOW
 // 12/23 老師討論後：情境前（pre）、T0、T1、T2 四頁送出後鎖住，不能再回去修改，避免看到後面的情境後回頭改答案
 // 這四頁上方顯示提醒，按鈕改為「確認送出，下一頁」；上一頁如果會回到這四頁，就不顯示上一頁按鈕
 // 12/24：網站版本（每次改題目都要更新，並同步 index.html 的 ?v=）；1224d＝專家審查版
-const VERSION = '1225h';
+const VERSION = '1228a';   // 12/28：初客紅字、MC1、RCM 選項、補救摘要框
 const LOCKED = ['pre', 't0', 't1', 't2'];
 const backBtn = () => S.step >= FIRST_BACK && !LOCKED.includes(FLOW[S.step - 1]) ? `<button class="btn alt" id="bk">${esc(U().back)}</button>` : '';
 // 12/20：題目一作答就移除紅框（原本要再按一次「下一頁」才會消失）
@@ -262,7 +262,7 @@ function reviewScene(id) {
     let msg = L.basic;
     if (S.rec === 'cash') msg += '\n\n' + L.cash;
     if (S.rec === 'fix') msg += '\n\n' + L.fix;
-    body = `<p style="white-space:pre-line">${mkr(msg)}</p>${kv(L.exKV)}`
+    body = sumBox(L) + `<p style="white-space:pre-line">${mkr(msg)}</p>${kv(L.exKV)}`   // 12/28：回看頁也顯示摘要框
       + (S.rec === 'cash' ? kv(L.refundKV) : '') + (S.rec === 'fix' ? kv(L.fixKV) + `<p class="note">${esc(L.fixNote)}</p>` : '');
   }
   app.innerHTML = `<div class="sv fade"><div class="hintbar">${esc(U().reviewNote)}</div><div class="card">${body}</div>
@@ -478,6 +478,14 @@ function scene2() {
   }
 }
 
+/* 12/28：補救摘要框（A 版）：三組都顯示「免費換貨／退款／尺寸鎖定」三格，有的打勾、沒有的灰色 */
+function sumBox(L) {
+  const row = (ok, t) => `<div class="sbx ${ok ? 'y' : 'n'}">${ok ? '✓' : '✕'} ${esc(t)}</div>`;
+  return `<div class="card fade sumbox"><h2>${esc(L.sumTitle)}</h2>${row(true, L.sumEx)}`
+    + row(S.rec === 'cash', L.sumCash[S.rec === 'cash' ? 0 : 1])
+    + row(S.rec === 'fix', L.sumFix[S.rec === 'fix' ? 0 : 1]) + `</div>`;
+}
+
 /* ========== 10. 情境第三段：補救（基本／現金／具體修正） ========== */
 function scene3() {
   const L = STORY[S.lang];
@@ -503,7 +511,7 @@ function scene3() {
   const showRecords = () => {
     S.ev.s3_view = 1;                                    // 記錄受試者有點開處理紀錄
     actions([]);
-    $('page').innerHTML = track + extra;
+    $('page').innerHTML = sumBox(L) + track + extra;   // 12/28：摘要框放最上方
     if (S.rec === 'cash') {                              // 退款金額從 0 跳到 300
       setTimeout(() => { let v = 0; const t = setInterval(() => { v = Math.min(300, v + 15); const el = $('amt'); if (el) el.textContent = 'NT$' + v; if (v >= 300) clearInterval(t); }, 40); }, 2600);
     }
@@ -512,7 +520,7 @@ function scene3() {
   say('u', L.report, 0)
     .then(() => say('m', msg, 1400))
     .then(() => {
-      $('page').innerHTML = `<div class="card fade"><p>${esc(L.viewRecHint)}</p><button class="btn" id="vr">${esc(L.viewRec)}</button></div>`;
+      $('page').innerHTML = sumBox(L) + `<div class="card fade"><p>${esc(L.viewRecHint)}</p><button class="btn" id="vr">${esc(L.viewRec)}</button></div>`;
       $('vr').onclick = showRecords;
       actions([[L.viewRec, showRecords]]);
     });
