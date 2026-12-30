@@ -14,7 +14,8 @@ const CONTACT = 'chienyuwang@g.ncu.edu.tw';      // ← 研究者聯絡信箱，
 const GROUPS = ['new-basic', 'new-cash', 'new-fix', 'reg-basic', 'reg-cash', 'reg-fix'];
 // 頁面順序
 // 12/16：篩選題與基本資料合併成同一頁（screen），放在情境之前
-const FLOW = ['lang', 'consent', 'screen', 'pre', 's1', 't0', 's2', 't1', 's3', 't2', 't3', 'checks', 'end'];
+// 12/31 許老師：結尾檢核頁（checks）的題目移到各情境之後，流程拿掉 checks
+const FLOW = ['lang', 'consent', 'screen', 'pre', 's1', 't0', 's2', 't1', 's3', 't2', 't3', 'end'];
 // 沒有填 SCRIPT_URL，或網址最後是 #preview，就是預覽模式
 const PREVIEW = !SCRIPT_URL || location.hash.startsWith('#preview');
 // 12/30：前測收齊，暫停收件。改成 false 就會重新開放；預覽版（#preview）不受影響
@@ -30,7 +31,7 @@ const UI = {
       '你好！這是國立中央大學 IMBA 碩士論文的研究問卷，主題是消費者使用 AI 購物助理的經驗。',
       '問卷大約需要 10 分鐘。過程中你會看到一個購物網站的情境，並親自操作幾個步驟，之後回答一些問題。答案沒有對錯，請依照你真實的感受作答。部分題目頁按下「確認送出」後就無法返回修改，請看清楚再作答。',
       '你的作答資料將予以保密，只有研究者與指導教授可以看到，僅用於本碩士論文及相關學術發表，並以整體統計結果呈現，不會單獨呈現任何個人的回答。資料將保存至論文完成後五年，之後刪除。',  // 12/16：匿名改為保密；12/31：補誰能看到、保存年限
-      '抽獎：問卷最後可自由選擇是否留下電子郵件參加抽獎。收件結束後兩週內，將抽出 20 位，各贈全家便利商店 100 元虛擬禮物卡，以電子郵件寄送。完整且認真作答的問卷才具抽獎資格；重複填答或明顯未認真作答者不列入。信箱只用於抽獎通知，抽獎結束後即刪除。',  // 12/31 第三階段新增
+      '[[🎁 抽獎：完成有效問卷，即可參加抽獎，共抽出 20 位，各贈全家便利商店 100 元虛擬禮物卡！]]收件結束後兩週內抽出，以電子郵件寄送。完整且認真作答的問卷才算有效；重複填答或明顯未認真作答者不列入。問卷最後可自由選擇是否留下電子郵件參加抽獎，信箱只用於抽獎通知，抽獎結束後即刪除。',  // 12/31 第三階段新增；[[ ]] 內顯示紅字粗體
       '參與完全自願，你可以隨時關閉網頁停止作答，不會有任何不利影響。問卷沒有記錄你的姓名，送出後無法辨認哪一份是你的，因此送出後無法撤回。'   // 12/31：補送出後無法撤回
     ],
     // 研究者與指導教授（顯示在研究說明頁最下方）
@@ -52,7 +53,7 @@ const UI = {
       'Hello! This survey is part of a master’s thesis at the IMBA program, National Central University, Taiwan. It is about consumers’ experiences with AI shopping assistants.',
       'The survey takes about 10 minutes. You will see a scenario on a shopping website, try a few steps yourself, and answer some questions. There are no right or wrong answers; please answer based on how you really feel. On some pages, once you click “Submit and continue,” you cannot go back to change your answers, so please read carefully.',
       'Your answers will be kept confidential. Only the researcher and the advisor can see them. They will be used only for this master’s thesis and related academic publications, reported only as group-level statistics. The data will be kept for five years after the thesis is completed and then deleted.',
-      'Prize draw: at the end, you may choose to leave your email to enter a prize draw. Within two weeks after data collection ends, 20 winners will be drawn, and each will receive a FamilyMart NT$100 e-gift card by email. Only complete and careful responses are eligible; duplicate or clearly careless responses are not included. Your email will be used only to contact winners and will be deleted after the draw.',
+      '[[🎁 Prize draw: complete a valid response to enter a draw for 20 FamilyMart NT$100 e-gift cards!]] Winners will be drawn within two weeks after data collection ends and contacted by email. Only complete and careful responses are valid; duplicate or clearly careless responses are not included. At the end, you may choose to leave your email to enter the draw. Your email will be used only to contact winners and will be deleted after the draw.',
       'Taking part is completely voluntary. You may close the page and stop at any time without any consequences. The survey does not record your name, so once you submit, your response cannot be identified or withdrawn.'
     ],
     team: ['Researcher: Chien-Yu Wang, IMBA master’s student, National Central University', 'Advisor: Prof. Allen Hsu'],
@@ -108,7 +109,7 @@ const reviewing = () => S.step < (S.maxStep || 0) && S.step >= LOCK_FROM && FLOW
 // 12/23 老師討論後：情境前（pre）、T0、T1、T2 四頁送出後鎖住，不能再回去修改，避免看到後面的情境後回頭改答案
 // 這四頁上方顯示提醒，按鈕改為「確認送出，下一頁」；上一頁如果會回到這四頁，就不顯示上一頁按鈕
 // 12/24：網站版本（每次改題目都要更新，並同步 index.html 的 ?v=）；1224d＝專家審查版
-const VERSION = '1231a';   // 12/31 第三階段：MC2 選擇題、補救頁確認題＋進度條、摘要框、RC3 移位、同意頁、取號重試（仍暫停收件）   // 12/30：前測收齊，暫停收件   // 12/28：初客紅字、MC1、RCM 選項、補救摘要框
+const VERSION = '1231d';   // 12/31：RESP1、RE1 加題幹      // 12/31 許老師：檢核題移到各情境之後、刪 RC3      // 12/31：同意頁抽獎改紅字      // 12/31 第三階段：MC2 選擇題、補救頁確認題＋進度條、摘要框、RC3 移位、同意頁、取號重試（仍暫停收件）   // 12/30：前測收齊，暫停收件   // 12/28：初客紅字、MC1、RCM 選項、補救摘要框
 const LOCKED = ['pre', 't0', 't1', 't2'];
 const backBtn = () => S.step >= FIRST_BACK && !LOCKED.includes(FLOW[S.step - 1]) ? `<button class="btn alt" id="bk">${esc(U().back)}</button>` : '';
 // 12/20：題目一作答就移除紅框（原本要再按一次「下一頁」才會消失）
@@ -116,7 +117,7 @@ document.addEventListener('input', e => { const q = e.target.closest && e.target
 const bindBack = () => { const b = $('bk'); if (b) b.onclick = back; };
 
 /* 12/30：進度條下方顯示「第幾部分／共 5 部分」；語言、說明、篩選、結束頁不顯示 */
-const STAGE = { pre: 1, s1: 2, t0: 2, s2: 3, t1: 3, s3: 4, t2: 4, t3: 5, checks: 5 };
+const STAGE = { pre: 1, s1: 2, t0: 2, s2: 3, t1: 3, s3: 4, t2: 4, t3: 5 };
 const STAGE_NAME = { zh: ['', '基本問題', '情境一：你和 Mia', '情境二：請 Mia 買鞋', '情境三：Mia 的處理', '最後幾題'],
                      en: ['', 'Basic questions', 'Scenario 1: You and Mia', 'Scenario 2: Asking Mia to buy shoes', 'Scenario 3: How Mia handled it', 'Final questions'] };
 function showStage() {
@@ -304,7 +305,7 @@ function pageLang() {
 function pageConsent() {
   const u = U();
   app.innerHTML = `<div class="sv fade"><h1>${esc(u.consentTitle)}</h1><div class="box">
-    ${u.consent.map(p => `<p>${esc(p)}</p>`).join('')}
+    ${u.consent.map(p => `<p>${mkr(p)}</p>`).join('')}
     <p>${u.team.map(esc).join('<br>')}${CONTACT ? `<br>${esc(u.contact)}${esc(CONTACT)}` : ''}</p></div>
     <div class="nav"><span class="msg" id="cmsg"></span><button class="btn alt" id="no">${esc(u.decline)}</button><button class="btn" id="ok">${esc(u.agree)}</button></div></div>`;
   $('no').onclick = () => pageEnd('declined');

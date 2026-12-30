@@ -68,6 +68,14 @@ const PAGES = {
   t0: {
     title: { zh: '請依照剛才的情境回答', en: 'Please answer based on the scenario you just read' },
     items: [
+      // 12/31 許老師：以下檢核題從結尾檢核頁移到這裡
+      // 12/31 第三階段新增：互動次數改成選擇題（1 = 有，很多次 → 熟客答對；2 = 沒有，第一次 → 初客答對）
+      { code: 'MC2', type: 'choice', jump: 's1',
+        zh: '在剛才的情境中，Mia 之前有幫你代購過東西嗎？（忘記的話，可以點下方按鈕回去看）',   // 12/31：移到情境 1 之後，還沒買小白鞋，拿掉「今天買小白鞋之前」
+        en: 'In the scenario you just read, had Mia ever bought anything for you before? (If you do not remember, click the button below to look again.)',
+        opts: { zh: ['有，Mia 已經幫我代購過很多次', '沒有，今天是我第一次請 Mia 代購'],
+                en: ['Yes, Mia had already bought things for me many times', 'No, today was the first time I asked Mia to buy something for me'] } },
+      { code: 'PF1', type: 'likert', zh: '在情境中，我很熟悉在 ShopNest 上挑選商品和下單的流程。', en: 'In the scenario, I was familiar with choosing products and placing orders on ShopNest.' },
       // 互動歷史檢核（12/20 改版）：熟客、初客都能回答；改寫自 Komiak & Benbasat (2006, p. 950)
       // 12/23：加共同題幹（不寫「熟悉程度」，避免提示受試者這題在檢查什麼）
       // 12/25 孟涵老師意見：初客不知道沒用過也能作答，題幹補充說明（紅字）
@@ -119,7 +127,15 @@ const PAGES = {
       { code: 'ST4', type: 'likert', zh: 'Mia 買錯尺寸的原因，很可能會經常出現。', en: 'It is very likely that the cause of Mia buying the wrong size will occur frequently.' },
       { code: 'ST5', type: 'likert', zh: '類似買錯尺寸的情況，以後很可能會再發生在 Mia 身上。', en: 'It is likely that a situation like buying the wrong size could occur again with Mia.' },
       { code: 'ST6', type: 'likert', zh: '以後用 Mia 代購，很可能還會遇到買錯尺寸這種錯誤。', en: 'In the future, I am likely to experience this kind of mistake (buying the wrong size) from Mia again.' },
-      ...et('T1')
+      ...et('T1'),
+      // 12/31 許老師：以下檢核題從結尾檢核頁移到這裡
+      { code: 'RESP1', type: 'likert', group: { zh: '最後，想一想這次買錯尺寸這件事：', en: 'Finally, think about the wrong-size mistake this time:' },   // 12/31：移到 T1 最後，加題幹，避免接在情感信任題幹下面
+        zh: '這次買錯尺寸，主要是 Mia 的責任。', en: "Buying the wrong size this time was mainly Mia's responsibility." },
+      // 失誤嚴重度：Hess et al. (2003, p. 143)，語意差異量表；SEV2 為反向題
+      { code: 'SEV1', type: 'sd', group: { zh: '你覺得 Mia 這次買錯尺寸是什麼樣的問題？以下三組形容，請各選一個數字。', en: "How would you describe Mia's mistake? Please answer each of the three pairs below." }, zh: '輕微的問題 ↔ 嚴重的問題', en: 'Mild problem ↔ Severe problem', left: { zh: '輕微的問題', en: 'Mild problem' }, right: { zh: '嚴重的問題', en: 'Severe problem' } },
+      // 12/25 孟涵老師意見：「重大」和「重要」受試者分不清；依 Hess et al. (2003, p. 143) 原文 Major/Significant 都是嚴重程度，中文改為「大」「不容忽視」
+      { code: 'SEV2', type: 'sd', r: true, zh: '大問題 ↔ 小問題', en: 'Major problem ↔ Minor problem', left: { zh: '大問題', en: 'Major problem' }, right: { zh: '小問題', en: 'Minor problem' } },
+      { code: 'SEV3', type: 'sd', zh: '微不足道的問題 ↔ 不容忽視的問題', en: 'Insignificant problem ↔ Significant problem', left: { zh: '微不足道的問題', en: 'Insignificant problem' }, right: { zh: '不容忽視的問題', en: 'Significant problem' } }
     ]
   },
 
@@ -128,6 +144,12 @@ const PAGES = {
     title: { zh: '看完 Mia 的處理之後，你的感受和想法是？', en: "After reading Mia's response, how do you feel and what do you think?" },
     // 12/25：T2 頁首說明已併入情感信任題幹（ET_STEM.T2），這裡不再另外顯示
     items: [
+      // 12/31 許老師：以下檢核題從結尾檢核頁移到這裡
+      // 12/28：選項三原本寫「尺寸核對」，和基本訊息的「沒有再核對尺寸」同字，基本組易誤選；改用具體修正訊息的「鎖定、比對」
+      // 12/23 新增：補救辨識改為單選題，取代 RC1、RC2（1 = 基本、2 = 現金、3 = 具體修正）
+      { code: 'RCM', type: 'choice', zh: 'Mia 這次是怎麼處理尺寸錯誤的？（忘記的話，可以點下方按鈕回去看）', en: 'How did Mia handle the wrong size this time? (If you do not remember, click the button below to look again.)', jump: 's3',
+        opts: { zh: ['道歉，並免費換貨（沒有其他處理）', '道歉，免費換貨，並退還 15% 的鞋款（NT$300）', '道歉，免費換貨，並鎖定你的尺寸，之後下單前都會比對'],
+                en: ['Apologized and gave a free exchange (nothing else)', 'Apologized, gave a free exchange, and refunded 15% of the price (NT$300)', 'Apologized, gave a free exchange, and locked your size so it will be checked before every future order'] } },
       ...et('T2'),
       // 分配公平：Holloway et al. (2009)
       { code: 'DJ1', type: 'likert', zh: '我認為 Mia 對這個問題找到了合適的解決方式。', en: 'I believe that Mia provided an appropriate solution to the problem.' },   // 12/24 專家意見：對應中文「合適的」
@@ -140,7 +162,11 @@ const PAGES = {
       { code: 'ST3_T2', type: 'likert', zh: '買錯尺寸這個問題的原因很可能只是暫時解決（之後還會再發生）。', en: 'It is very likely that the cause of the wrong-size problem has only been solved temporarily (it will happen again).' },
       { code: 'ST4_T2', type: 'likert', zh: 'Mia 買錯尺寸的原因，很可能會經常出現。', en: 'It is very likely that the cause of Mia buying the wrong size will occur frequently.' },
       { code: 'ST5_T2', type: 'likert', zh: '類似買錯尺寸的情況，以後很可能會再發生在 Mia 身上。', en: 'It is likely that a situation like buying the wrong size could occur again with Mia.' },
-      { code: 'ST6_T2', type: 'likert', zh: '以後用 Mia 代購，很可能還會遇到買錯尺寸這種錯誤。', en: 'In the future, I am likely to experience this kind of mistake (buying the wrong size) from Mia again.' }
+      { code: 'ST6_T2', type: 'likert', zh: '以後用 Mia 代購，很可能還會遇到買錯尺寸這種錯誤。', en: 'In the future, I am likely to experience this kind of mistake (buying the wrong size) from Mia again.' },
+      // 12/31 許老師：以下檢核題從結尾檢核頁移到這裡
+      { code: 'RE1', type: 'likert', group: { zh: '最後，關於整個購物情境：', en: 'Finally, about the whole shopping scenario:' },   // 12/31：移到 T2 最後，加題幹，避免接在「以後的情況」題幹下面
+        zh: '我能想像自己身處這個情境。', en: 'I could imagine myself in this scenario.' },
+      { code: 'RE2', type: 'likert', zh: '這個情境在現實生活中可能發生。', en: 'This scenario could happen in real life.' }
     ]
   },
 
@@ -167,16 +193,13 @@ const PAGES = {
   },
 
   // 結尾檢核
+  // 12/31 許老師：結尾檢核頁的題目都移到對應情境之後，這頁不再出現在流程中（只留停用的舊題）
   checks: {
     title: { zh: '最後幾個關於情境的問題', en: 'A few last questions about the scenario' },
     items: [
-      // 12/28：選項三原本寫「尺寸核對」，和基本訊息的「沒有再核對尺寸」同字，基本組易誤選；改用具體修正訊息的「鎖定、比對」
-      // 12/23 新增：補救辨識改為單選題，取代 RC1、RC2（1 = 基本、2 = 現金、3 = 具體修正）
-      { code: 'RCM', type: 'choice', zh: 'Mia 這次是怎麼處理尺寸錯誤的？（忘記的話，可以點下方按鈕回去看）', en: 'How did Mia handle the wrong size this time? (If you do not remember, click the button below to look again.)', jump: 's3',
-        opts: { zh: ['道歉，並免費換貨（沒有其他處理）', '道歉，免費換貨，並退還 15% 的鞋款（NT$300）', '道歉，免費換貨，並鎖定你的尺寸，之後下單前都會比對'],
-                en: ['Apologized and gave a free exchange (nothing else)', 'Apologized, gave a free exchange, and refunded 15% of the price (NT$300)', 'Apologized, gave a free exchange, and locked your size so it will be checked before every future order'] } },
       // 12/31 第三階段：RC3 從 T2 移到 RCM 後面（放在 T2 可能讓沒拿到退款的人以為有退款）
-      { code: 'RC3', type: 'likert', zh: '這次除了免費換貨，Mia 還退還了鞋款價格的 15%（NT$300）給我。', en: 'Besides the free exchange, Mia also refunded 15% of the shoe price (NT$300) to me this time.' },
+      { code: 'RC3', type: 'likert', hidden: true,   // 12/31 許老師：和 RCM 重疊，刪除
+        zh: '這次除了免費換貨，Mia 還退還了鞋款價格的 15%（NT$300）給我。', en: 'Besides the free exchange, Mia also refunded 15% of the shoe price (NT$300) to me this time.' },
       { code: 'RC1', type: 'yesno', hidden: true, zh: '除了免費換鞋（含免運費），Mia 還有退給你部分鞋款金額嗎？', en: 'Apart from the free exchange of the shoes (including free shipping), did Mia also refund part of the price of the shoes to you?' },
       { code: 'RC2', type: 'yesno', hidden: true, zh: 'Mia 有告訴你它已經新增下單前的尺寸核對嗎？', en: 'Did Mia tell you that it has added a size check before placing orders?' },
       // 12/24：改成填數字（熟客填 10 以上、初客填 0 算答對）；選項版的「1～5 次」容易讓人只數兩雙鞋
@@ -185,21 +208,6 @@ const PAGES = {
         min: 0, max: 99, unit: { zh: '次', en: 'times' },
         zh: '在情境中，在今天買小白鞋之前，Mia 幫你代購過幾次？（只算 Mia 幫你下單的，你自己下單的不算；沒有的話請填 0。忘記的話，可以點下方按鈕回去看）',
         en: 'In the scenario, before buying the white sneakers today, how many times had Mia bought something for you? (Count only orders Mia placed for you, not orders you placed yourself; enter 0 if none. If you do not remember, click the button below to look again.)', jump: 's1' },
-      // 12/31 第三階段新增：互動次數改成選擇題（1 = 有，很多次 → 熟客答對；2 = 沒有，第一次 → 初客答對）
-      { code: 'MC2', type: 'choice', jump: 's1',
-        zh: '在情境中，在今天買小白鞋之前，Mia 有幫你代購過東西嗎？（忘記的話，可以點下方按鈕回去看）',
-        en: 'In the scenario, before buying the white sneakers today, had Mia ever bought anything for you? (If you do not remember, click the button below to look again.)',
-        opts: { zh: ['有，Mia 已經幫我代購過很多次', '沒有，今天是我第一次請 Mia 代購'],
-                en: ['Yes, Mia had already bought things for me many times', 'No, today was the first time I asked Mia to buy something for me'] } },
-      { code: 'PF1', type: 'likert', zh: '在情境中，我很熟悉在 ShopNest 上挑選商品和下單的流程。', en: 'In the scenario, I was familiar with choosing products and placing orders on ShopNest.' },
-      { code: 'RESP1', type: 'likert', zh: '這次買錯尺寸，主要是 Mia 的責任。', en: "Buying the wrong size this time was mainly Mia's responsibility." },
-      { code: 'RE1', type: 'likert', zh: '我能想像自己身處這個情境。', en: 'I could imagine myself in this scenario.' },
-      { code: 'RE2', type: 'likert', zh: '這個情境在現實生活中可能發生。', en: 'This scenario could happen in real life.' },
-      // 失誤嚴重度：Hess et al. (2003, p. 143)，語意差異量表；SEV2 為反向題
-      { code: 'SEV1', type: 'sd', group: { zh: '你覺得 Mia 這次買錯尺寸是什麼樣的問題？以下三組形容，請各選一個數字。', en: "How would you describe Mia's mistake? Please answer each of the three pairs below." }, zh: '輕微的問題 ↔ 嚴重的問題', en: 'Mild problem ↔ Severe problem', left: { zh: '輕微的問題', en: 'Mild problem' }, right: { zh: '嚴重的問題', en: 'Severe problem' } },
-      // 12/25 孟涵老師意見：「重大」和「重要」受試者分不清；依 Hess et al. (2003, p. 143) 原文 Major/Significant 都是嚴重程度，中文改為「大」「不容忽視」
-      { code: 'SEV2', type: 'sd', r: true, zh: '大問題 ↔ 小問題', en: 'Major problem ↔ Minor problem', left: { zh: '大問題', en: 'Major problem' }, right: { zh: '小問題', en: 'Minor problem' } },
-      { code: 'SEV3', type: 'sd', zh: '微不足道的問題 ↔ 不容忽視的問題', en: 'Insignificant problem ↔ Significant problem', left: { zh: '微不足道的問題', en: 'Insignificant problem' }, right: { zh: '不容忽視的問題', en: 'Significant problem' } },
     ]
   },
 
