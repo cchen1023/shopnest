@@ -29,8 +29,9 @@ const UI = {
     consent: [
       '你好！這是國立中央大學 IMBA 碩士論文的研究問卷，主題是消費者使用 AI 購物助理的經驗。',
       '問卷大約需要 10 分鐘。過程中你會看到一個購物網站的情境，並親自操作幾個步驟，之後回答一些問題。答案沒有對錯，請依照你真實的感受作答。部分題目頁按下「確認送出」後就無法返回修改，請看清楚再作答。',
-      '你的作答資料將予以保密，僅用於本碩士論文及相關學術發表，並以整體統計結果呈現，不會單獨呈現任何個人的回答。問卷最後可自由選擇是否留下電子郵件參加抽獎，信箱只用於抽獎通知，抽獎結束後即刪除。',  // 12/16：匿名改為保密
-      '參與完全自願，你可以隨時關閉網頁停止作答，不會有任何不利影響。'
+      '你的作答資料將予以保密，只有研究者與指導教授可以看到，僅用於本碩士論文及相關學術發表，並以整體統計結果呈現，不會單獨呈現任何個人的回答。資料將保存至論文完成後五年，之後刪除。',  // 12/16：匿名改為保密；12/31：補誰能看到、保存年限
+      '抽獎：問卷最後可自由選擇是否留下電子郵件參加抽獎。收件結束後兩週內，將抽出 20 位，各贈全家便利商店 100 元虛擬禮物卡，以電子郵件寄送。完整且認真作答的問卷才具抽獎資格；重複填答或明顯未認真作答者不列入。信箱只用於抽獎通知，抽獎結束後即刪除。',  // 12/31 第三階段新增
+      '參與完全自願，你可以隨時關閉網頁停止作答，不會有任何不利影響。問卷沒有記錄你的姓名，送出後無法辨認哪一份是你的，因此送出後無法撤回。'   // 12/31：補送出後無法撤回
     ],
     // 研究者與指導教授（顯示在研究說明頁最下方）
     team: ['研究者：國立中央大學 IMBA 碩士生 王芊渝', '指導教授：許文錦 教授'],
@@ -40,8 +41,8 @@ const UI = {
     declined: '你選擇不參加本研究，問卷到此結束，謝謝！',
     nextPage: '下一頁', sending: '資料儲存中，請稍候……',
     endTitle: '問卷完成，謝謝你的參與！', endText: '你的回答已經儲存。剛才的購物情境是為研究設計的虛構情境，ShopNest 與 Mia 並不存在。',
-    lottery: '如果想參加抽獎，請留下電子郵件（非必填）。信箱會和作答資料分開儲存，無法對應到你的答案。', lotterySend: '登記抽獎', lotteryOk: '已登記，謝謝！', lotteryBad: '請輸入正確的電子郵件格式，例如 name@gmail.com。',
-    saveFail: '資料傳送可能沒有成功。請不要關閉網頁，按下方按鈕再試一次。', retry: '再試一次'
+    lottery: '如果想參加抽獎（20 位，各贈全家 100 元虛擬禮物卡），請留下電子郵件（非必填）。信箱會和作答資料分開儲存，無法對應到你的答案。', lotterySend: '登記抽獎', lotteryOk: '已登記，謝謝！', lotteryBad: '請輸入正確的電子郵件格式，例如 name@gmail.com。',
+    assignFail: '連線不穩，請再按一次「同意並開始」。', saveFail: '資料傳送可能沒有成功。請不要關閉網頁，按下方按鈕再試一次。', retry: '再試一次'
   },
   en: {
     next: 'Next', back: 'Back', lockNext: 'Submit and continue ›', cfmText: 'After you submit, you cannot come back to change your answers on this page. Are you sure you want to submit?', cfmNo: 'Let me check again', cfmYes: 'Submit', lockNote: '⚠ After you click “Submit and continue,” you cannot come back to change your answers on this page. Please make sure each answer reflects how you really feel.', reviewNote: 'Your answers on this page have been submitted and can be viewed but not changed.', reviewScene: 'This is the scenario you just saw. You can look at it again, but you cannot redo it.', jumpTo: { s1: 'See Scenario 1/3 ›', s3: 'See Scenario 3/3 ›' }, returnQ: '‹ Back to the questions', yes: 'Yes', no: 'No', agree: 'I agree, start', decline: 'I do not agree',
@@ -50,8 +51,9 @@ const UI = {
     consent: [
       'Hello! This survey is part of a master’s thesis at the IMBA program, National Central University, Taiwan. It is about consumers’ experiences with AI shopping assistants.',
       'The survey takes about 10 minutes. You will see a scenario on a shopping website, try a few steps yourself, and answer some questions. There are no right or wrong answers; please answer based on how you really feel. On some pages, once you click “Submit and continue,” you cannot go back to change your answers, so please read carefully.',
-      'Your answers will be kept confidential and used only for this master’s thesis and related academic publications, reported only as group-level statistics. At the end, you may choose to leave your email to enter a prize draw; it will be used only to contact winners and deleted after the draw.',
-      'Taking part is completely voluntary. You may close the page and stop at any time without any consequences.'
+      'Your answers will be kept confidential. Only the researcher and the advisor can see them. They will be used only for this master’s thesis and related academic publications, reported only as group-level statistics. The data will be kept for five years after the thesis is completed and then deleted.',
+      'Prize draw: at the end, you may choose to leave your email to enter a prize draw. Within two weeks after data collection ends, 20 winners will be drawn, and each will receive a FamilyMart NT$100 e-gift card by email. Only complete and careful responses are eligible; duplicate or clearly careless responses are not included. Your email will be used only to contact winners and will be deleted after the draw.',
+      'Taking part is completely voluntary. You may close the page and stop at any time without any consequences. The survey does not record your name, so once you submit, your response cannot be identified or withdrawn.'
     ],
     team: ['Researcher: Chien-Yu Wang, IMBA master’s student, National Central University', 'Advisor: Prof. Allen Hsu'],
     contact: 'Researcher’s email: ',
@@ -60,8 +62,8 @@ const UI = {
     declined: 'You chose not to take part in this study. The survey ends here. Thank you!',
     nextPage: 'Next', sending: 'Saving your answers…',
     endTitle: 'All done. Thank you for taking part!', endText: 'Your answers have been saved. The shopping scenario was designed for this study; ShopNest and Mia do not exist.',
-    lottery: 'If you would like to enter the prize draw, leave your email (optional). It is stored separately from your answers and cannot be linked to them.', lotterySend: 'Enter the draw', lotteryOk: 'Entered. Thank you!', lotteryBad: 'Please enter a valid email address, e.g., name@gmail.com.',
-    saveFail: 'Your answers may not have been sent. Please keep this page open and try again.', retry: 'Try again'
+    lottery: 'If you would like to enter the prize draw (20 winners, a FamilyMart NT$100 e-gift card each), leave your email (optional). It is stored separately from your answers and cannot be linked to them.', lotterySend: 'Enter the draw', lotteryOk: 'Entered. Thank you!', lotteryBad: 'Please enter a valid email address, e.g., name@gmail.com.',
+    assignFail: 'The connection is unstable. Please click “I agree, start” again.', saveFail: 'Your answers may not have been sent. Please keep this page open and try again.', retry: 'Try again'
   }
 };
 
@@ -106,7 +108,7 @@ const reviewing = () => S.step < (S.maxStep || 0) && S.step >= LOCK_FROM && FLOW
 // 12/23 老師討論後：情境前（pre）、T0、T1、T2 四頁送出後鎖住，不能再回去修改，避免看到後面的情境後回頭改答案
 // 這四頁上方顯示提醒，按鈕改為「確認送出，下一頁」；上一頁如果會回到這四頁，就不顯示上一頁按鈕
 // 12/24：網站版本（每次改題目都要更新，並同步 index.html 的 ?v=）；1224d＝專家審查版
-const VERSION = '1230c';   // 12/30：前測收齊，暫停收件   // 12/28：初客紅字、MC1、RCM 選項、補救摘要框
+const VERSION = '1231a';   // 12/31 第三階段：MC2 選擇題、補救頁確認題＋進度條、摘要框、RC3 移位、同意頁、取號重試（仍暫停收件）   // 12/30：前測收齊，暫停收件   // 12/28：初客紅字、MC1、RCM 選項、補救摘要框
 const LOCKED = ['pre', 't0', 't1', 't2'];
 const backBtn = () => S.step >= FIRST_BACK && !LOCKED.includes(FLOW[S.step - 1]) ? `<button class="btn alt" id="bk">${esc(U().back)}</button>` : '';
 // 12/20：題目一作答就移除紅框（原本要再按一次「下一頁」才會消失）
@@ -304,11 +306,16 @@ function pageConsent() {
   app.innerHTML = `<div class="sv fade"><h1>${esc(u.consentTitle)}</h1><div class="box">
     ${u.consent.map(p => `<p>${esc(p)}</p>`).join('')}
     <p>${u.team.map(esc).join('<br>')}${CONTACT ? `<br>${esc(u.contact)}${esc(CONTACT)}` : ''}</p></div>
-    <div class="nav"><button class="btn alt" id="no">${esc(u.decline)}</button><button class="btn" id="ok">${esc(u.agree)}</button></div></div>`;
+    <div class="nav"><span class="msg" id="cmsg"></span><button class="btn alt" id="no">${esc(u.decline)}</button><button class="btn" id="ok">${esc(u.agree)}</button></div></div>`;
   $('no').onclick = () => pageEnd('declined');
   $('ok').onclick = async () => {
     $('ok').disabled = true;
-    if (!S.group) await assign();
+    // 12/31：向後端取號失敗時，不再自行隨機分組（前測 R01 就是這樣沒有編號），改請受試者再按一次
+    if (!S.group && !(await assign())) {
+      $('ok').disabled = false;
+      $('cmsg').textContent = u.assignFail;
+      return;
+    }
     next();
   };
 }
@@ -323,16 +330,20 @@ function pageScreen() {
 /* ========== 6. 隨機分組 ==========
    正式施測：向 Apps Script 要「目前人數最少」的組別；連不上就隨機。
    預覽模式：用預覽列選的組別，沒選就隨機。 */
+// 12/31 第三階段：取號失敗時自動重試 3 次（間隔 2 秒），仍失敗就回傳 false，由同意頁請受試者再按一次
+// 正式施測不再自行隨機分組，避免出現沒有編號、也沒有被後端平衡到的樣本
 async function assign() {
-  if (!PREVIEW) {
+  if (PREVIEW) { setGroup(GROUPS[Math.floor(Math.random() * GROUPS.length)]); S.ev.assign = 'random'; return true; }
+  for (let i = 1; i <= 3; i++) {
+    S.ev.assign_tries = (S.ev.assign_tries || 0) + 1;   // 記錄總共試了幾次
     try {
       const r = await fetch(SCRIPT_URL + '?action=assign&id=' + S.id);
       const j = await r.json();
-      if (GROUPS.includes(j.group)) { setGroup(j.group); S.no = j.no || ''; S.ev.assign = 'server'; return; }  // 12/20：S.no 受試者編號
-    } catch (e) { /* 連線失敗就改用隨機 */ }
+      if (GROUPS.includes(j.group)) { setGroup(j.group); S.no = j.no || ''; S.ev.assign = 'server'; return true; }  // 12/20：S.no 受試者編號
+    } catch (e) { /* 連線失敗：等 2 秒再試 */ }
+    if (i < 3) await wait(2000);
   }
-  setGroup(GROUPS[Math.floor(Math.random() * GROUPS.length)]);
-  S.ev.assign = 'random';
+  return false;
 }
 
 /* ========== 7. 情境頁共用外框 ========== */
@@ -509,8 +520,37 @@ function sumBox(L) {
 }
 
 /* ========== 10. 情境第三段：補救（基本／現金／具體修正） ========== */
+// 12/31 第三階段：補救頁至少要停留 READ_MS 才會出現兩題確認（取代「強迫回看」的做法）
+const READ_MS = 20000;
+// 兩題當場確認：Q1 有沒有多退 NT$300（現金組答「有」）、Q2 有沒有鎖定尺寸（具體修正組答「有」）
+// 答錯會提示再看一次，要兩題都答對才出現下一頁；記錄每題答了幾次（ck1_tries、ck2_tries）
+function recCheck() {
+  const C = STORY[S.lang].ck;
+  const right = { ck1: S.rec === 'cash' ? 0 : 1, ck2: S.rec === 'fix' ? 0 : 1 };   // 0 = 有、1 = 沒有
+  const done = {};
+  const d = document.createElement('div'); d.className = 'box fade'; d.id = 'ck';
+  d.innerHTML = ['ck1', 'ck2'].map((k, n) => `<div class="ckq" data-k="${k}"><p><b>${esc(n ? C.q2 : C.q1)}</b></p>
+    <div class="sl" style="grid-template-columns:1fr 1fr">${C.opts.map((o, i) => `<button class="btn alt" data-i="${i}">${esc(o)}</button>`).join('')}</div>
+    <p class="okc" id="${k}msg"></p></div>`).join('');
+  d.querySelectorAll('.ckq').forEach(q => {
+    const k = q.dataset.k;
+    q.querySelectorAll('button').forEach(b => b.onclick = () => {
+      S.ev[k + '_tries'] = (S.ev[k + '_tries'] || 0) + 1;
+      const ok = Number(b.dataset.i) === right[k], m = $(k + 'msg');
+      if (S.ev[k + '_tries'] === 1) S.ev[k + '_first'] = ok ? 1 : 0;   // 第一次就答對＝1
+      if (!ok) { m.style.color = 'var(--bad, #c0392b)'; m.textContent = C.wrong; return; }
+      q.querySelectorAll('button').forEach(x => x.disabled = true);
+      b.classList.remove('alt');                                        // 標出選了哪一個
+      m.style.color = ''; m.textContent = C.ok; done[k] = 1;
+      if (done.ck1 && done.ck2) doneCard();
+    });
+  });
+  $('page').appendChild(d);
+  d.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
 function scene3() {
-  const L = STORY[S.lang];
+  const L = STORY[S.lang], t0 = Date.now();   // 12/31：t0 用來計算補救頁停留時間
   shopFrame(L.p3brief, true);
   let msg = L.basic;
   if (S.rec === 'cash') msg += '\n\n' + L.cash;
@@ -533,11 +573,21 @@ function scene3() {
   const showRecords = () => {
     S.ev.s3_view = 1;                                    // 記錄受試者有點開處理紀錄
     actions([]);
-    $('page').innerHTML = sumBox(L) + track + extra;   // 12/28：摘要框放最上方
+    // 12/31：閱讀進度條，跑完（從進入補救頁起至少 READ_MS）才出現兩題確認
+    const remain = Math.max(wait, READ_MS - (Date.now() - t0));
+    const bar = `<div class="card readbar"><p id="rbt">${esc(L.readBar)}</p><div class="rb"><i id="rbf"></i></div></div>`;
+    $('page').innerHTML = sumBox(L) + bar + track + extra;   // 12/28：摘要框放最上方
+    requestAnimationFrame(() => requestAnimationFrame(() => { const f = $('rbf'); if (f) { f.style.transition = `width ${remain}ms linear`; f.style.width = '100%'; } }));
     if (S.rec === 'cash') {                              // 退款金額從 0 跳到 300
       setTimeout(() => { let v = 0; const t = setInterval(() => { v = Math.min(300, v + 15); const el = $('amt'); if (el) el.textContent = 'NT$' + v; if (v >= 300) clearInterval(t); }, 40); }, 2600);
     }
-    setTimeout(() => { $('page').insertAdjacentHTML('beforeend', cards); doneCard(); }, wait);
+    const g = GEN;   // 已換頁就不再加東西
+    setTimeout(() => { if (g === GEN) $('page').insertAdjacentHTML('beforeend', cards); }, wait);
+    setTimeout(() => {
+      if (g !== GEN) return;
+      $('rbt').textContent = L.readDone; S.ev.s3_read_sec = Math.round((Date.now() - t0) / 1000);
+      recCheck();
+    }, remain);
   };
   say('u', L.report, 0)
     .then(() => say('m', msg, 1400))

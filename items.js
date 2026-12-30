@@ -140,8 +140,7 @@ const PAGES = {
       { code: 'ST3_T2', type: 'likert', zh: '買錯尺寸這個問題的原因很可能只是暫時解決（之後還會再發生）。', en: 'It is very likely that the cause of the wrong-size problem has only been solved temporarily (it will happen again).' },
       { code: 'ST4_T2', type: 'likert', zh: 'Mia 買錯尺寸的原因，很可能會經常出現。', en: 'It is very likely that the cause of Mia buying the wrong size will occur frequently.' },
       { code: 'ST5_T2', type: 'likert', zh: '類似買錯尺寸的情況，以後很可能會再發生在 Mia 身上。', en: 'It is likely that a situation like buying the wrong size could occur again with Mia.' },
-      { code: 'ST6_T2', type: 'likert', zh: '以後用 Mia 代購，很可能還會遇到買錯尺寸這種錯誤。', en: 'In the future, I am likely to experience this kind of mistake (buying the wrong size) from Mia again.' },
-      { code: 'RC3', type: 'likert', zh: '這次除了免費換貨，Mia 還退還了鞋款價格的 15%（NT$300）給我。', en: 'Besides the free exchange, Mia also refunded 15% of the shoe price (NT$300) to me this time.' }   // 12/24：寫明金額，避免沒拿到錢的人誤會
+      { code: 'ST6_T2', type: 'likert', zh: '以後用 Mia 代購，很可能還會遇到買錯尺寸這種錯誤。', en: 'In the future, I am likely to experience this kind of mistake (buying the wrong size) from Mia again.' }
     ]
   },
 
@@ -176,13 +175,22 @@ const PAGES = {
       { code: 'RCM', type: 'choice', zh: 'Mia 這次是怎麼處理尺寸錯誤的？（忘記的話，可以點下方按鈕回去看）', en: 'How did Mia handle the wrong size this time? (If you do not remember, click the button below to look again.)', jump: 's3',
         opts: { zh: ['道歉，並免費換貨（沒有其他處理）', '道歉，免費換貨，並退還 15% 的鞋款（NT$300）', '道歉，免費換貨，並鎖定你的尺寸，之後下單前都會比對'],
                 en: ['Apologized and gave a free exchange (nothing else)', 'Apologized, gave a free exchange, and refunded 15% of the price (NT$300)', 'Apologized, gave a free exchange, and locked your size so it will be checked before every future order'] } },
+      // 12/31 第三階段：RC3 從 T2 移到 RCM 後面（放在 T2 可能讓沒拿到退款的人以為有退款）
+      { code: 'RC3', type: 'likert', zh: '這次除了免費換貨，Mia 還退還了鞋款價格的 15%（NT$300）給我。', en: 'Besides the free exchange, Mia also refunded 15% of the shoe price (NT$300) to me this time.' },
       { code: 'RC1', type: 'yesno', hidden: true, zh: '除了免費換鞋（含免運費），Mia 還有退給你部分鞋款金額嗎？', en: 'Apart from the free exchange of the shoes (including free shipping), did Mia also refund part of the price of the shoes to you?' },
       { code: 'RC2', type: 'yesno', hidden: true, zh: 'Mia 有告訴你它已經新增下單前的尺寸核對嗎？', en: 'Did Mia tell you that it has added a size check before placing orders?' },
       // 12/24：改成填數字（熟客填 10 以上、初客填 0 算答對）；選項版的「1～5 次」容易讓人只數兩雙鞋
       // 12/28：初客常抄情境裡「自己下單 12 次」，改問「今天買小白鞋之前」並註明自己下單的不算
-      { code: 'MC1', type: 'number', min: 0, max: 99, unit: { zh: '次', en: 'times' },
+      { code: 'MC1', type: 'number', hidden: true,   // 12/31 第三階段：停用，改用 MC2 選擇題（前測很多人抄情境裡的數字）
+        min: 0, max: 99, unit: { zh: '次', en: 'times' },
         zh: '在情境中，在今天買小白鞋之前，Mia 幫你代購過幾次？（只算 Mia 幫你下單的，你自己下單的不算；沒有的話請填 0。忘記的話，可以點下方按鈕回去看）',
         en: 'In the scenario, before buying the white sneakers today, how many times had Mia bought something for you? (Count only orders Mia placed for you, not orders you placed yourself; enter 0 if none. If you do not remember, click the button below to look again.)', jump: 's1' },
+      // 12/31 第三階段新增：互動次數改成選擇題（1 = 有，很多次 → 熟客答對；2 = 沒有，第一次 → 初客答對）
+      { code: 'MC2', type: 'choice', jump: 's1',
+        zh: '在情境中，在今天買小白鞋之前，Mia 有幫你代購過東西嗎？（忘記的話，可以點下方按鈕回去看）',
+        en: 'In the scenario, before buying the white sneakers today, had Mia ever bought anything for you? (If you do not remember, click the button below to look again.)',
+        opts: { zh: ['有，Mia 已經幫我代購過很多次', '沒有，今天是我第一次請 Mia 代購'],
+                en: ['Yes, Mia had already bought things for me many times', 'No, today was the first time I asked Mia to buy something for me'] } },
       { code: 'PF1', type: 'likert', zh: '在情境中，我很熟悉在 ShopNest 上挑選商品和下單的流程。', en: 'In the scenario, I was familiar with choosing products and placing orders on ShopNest.' },
       { code: 'RESP1', type: 'likert', zh: '這次買錯尺寸，主要是 Mia 的責任。', en: "Buying the wrong size this time was mainly Mia's responsibility." },
       { code: 'RE1', type: 'likert', zh: '我能想像自己身處這個情境。', en: 'I could imagine myself in this scenario.' },

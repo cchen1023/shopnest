@@ -49,8 +49,13 @@ const STORY = {
     fixNote: '下單前，Mia 會先比對訂單尺寸與這裡的設定；不一致時不會送出訂單。',
     // 12/16 新增：s3 要先點「查看處理紀錄」才看得到紀錄與下一頁；三組都點一次，只差在動畫內容
     // 12/28：補救摘要框（A 版：三組都看到同樣三格，只差「有／沒有」），放在處理紀錄最上方
+    // 12/31 第三階段：摘要框中間格改成「多退 NT$300」，比較具體
+    // 12/31 第三階段：補救頁閱讀進度條＋兩題當場確認（答錯要重選，記錄答了幾次）
+    readBar: '請仔細閱讀 Mia 的處理，進度條跑完後會出現兩個小問題', readDone: '請回答下面兩個問題',
+    ck: { q1: '這次 Mia 有多退你 NT$300 嗎？', q2: 'Mia 有說之後下單前，會先鎖定你的尺寸再比對嗎？', opts: ['有', '沒有'],
+          wrong: '不對喔，請再看一次上方 Mia 的處理，再選一次。', ok: '答對了 ✓' },
     sumTitle: 'Mia 這次的處理', sumEx: '免費換貨',
-    sumCash: ['退還 15%（NT$300）', '沒有退還款項'], sumFix: ['鎖定 24.5 cm，之後下單前都會比對', '沒有鎖定尺寸'],
+    sumCash: ['多退 NT$300（鞋價的 15%）', '沒有多退 NT$300'], sumFix: ['鎖定 24.5 cm，之後下單前都會比對', '沒有鎖定尺寸'],
     viewRec: '查看處理紀錄', viewRecHint: '請點下方按鈕，查看 Mia 的處理紀錄。',
     // 12/16 改版：處理紀錄改成視覺化動畫（換貨進度條／退款金額／尺寸核對示範）
     trackTitle: '換貨進度', track: ['已回報問題', '到府收件已排定', '新鞋待寄出'], trackNote: '物流人員兩天內到府收件；收到原商品後一個工作天內寄出新鞋。',
@@ -99,8 +104,11 @@ const STORY = {
     refundTitle: 'Refund record', refundKV: ['Amount', 'NT$300 (15% of the price)', 'Status', 'Refunded to your account'],
     fixTitle: 'Size check settings', fixKV: ['Shoe size', '24.5 cm (locked)', 'Check before ordering', 'On', 'Applies to', 'All future shoe orders'],
     fixNote: 'Before ordering, Mia checks the order size against this setting. If they don\'t match, the order is not sent.',
+    readBar: 'Please read Mia\'s response carefully. Two short questions will appear when the bar is full.', readDone: 'Please answer the two questions below',
+    ck: { q1: 'Did Mia give you an extra refund of NT$300 this time?', q2: 'Did Mia say it will lock your size and check it before future orders?', opts: ['Yes', 'No'],
+          wrong: 'Not quite. Please look at Mia\'s response above again and choose again.', ok: 'Correct ✓' },
     sumTitle: 'What Mia did this time', sumEx: 'Free exchange',
-    sumCash: ['Refunded 15% (NT$300)', 'No refund'], sumFix: ['Locked 24.5 cm; will check the size before every future order', 'No size lock'],
+    sumCash: ['Extra refund of NT$300 (15% of the price)', 'No extra refund of NT$300'], sumFix: ['Locked 24.5 cm; will check the size before every future order', 'No size lock'],
     viewRec: 'View records', viewRecHint: 'Please tap the button below to view Mia\'s records.',
     trackTitle: 'Exchange progress', track: ['Problem reported', 'Pickup scheduled', 'New pair to ship'], trackNote: 'A courier will pick up the shoes within two days; the new pair ships within one business day of receiving them.',
     refundBig: 'Refunded to your account', refundSub: '15% of the price',
