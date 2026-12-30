@@ -256,7 +256,7 @@ function reviewScene(id) {
     app.innerHTML = S.snap[id];
     // 情境裡的按鈕都停用（只能看、不能重新操作）
     app.querySelectorAll('button').forEach(b => { b.disabled = true; });
-    const hint = `<div class="hintbar" style="margin:0 auto 8px">${esc(U().reviewScene)}</div>`;
+    const hint = `<div class="hintbar" style="margin:0 0 8px">${esc(U().reviewScene)}</div>`;
     const br = $('brief'); if (br) br.insertAdjacentHTML('afterbegin', hint); else app.insertAdjacentHTML('afterbegin', hint);
     const ret = S.returnTo != null;
     app.insertAdjacentHTML('beforeend', `<div class="sv"><div class="nav">${ret ? `<button class="btn" id="rt2">${esc(U().returnQ)}</button>` : `${backBtn()}<button class="btn" id="nx">${esc(U().next)}</button>`}</div></div>`);
@@ -604,9 +604,7 @@ function previewBar() {
   pv.innerHTML = `預覽模式：資料不會存檔、可以跳過題目
     <select id="pvg" aria-label="組別">${GROUPS.map(g => `<option value="${g}" ${g === S.group ? 'selected' : ''}>${names[g]}</option>`).join('')}</select>
     <select id="pvp" aria-label="跳到">${FLOW.map((f, i) => `<option value="${i}" ${i === S.step ? 'selected' : ''}>${i + 1}. ${f}</option>`).join('')}</select>`;
-  // 12/30：預覽時切換組別，先清掉舊組別存下的情境畫面（S.snap），並停止舊組別還在跑的對話動畫，
-  // 否則「再看一次」會顯示切換前那一組的內容。只影響預覽模式，正式作答不會執行這段
-  $('pvg').onchange = e => { setGroup(e.target.value); S.snap = {}; S.returnTo = null; S.maxStep = S.step; GEN++; render(); };
+  $('pvg').onchange = e => { setGroup(e.target.value); render(); };
   $('pvp').onchange = e => { if (!S.lang) S.lang = 'zh'; if (!S.group) setGroup($('pvg').value); go(Number(e.target.value)); };
 }
 
