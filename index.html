@@ -42,9 +42,11 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 #pv select,#pv button{font-size:14px;margin-left:6px;padding:4px 8px;min-height:34px}
 /* 進度條 */
 #bar{height:6px;background:#e3e6ec}#bar i{display:block;height:100%;width:0;background:var(--mia);transition:width .3s}
+#stage{display:none;text-align:center;font-size:15px;font-weight:700;color:#4a5568;padding:6px 12px;background:#f5f7fa}   /* 12/30：階段進度 */
 </style>
 <div id="pv"></div>
 <div id="bar"><i id="barFill"></i></div>
+<div id="stage"></div>   <!-- 12/30：階段進度文字 -->
 
 <style>
 /* ===== 問卷頁 ===== */
@@ -108,7 +110,7 @@ tr.shoe td:nth-child(2){font-weight:700;color:var(--brand);text-decoration:under
 tr.shoe td:nth-child(2) .viewbtn{text-decoration:none;color:#fff}
 .tablenote{color:#888;font-size:.9em;margin-top:10px}
 .tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;white-space:nowrap}
-.tag.mia{background:var(--mia-soft);color:var(--mia)}.tag.self{background:#eef0f4;color:#4a5263}.tag.ok{background:#e9f6ec;color:var(--ok)}
+.tag.mia{background:#0f7a74;color:#fff;font-weight:700;font-size:14px}.tag.self{background:#c4560a;color:#fff;font-weight:700;font-size:14px}   /* 12/30：下單方式標籤改成深色底白字，熟客藍綠、初客橘色 */.tag.ok{background:#e9f6ec;color:var(--ok)}
 .hintbar{background:#fff1dc;border:1px solid #f3c98c;border-radius:8px;padding:10px 14px;margin-bottom:12px;font-weight:500}
 .detail{border:2px solid var(--mia);background:var(--mia-soft)}
 /* 12/20：收到包裹時的兩張鞋盒照片 */
@@ -177,8 +179,8 @@ aside{background:var(--card);border:1px solid var(--line);border-radius:12px;dis
 
 <!-- 版本號：每次改題目或情境後，把 v= 後面的數字改掉（例如改成今天日期），
      瀏覽器就會重新下載新檔案，受試者不會看到舊版本 -->
-<script src="items.js?v=1228a"></script>
-<script src="scenario.js?v=1228a"></script>
-<script src="app.js?v=1228a"></script>
+<script src="items.js?v=1230a"></script>
+<script src="scenario.js?v=1230a"></script>
+<script src="app.js?v=1230a"></script>
 </body>
 </html>

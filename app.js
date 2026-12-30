@@ -104,15 +104,28 @@ const reviewing = () => S.step < (S.maxStep || 0) && S.step >= LOCK_FROM && FLOW
 // 12/23 老師討論後：情境前（pre）、T0、T1、T2 四頁送出後鎖住，不能再回去修改，避免看到後面的情境後回頭改答案
 // 這四頁上方顯示提醒，按鈕改為「確認送出，下一頁」；上一頁如果會回到這四頁，就不顯示上一頁按鈕
 // 12/24：網站版本（每次改題目都要更新，並同步 index.html 的 ?v=）；1224d＝專家審查版
-const VERSION = '1228a';   // 12/28：初客紅字、MC1、RCM 選項、補救摘要框
+const VERSION = '1230a';   // 12/28：初客紅字、MC1、RCM 選項、補救摘要框
 const LOCKED = ['pre', 't0', 't1', 't2'];
 const backBtn = () => S.step >= FIRST_BACK && !LOCKED.includes(FLOW[S.step - 1]) ? `<button class="btn alt" id="bk">${esc(U().back)}</button>` : '';
 // 12/20：題目一作答就移除紅框（原本要再按一次「下一頁」才會消失）
 document.addEventListener('input', e => { const q = e.target.closest && e.target.closest('.q'); if (q) q.classList.remove('err'); });
 const bindBack = () => { const b = $('bk'); if (b) b.onclick = back; };
 
+/* 12/30：進度條下方顯示「第幾部分／共 5 部分」；語言、說明、篩選、結束頁不顯示 */
+const STAGE = { pre: 1, s1: 2, t0: 2, s2: 3, t1: 3, s3: 4, t2: 4, t3: 5, checks: 5 };
+const STAGE_NAME = { zh: ['', '基本問題', '情境一：你和 Mia', '情境二：請 Mia 買鞋', '情境三：Mia 的處理', '最後幾題'],
+                     en: ['', 'Basic questions', 'Scenario 1: You and Mia', 'Scenario 2: Asking Mia to buy shoes', 'Scenario 3: How Mia handled it', 'Final questions'] };
+function showStage() {
+  const n = STAGE[FLOW[S.step]], el = $('stage');
+  if (!el) return;
+  if (!n) { el.textContent = ''; el.style.display = 'none'; return; }
+  el.style.display = 'block';
+  el.textContent = S.lang === 'en' ? `Part ${n} of 5: ${STAGE_NAME.en[n]}` : `第 ${n} 部分／共 5 部分：${STAGE_NAME.zh[n]}`;
+}
+
 function render() {
   $('barFill').style.width = (S.step / (FLOW.length - 1) * 100) + '%';
+  showStage();
   document.documentElement.lang = S.lang === 'en' ? 'en' : 'zh-Hant';
   const id = FLOW[S.step];
   if (PREVIEW) previewBar();
@@ -396,7 +409,7 @@ function scene1() {
   // 結束卡文字改成「請按下一頁」
   const rows = ORDERS.map((r, i) => {
     const isShoe = r[2].includes('cm');
-    return `<tr class="${isShoe ? 'shoe' : ''}" data-i="${i}"><td>${r[0]}</td><td>${esc(r[1][zh ? 0 : 1])}${isShoe ? ` <span class="viewbtn">${esc(L.viewBtn)}</span>` : ''}</td><td class="hide-m">${esc(r[2])}</td>
+    return `<tr class="${isShoe ? 'shoe' : ''}" data-i="${i}"><td>${orderDate(i)}</td><td>${esc(r[1][zh ? 0 : 1])}${isShoe ? ` <span class="viewbtn">${esc(L.viewBtn)}</span>` : ''}</td><td class="hide-m">${esc(r[2])}</td>
       <td class="hide-m">NT$${r[3].toLocaleString()}</td>
       <td><span class="tag ${reg ? 'mia' : 'self'}">${esc(reg ? L.byMia : L.bySelf)}</span></td>
       <td class="hide-m"><span class="tag ok">${esc(L.delivered)}</span></td></tr>`;
@@ -415,7 +428,7 @@ function scene1() {
     // 12/16：明細改成展開在被點的那一列正下方（原本放在表格上方，容易被忽略）
     document.querySelectorAll('tr.detrow').forEach(x => x.remove());
     tr.insertAdjacentHTML('afterend', `<tr class="detrow"><td colspan="6"><div class="card detail fade"><h2>${esc(L.detailTitle)}：${esc(r[1][zh ? 0 : 1])}</h2>
-      ${kv([L.cols[0], r[0], ...L.detail[S.hist], ...L.detailSize, ...L.detailShip])}</div></td></tr>`);
+      ${kv([L.cols[0], orderDate(tr.dataset.i), ...L.detail[S.hist], ...L.detailSize, ...L.detailShip])}</div></td></tr>`);
     const first = opened.size < shoeCount;
     opened.add(tr.dataset.i);
     if (first && opened.size === shoeCount) (CHECK_S1 ? whoCheck() : doneCard());

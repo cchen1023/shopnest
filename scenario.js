@@ -125,3 +125,13 @@ const ORDERS = [
   ['2026/10/21', ['保溫瓶', 'Insulated bottle'], '500 ml', 680],
   ['2026/11/08', ['針織上衣', 'Knit top'], 'M', 790]
 ];
+/* 12/30：畫面上的訂單日期改成依「今天」自動往回推，確保都在「過去六個月」內。
+   最後一筆＝今天往前 14 天，其他訂單維持原本的間隔（最早一筆約在 5.7 個月前）。
+   ORDERS 第一欄的固定日期只當作訂單代號，資料裡的 s1_order 仍記錄這個代號，前後版本可以對照。 */
+function orderDate(i) {
+  const day = 864e5, last = new Date(ORDERS[ORDERS.length - 1][0]).getTime();
+  const gap = last - new Date(ORDERS[i][0]).getTime();          // 和最後一筆相差幾天
+  const d = new Date(Date.now() - 14 * day - gap);
+  const p = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}/${p(d.getMonth() + 1)}/${p(d.getDate())}`;
+}
