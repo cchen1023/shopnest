@@ -17,6 +17,8 @@ const GROUPS = ['new-basic', 'new-cash', 'new-fix', 'reg-basic', 'reg-cash', 're
 const FLOW = ['lang', 'consent', 'screen', 'pre', 's1', 't0', 's2', 't1', 's3', 't2', 't3', 'checks', 'end'];
 // 沒有填 SCRIPT_URL，或網址最後是 #preview，就是預覽模式
 const PREVIEW = !SCRIPT_URL || location.hash.startsWith('#preview');
+// 12/30：前測收齊，暫停收件。改成 false 就會重新開放；預覽版（#preview）不受影響
+const CLOSED = true;
 
 /* ========== 1. 介面文字 ========== */
 const UI = {
@@ -104,7 +106,7 @@ const reviewing = () => S.step < (S.maxStep || 0) && S.step >= LOCK_FROM && FLOW
 // 12/23 老師討論後：情境前（pre）、T0、T1、T2 四頁送出後鎖住，不能再回去修改，避免看到後面的情境後回頭改答案
 // 這四頁上方顯示提醒，按鈕改為「確認送出，下一頁」；上一頁如果會回到這四頁，就不顯示上一頁按鈕
 // 12/24：網站版本（每次改題目都要更新，並同步 index.html 的 ?v=）；1224d＝專家審查版
-const VERSION = '1230a';   // 12/28：初客紅字、MC1、RCM 選項、補救摘要框
+const VERSION = '1230b';   // 12/30：前測收齊，暫停收件   // 12/28：初客紅字、MC1、RCM 選項、補救摘要框
 const LOCKED = ['pre', 't0', 't1', 't2'];
 const backBtn = () => S.step >= FIRST_BACK && !LOCKED.includes(FLOW[S.step - 1]) ? `<button class="btn alt" id="bk">${esc(U().back)}</button>` : '';
 // 12/20：題目一作答就移除紅框（原本要再按一次「下一頁」才會消失）
@@ -124,6 +126,13 @@ function showStage() {
 }
 
 function render() {
+  // 12/30：問卷暫停時，正式網址只顯示結束訊息，不分組、不存資料
+  if (CLOSED && !PREVIEW) {
+    $('page').innerHTML = `<div class="card fade"><h2>本問卷目前已暫停收件</h2>
+      <p>感謝你願意協助，這一階段的問卷已經收集完成。</p>
+      <p style="color:#666">This survey is currently closed. Thank you for your interest.</p></div>`;
+    return;
+  }
   $('barFill').style.width = (S.step / (FLOW.length - 1) * 100) + '%';
   showStage();
   document.documentElement.lang = S.lang === 'en' ? 'en' : 'zh-Hant';
