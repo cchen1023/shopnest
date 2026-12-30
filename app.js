@@ -109,7 +109,7 @@ const reviewing = () => S.step < (S.maxStep || 0) && S.step >= LOCK_FROM && FLOW
 // 12/23 老師討論後：情境前（pre）、T0、T1、T2 四頁送出後鎖住，不能再回去修改，避免看到後面的情境後回頭改答案
 // 這四頁上方顯示提醒，按鈕改為「確認送出，下一頁」；上一頁如果會回到這四頁，就不顯示上一頁按鈕
 // 12/24：網站版本（每次改題目都要更新，並同步 index.html 的 ?v=）；1224d＝專家審查版
-const VERSION = '1231g';   // 12/31：收滿 360 自動暫停      // 12/31：抽獎信箱對應作答編號，只抽有效問卷      // 12/31：AISHOP 加選項      // 12/31：RESP1、RE1 加題幹      // 12/31 許老師：檢核題移到各情境之後、刪 RC3      // 12/31：同意頁抽獎改紅字      // 12/31 第三階段：MC2 選擇題、補救頁確認題＋進度條、摘要框、RC3 移位、同意頁、取號重試（仍暫停收件）   // 12/30：前測收齊，暫停收件   // 12/28：初客紅字、MC1、RCM 選項、補救摘要框
+const VERSION = '1231h';   // 12/31：同一台裝置不能重複填      // 12/31：收滿 360 自動暫停      // 12/31：抽獎信箱對應作答編號，只抽有效問卷      // 12/31：AISHOP 加選項      // 12/31：RESP1、RE1 加題幹      // 12/31 許老師：檢核題移到各情境之後、刪 RC3      // 12/31：同意頁抽獎改紅字      // 12/31 第三階段：MC2 選擇題、補救頁確認題＋進度條、摘要框、RC3 移位、同意頁、取號重試（仍暫停收件）   // 12/30：前測收齊，暫停收件   // 12/28：初客紅字、MC1、RCM 選項、補救摘要框
 const LOCKED = ['pre', 't0', 't1', 't2'];
 const backBtn = () => S.step >= FIRST_BACK && !LOCKED.includes(FLOW[S.step - 1]) ? `<button class="btn alt" id="bk">${esc(U().back)}</button>` : '';
 // 12/20：題目一作答就移除紅框（原本要再按一次「下一頁」才會消失）
@@ -135,7 +135,25 @@ function showClosed() {
     <p>Thank you for your interest.</p></div>`;   // 12/30 修正：寫進 app（第一頁還沒有 #page）
 }
 
+// 12/31：防止同一台裝置重複填答。填完時瀏覽器會存下 shopnest_<id>（status = done），
+// 這台裝置之後再打開正式網址，就顯示「已經填過」。前測填過的裝置也會被擋下（前測和正式施測的題目相近）
+// 換裝置或清除瀏覽器資料的人擋不住，分析時另外用填答時間、作答內容檢查
+function doneBefore() {
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith('shopnest_')) { const d = JSON.parse(localStorage.getItem(k) || '{}'); if (d.status === 'done' && !d.preview) return true; }
+    }
+  } catch (e) {}
+  return false;
+}
+function showDone() {
+  app.innerHTML = `<div class="sv fade"><h1>你已經填過這份問卷了<br>You have already taken this survey</h1>
+    <p>謝謝你的參與！每個人只需要填一次。</p><p>Thank you! Each person only needs to take it once.</p></div>`;
+}
+
 function render() {
+  if (!PREVIEW && S.step === 0 && doneBefore()) return showDone();   // 12/31：同一台裝置已填過
   // 12/30：問卷暫停時，正式網址只顯示結束訊息，不分組、不存資料
   if (CLOSED && !PREVIEW) return showClosed();
   $('barFill').style.width = (S.step / (FLOW.length - 1) * 100) + '%';
