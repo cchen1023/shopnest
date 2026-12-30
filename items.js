@@ -60,7 +60,9 @@ const PAGES = {
         opts: { zh: ['從來沒用過', '每月不到一次', '每月幾次', '每週幾次', '幾乎每天'], en: ['Never', 'Less than once a month', 'A few times a month', 'A few times a week', 'Almost every day'] } },
       // 12/25：原為是非題「挑選或購買」，意思不夠清楚；改為三個程度，對應授權程度（1 = 沒有、2 = 只推薦或比較、3 = 直接下單）
       { code: 'AISHOP', type: 'choice', zh: '你曾經讓 AI 幫你處理購物嗎？請選最接近的一項。', en: 'Have you ever let an AI help you with shopping? Please choose the closest option.',
-        opts: { zh: ['沒有', '有，但只讓 AI 推薦或比較商品，最後由我自己決定並下單', '有，曾經讓 AI 直接幫我下單購買'], en: ['No', 'Yes, but only to recommend or compare products; I decided and ordered myself', 'Yes, I have let an AI place an order for me'] } }
+        // 12/31 第三階段：加一個選項「AI 決定商品、我確認後下單」，對應 CH1B；改為四個程度（1 = 沒有、2 = 只推薦或比較、3 = AI 決定我確認、4 = 直接下單）
+        // ※ 編碼和前測不同：前測的 3 = 直接下單，正式施測的 3 = AI 決定我確認、4 = 直接下單
+        opts: { zh: ['沒有', '有，但只讓 AI 推薦或比較商品，最後由我自己決定並下單', '有，讓 AI 決定要買哪一個商品，我確認後再下單', '有，曾經讓 AI 直接幫我下單購買'], en: ['No', 'Yes, but only to recommend or compare products; I decided and ordered myself', 'Yes, I let an AI decide which product to buy, and I confirmed before ordering', 'Yes, I have let an AI place an order for me directly'] } }
     ]
   },
 

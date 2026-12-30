@@ -32,7 +32,7 @@ const UI = {
       '問卷大約需要 10 分鐘。過程中你會看到一個購物網站的情境，並親自操作幾個步驟，之後回答一些問題。答案沒有對錯，請依照你真實的感受作答。部分題目頁按下「確認送出」後就無法返回修改，請看清楚再作答。',
       '你的作答資料將予以保密，只有研究者與指導教授可以看到，僅用於本碩士論文及相關學術發表，並以整體統計結果呈現，不會單獨呈現任何個人的回答。資料將保存至論文完成後五年，之後刪除。',  // 12/16：匿名改為保密；12/31：補誰能看到、保存年限
       '[[🎁 抽獎：完成有效問卷，即可參加抽獎，共抽出 20 位，各贈全家便利商店 100 元虛擬禮物卡！]]收件結束後兩週內抽出，以電子郵件寄送。完整且認真作答的問卷才算有效；重複填答或明顯未認真作答者不列入。問卷最後可自由選擇是否留下電子郵件參加抽獎，信箱只用於抽獎通知，抽獎結束後即刪除。',  // 12/31 第三階段新增；[[ ]] 內顯示紅字粗體
-      '參與完全自願，你可以隨時關閉網頁停止作答，不會有任何不利影響。問卷沒有記錄你的姓名，送出後無法辨認哪一份是你的，因此送出後無法撤回。'   // 12/31：補送出後無法撤回
+      '參與完全自願，你可以隨時關閉網頁停止作答，不會有任何不利影響。問卷不會記錄你的姓名，送出後無法撤回。'   // 12/31：補送出後無法撤回
     ],
     // 研究者與指導教授（顯示在研究說明頁最下方）
     team: ['研究者：國立中央大學 IMBA 碩士生 王芊渝', '指導教授：許文錦 教授'],
@@ -42,7 +42,7 @@ const UI = {
     declined: '你選擇不參加本研究，問卷到此結束，謝謝！',
     nextPage: '下一頁', sending: '資料儲存中，請稍候……',
     endTitle: '問卷完成，謝謝你的參與！', endText: '你的回答已經儲存。剛才的購物情境是為研究設計的虛構情境，ShopNest 與 Mia 並不存在。',
-    lottery: '如果想參加抽獎（20 位，各贈全家 100 元虛擬禮物卡），請留下電子郵件（非必填）。信箱會和作答資料分開儲存，無法對應到你的答案。', lotterySend: '登記抽獎', lotteryOk: '已登記，謝謝！', lotteryBad: '請輸入正確的電子郵件格式，例如 name@gmail.com。',
+    lottery: '如果想參加抽獎（20 位，各贈全家 100 元虛擬禮物卡），請留下電子郵件（非必填）。信箱只用來確認你的問卷是否有效、寄送中獎通知，不會用於其他用途，抽獎結束後即刪除。', lotterySend: '登記抽獎', lotteryOk: '已登記，謝謝！', lotteryBad: '請輸入正確的電子郵件格式，例如 name@gmail.com。',
     assignFail: '連線不穩，請再按一次「同意並開始」。', saveFail: '資料傳送可能沒有成功。請不要關閉網頁，按下方按鈕再試一次。', retry: '再試一次'
   },
   en: {
@@ -54,7 +54,7 @@ const UI = {
       'The survey takes about 10 minutes. You will see a scenario on a shopping website, try a few steps yourself, and answer some questions. There are no right or wrong answers; please answer based on how you really feel. On some pages, once you click “Submit and continue,” you cannot go back to change your answers, so please read carefully.',
       'Your answers will be kept confidential. Only the researcher and the advisor can see them. They will be used only for this master’s thesis and related academic publications, reported only as group-level statistics. The data will be kept for five years after the thesis is completed and then deleted.',
       '[[🎁 Prize draw: complete a valid response to enter a draw for 20 FamilyMart NT$100 e-gift cards!]] Winners will be drawn within two weeks after data collection ends and contacted by email. Only complete and careful responses are valid; duplicate or clearly careless responses are not included. At the end, you may choose to leave your email to enter the draw. Your email will be used only to contact winners and will be deleted after the draw.',
-      'Taking part is completely voluntary. You may close the page and stop at any time without any consequences. The survey does not record your name, so once you submit, your response cannot be identified or withdrawn.'
+      'Taking part is completely voluntary. You may close the page and stop at any time without any consequences. The survey does not record your name, and responses cannot be withdrawn after submission.'
     ],
     team: ['Researcher: Chien-Yu Wang, IMBA master’s student, National Central University', 'Advisor: Prof. Allen Hsu'],
     contact: 'Researcher’s email: ',
@@ -63,7 +63,7 @@ const UI = {
     declined: 'You chose not to take part in this study. The survey ends here. Thank you!',
     nextPage: 'Next', sending: 'Saving your answers…',
     endTitle: 'All done. Thank you for taking part!', endText: 'Your answers have been saved. The shopping scenario was designed for this study; ShopNest and Mia do not exist.',
-    lottery: 'If you would like to enter the prize draw (20 winners, a FamilyMart NT$100 e-gift card each), leave your email (optional). It is stored separately from your answers and cannot be linked to them.', lotterySend: 'Enter the draw', lotteryOk: 'Entered. Thank you!', lotteryBad: 'Please enter a valid email address, e.g., name@gmail.com.',
+    lottery: 'If you would like to enter the prize draw (20 winners, a FamilyMart NT$100 e-gift card each), leave your email (optional). It will be used only to check that your response is valid and to contact you if you win, and it will be deleted after the draw.', lotterySend: 'Enter the draw', lotteryOk: 'Entered. Thank you!', lotteryBad: 'Please enter a valid email address, e.g., name@gmail.com.',
     assignFail: 'The connection is unstable. Please click “I agree, start” again.', saveFail: 'Your answers may not have been sent. Please keep this page open and try again.', retry: 'Try again'
   }
 };
@@ -109,7 +109,7 @@ const reviewing = () => S.step < (S.maxStep || 0) && S.step >= LOCK_FROM && FLOW
 // 12/23 老師討論後：情境前（pre）、T0、T1、T2 四頁送出後鎖住，不能再回去修改，避免看到後面的情境後回頭改答案
 // 這四頁上方顯示提醒，按鈕改為「確認送出，下一頁」；上一頁如果會回到這四頁，就不顯示上一頁按鈕
 // 12/24：網站版本（每次改題目都要更新，並同步 index.html 的 ?v=）；1224d＝專家審查版
-const VERSION = '1231d';   // 12/31：RESP1、RE1 加題幹      // 12/31 許老師：檢核題移到各情境之後、刪 RC3      // 12/31：同意頁抽獎改紅字      // 12/31 第三階段：MC2 選擇題、補救頁確認題＋進度條、摘要框、RC3 移位、同意頁、取號重試（仍暫停收件）   // 12/30：前測收齊，暫停收件   // 12/28：初客紅字、MC1、RCM 選項、補救摘要框
+const VERSION = '1231g';   // 12/31：收滿 360 自動暫停      // 12/31：抽獎信箱對應作答編號，只抽有效問卷      // 12/31：AISHOP 加選項      // 12/31：RESP1、RE1 加題幹      // 12/31 許老師：檢核題移到各情境之後、刪 RC3      // 12/31：同意頁抽獎改紅字      // 12/31 第三階段：MC2 選擇題、補救頁確認題＋進度條、摘要框、RC3 移位、同意頁、取號重試（仍暫停收件）   // 12/30：前測收齊，暫停收件   // 12/28：初客紅字、MC1、RCM 選項、補救摘要框
 const LOCKED = ['pre', 't0', 't1', 't2'];
 const backBtn = () => S.step >= FIRST_BACK && !LOCKED.includes(FLOW[S.step - 1]) ? `<button class="btn alt" id="bk">${esc(U().back)}</button>` : '';
 // 12/20：題目一作答就移除紅框（原本要再按一次「下一頁」才會消失）
@@ -128,14 +128,16 @@ function showStage() {
   el.textContent = S.lang === 'en' ? `Part ${n} of 5: ${STAGE_NAME.en[n]}` : `第 ${n} 部分／共 5 部分：${STAGE_NAME.zh[n]}`;
 }
 
+// 暫停收件畫面：CLOSED = true，或後端回傳已收滿時顯示
+function showClosed() {
+  app.innerHTML = `<div class="sv fade"><h1>本問卷目前已暫停收件<br>This survey is currently closed</h1>
+    <p>感謝你願意協助，這一階段的問卷已經收集完成。</p>
+    <p>Thank you for your interest.</p></div>`;   // 12/30 修正：寫進 app（第一頁還沒有 #page）
+}
+
 function render() {
   // 12/30：問卷暫停時，正式網址只顯示結束訊息，不分組、不存資料
-  if (CLOSED && !PREVIEW) {
-    app.innerHTML = `<div class="sv fade"><h1>本問卷目前已暫停收件<br>This survey is currently closed</h1>
-      <p>感謝你願意協助，這一階段的問卷已經收集完成。</p>
-      <p>Thank you for your interest.</p></div>`;   // 12/30 修正：寫進 app（第一頁還沒有 #page）
-    return;
-  }
+  if (CLOSED && !PREVIEW) return showClosed();
   $('barFill').style.width = (S.step / (FLOW.length - 1) * 100) + '%';
   showStage();
   document.documentElement.lang = S.lang === 'en' ? 'en' : 'zh-Hant';
@@ -312,7 +314,9 @@ function pageConsent() {
   $('ok').onclick = async () => {
     $('ok').disabled = true;
     // 12/31：向後端取號失敗時，不再自行隨機分組（前測 R01 就是這樣沒有編號），改請受試者再按一次
-    if (!S.group && !(await assign())) {
+    const got = S.group ? true : await assign();
+    if (got === 'closed') return showClosed();   // 12/31：收滿後顯示暫停收件
+    if (!got) {
       $('ok').disabled = false;
       $('cmsg').textContent = u.assignFail;
       return;
@@ -340,6 +344,7 @@ async function assign() {
     try {
       const r = await fetch(SCRIPT_URL + '?action=assign&id=' + S.id);
       const j = await r.json();
+      if (j.closed) return 'closed';   // 12/31：後端有效份數已收滿（CLOSE_AT），不再分派
       if (GROUPS.includes(j.group)) { setGroup(j.group); S.no = j.no || ''; S.ev.assign = 'server'; return true; }  // 12/20：S.no 受試者編號
     } catch (e) { /* 連線失敗：等 2 秒再試 */ }
     if (i < 3) await wait(2000);
@@ -652,7 +657,7 @@ async function pageEnd(status) {
     if (!/^\S+@\S+\.\S+$/.test(v)) { $('ltok').textContent = u.lotteryBad; $('ltok').style.color = 'var(--bad, #c0392b)'; $('em').focus(); return; }
     $('ltok').style.color = '';
     $('lt').disabled = true;
-    if (!PREVIEW) await fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'lottery', email: v }) }).catch(() => {});
+    if (!PREVIEW) await fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'lottery', email: v, id: S.id }) }).catch(() => {});   // 12/31：加作答編號 id，抽獎時只抽有效問卷
     $('ltok').textContent = u.lotteryOk;
   };
 }
