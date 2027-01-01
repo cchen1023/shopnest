@@ -56,7 +56,7 @@ const UI = {
       'Voluntary participation: you may close the page and stop at any time without any consequences. Responses cannot be withdrawn after submission.',
       '[[🎁 Prize draw: complete a valid response to enter. 20 winners will each receive a FamilyMart NT$100 e-gift card]], drawn within two weeks after data collection ends and sent by email. Duplicate or clearly careless responses are not included. Leaving your email is optional; it will be used only to contact winners and will be deleted after the draw.'
     ],
-    team: ['Researcher: Chien-Yu Wang, IMBA master’s student, National Central University', 'Advisor: Prof. Allen Hsu'],
+    team: ['Researcher: Chien-Yu Wang, IMBA master’s student, National Central University', 'Advisor: Prof. Hsu, Wen-Chin'],   // 1/1：英文名改為 Hsu, Wen-Chin
     contact: 'Researcher’s email: ',
     screenTitle: 'Before we start',
     screenedTitle: 'Thank you', screened: 'This study requires participants who are 18 or older and have online shopping experience. You do not meet the criteria, so the survey ends here. Thank you!',
@@ -109,7 +109,7 @@ const reviewing = () => S.step < (S.maxStep || 0) && S.step >= LOCK_FROM && FLOW
 // 12/23 老師討論後：情境前（pre）、T0、T1、T2 四頁送出後鎖住，不能再回去修改，避免看到後面的情境後回頭改答案
 // 這四頁上方顯示提醒，按鈕改為「確認送出，下一頁」；上一頁如果會回到這四頁，就不顯示上一頁按鈕
 // 12/24：網站版本（每次改題目都要更新，並同步 index.html 的 ?v=）；1224d＝專家審查版
-const VERSION = '0101a';   // 1/1：正式施測開放      // 12/31 許老師：研究說明頁改寫      // 12/31：同一台裝置不能重複填      // 12/31：收滿 360 自動暫停      // 12/31：抽獎信箱對應作答編號，只抽有效問卷      // 12/31：AISHOP 加選項      // 12/31：RESP1、RE1 加題幹      // 12/31 許老師：檢核題移到各情境之後、刪 RC3      // 12/31：同意頁抽獎改紅字      // 12/31 第三階段：MC2 選擇題、補救頁確認題＋進度條、摘要框、RC3 移位、同意頁、取號重試（仍暫停收件）   // 12/30：前測收齊，暫停收件   // 12/28：初客紅字、MC1、RCM 選項、補救摘要框
+const VERSION = '0101b';   // 1/1：英文版指導教授名字      // 1/1：正式施測開放      // 12/31 許老師：研究說明頁改寫      // 12/31：同一台裝置不能重複填      // 12/31：收滿 360 自動暫停      // 12/31：抽獎信箱對應作答編號，只抽有效問卷      // 12/31：AISHOP 加選項      // 12/31：RESP1、RE1 加題幹      // 12/31 許老師：檢核題移到各情境之後、刪 RC3      // 12/31：同意頁抽獎改紅字      // 12/31 第三階段：MC2 選擇題、補救頁確認題＋進度條、摘要框、RC3 移位、同意頁、取號重試（仍暫停收件）   // 12/30：前測收齊，暫停收件   // 12/28：初客紅字、MC1、RCM 選項、補救摘要框
 const LOCKED = ['pre', 't0', 't1', 't2'];
 const backBtn = () => S.step >= FIRST_BACK && !LOCKED.includes(FLOW[S.step - 1]) ? `<button class="btn alt" id="bk">${esc(U().back)}</button>` : '';
 // 12/20：題目一作答就移除紅框（原本要再按一次「下一頁」才會消失）
